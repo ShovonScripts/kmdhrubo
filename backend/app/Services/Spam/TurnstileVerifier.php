@@ -11,7 +11,7 @@ class TurnstileVerifier
 {
     public function verify(?string $token, ?string $ip = null): bool
     {
-        $secret = (string) config('services.turnstile.secret_key', env('TURNSTILE_SECRET_KEY', ''));
+        $secret = (string) config('services.turnstile.secret_key', '');
 
         if ($secret === '') {
             return true;

@@ -62,6 +62,13 @@ export async function apiGet<T>(path: string, opts: ApiGetOptions<T>): Promise<T
       return opts.schema.parse(json.data);
     } catch (error) {
       clearTimeout(timer);
+      const digest = (error as { digest?: unknown } | null)?.digest;
+      if (
+        (typeof digest === 'string' && digest.startsWith('NEXT_HTTP_ERROR_FALLBACK')) ||
+        error instanceof z.ZodError
+      ) {
+        throw error;
+      }
       lastError = error;
     }
   }

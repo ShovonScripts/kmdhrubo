@@ -13,8 +13,8 @@ class RevalidationClient
     /** @param list<string> $tags */
     public function revalidate(array $tags): void
     {
-        $url = (string) config('services.revalidate.url', env('REVALIDATE_URL', ''));
-        $secret = (string) config('services.revalidate.secret', env('REVALIDATE_SECRET', ''));
+        $url = (string) config('services.revalidate.url', '');
+        $secret = (string) config('services.revalidate.secret', '');
 
         if ($url === '' || $secret === '' || $tags === []) {
             return;
