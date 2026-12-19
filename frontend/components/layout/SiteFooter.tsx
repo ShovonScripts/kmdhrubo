@@ -35,7 +35,31 @@ export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Crafted by{' '}
+              <a
+                href="https://prodo.top/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline decoration-1 underline-offset-3 transition-colors hover:text-accent-hover"
+              >
+                Prodo
+              </a>{' '}
+              with{' '}
+              <a
+                href="https://www.facebook.com/shovon.5271"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline decoration-1 underline-offset-3 transition-colors hover:text-accent-hover"
+              >
+                Shovon
+              </a>
+            </span>
+          </div>
+
           <div className="flex flex-wrap items-center gap-5">
             {legalItems.map((item) => (
               <Link
