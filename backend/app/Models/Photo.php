@@ -40,6 +40,15 @@ class Photo extends Model
         'sort_order',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $photo): void {
+            if ($photo->status === ContentStatus::Published && $photo->published_at === null) {
+                $photo->published_at = now();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [
