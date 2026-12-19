@@ -41,6 +41,10 @@ class Publication extends Model
             if ($pub->original_url) {
                 $pub->original_url_hash = hash('sha256', trim($pub->original_url));
             }
+
+            if ($pub->status === ContentStatus::Published && $pub->published_at === null) {
+                $pub->published_at = now();
+            }
         });
     }
 
