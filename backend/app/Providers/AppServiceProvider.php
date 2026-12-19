@@ -1,24 +1,54 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
+use App\Listeners\RecordLoginMetadata;
+use App\Models\Category;
+use App\Models\Education;
+use App\Models\Experience;
+use App\Models\Media;
+use App\Models\Profile;
+use App\Models\User;
+use App\Policies\RolePolicy;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Permission\Models\Role;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        Model::shouldBeStrict(! app()->isProduction());
+
+        Relation::enforceMorphMap([
+            'user' => User::class,
+            'profile' => Profile::class,
+            'education' => Education::class,
+            'experience' => Experience::class,
+            'category' => Category::class,
+            'media' => Media::class,
+        ]);
+
+        Gate::policy(Role::class, RolePolicy::class);
+
+        Event::listen(Login::class, RecordLoginMetadata::class);
+
+        RateLimiter::for('api-read', function (Request $request): Limit {
+            return Limit::perMinute(120)->by($request->ip() ?? 'unknown');
+        });
     }
 }

@@ -71,7 +71,8 @@ class User extends Authenticatable implements FilamentUser
 
     public function hasConfirmedTwoFactor(): bool
     {
-        return $this->two_factor_secret !== null && $this->two_factor_confirmed_at !== null;
+        return ($this->attributes['two_factor_secret'] ?? null) !== null
+            && ($this->attributes['two_factor_confirmed_at'] ?? null) !== null;
     }
 
     public function avatar(): BelongsTo

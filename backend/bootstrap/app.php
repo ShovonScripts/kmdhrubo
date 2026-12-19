@@ -2,9 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Http\Exceptions\ApiExceptionRenderer;
+use App\Http\Middleware\EtagCache;
+use App\Http\Middleware\ForceJson;
+use App\Http\Middleware\RequestId;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -25,8 +30,17 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->api(prepend: [
+            RequestId::class,
+            ForceJson::class,
+        ]);
+
+        $middleware->api(append: [
+            EtagCache::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (Throwable $e, Request $request) {
+            return app(ApiExceptionRenderer::class)->render($e, $request);
+        });
     })->create();
