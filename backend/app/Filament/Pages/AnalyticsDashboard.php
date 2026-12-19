@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\Pages;
 
-use App\Models\AnalyticsEvent;
+use App\Filament\Widgets\DeviceAndReferrerChart;
+use App\Filament\Widgets\VisitorsTrendChart;
 use App\Models\AnalyticsSession;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class AnalyticsDashboard extends Page
 {
@@ -55,7 +57,7 @@ class AnalyticsDashboard extends Page
             ->distinct('visitor_hash')
             ->count('visitor_hash');
 
-        $this->topPages = AnalyticsEvent::query()
+        $this->topPages = DB::table('analytics_events')
             ->where('occurred_at', '>=', $from)
             ->where('type', 'pageview')
             ->selectRaw('path, COUNT(*) as views')
@@ -65,5 +67,13 @@ class AnalyticsDashboard extends Page
             ->get()
             ->map(fn ($row): array => ['path' => (string) $row->path, 'views' => (int) $row->views])
             ->all();
+    }
+
+    protected function getFooterWidgets(): array
+    {
+        return [
+            VisitorsTrendChart::class,
+            DeviceAndReferrerChart::class,
+        ];
     }
 }

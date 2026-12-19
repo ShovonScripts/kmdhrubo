@@ -48,5 +48,9 @@ class Phase5HardeningTest extends TestCase
         $this->actingAs($superAdmin)
             ->get('/admin/activity-logs')
             ->assertOk();
+
+        $this->actingAs($superAdmin)
+            ->get('/admin/analytics-dashboard')
+            ->assertOk();
     }
 }

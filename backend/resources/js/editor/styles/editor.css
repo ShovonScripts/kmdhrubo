@@ -193,3 +193,136 @@ html.dark .fi-topbar {
     transition: none !important;
   }
 }
+
+/* Analytics Dashboard Page */
+.kmd-ana-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1rem;
+}
+
+.kmd-ana-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  padding: 1.125rem 1.25rem;
+  animation: kmd-admin-fade-up 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kmd-ana-card:hover {
+  transform: translateY(-2px);
+  border-color: #1e3a8a;
+}
+
+.dark .kmd-ana-card {
+  border-color: #262626;
+  background: #000000;
+}
+
+.dark .kmd-ana-card:hover {
+  border-color: #60a5fa;
+}
+
+.kmd-ana-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6e6e68;
+}
+
+.dark .kmd-ana-label {
+  color: #a3a3a3;
+}
+
+.kmd-ana-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #1e3a8a;
+}
+
+.dark .kmd-ana-dot {
+  background: #60a5fa;
+}
+
+.kmd-ana-value {
+  margin-top: 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #000000;
+}
+
+.dark .kmd-ana-value {
+  color: #fafafa;
+}
+
+.kmd-ana-panel {
+  margin-top: 1.5rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  padding: 1.25rem;
+}
+
+.dark .kmd-ana-panel {
+  border-color: #262626;
+  background: #000000;
+}
+
+.kmd-ana-panel-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6e6e68;
+  margin-bottom: 0.75rem;
+}
+
+.dark .kmd-ana-panel-title {
+  color: #a3a3a3;
+}
+
+.kmd-ana-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0;
+  border-top: 1px solid #e5e5e5;
+  font-size: 0.875rem;
+}
+
+.dark .kmd-ana-row {
+  border-top-color: #222222;
+}
+
+.kmd-ana-path {
+  font-family: ui-monospace, monospace;
+  color: #000000;
+}
+
+.dark .kmd-ana-path {
+  color: #fafafa;
+}
+
+.kmd-ana-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.dark .kmd-ana-count {
+  color: #60a5fa;
+}
+
+.kmd-ana-empty {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  color: #737373;
+}
