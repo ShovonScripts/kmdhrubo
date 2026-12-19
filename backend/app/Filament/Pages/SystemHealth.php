@@ -202,9 +202,9 @@ class SystemHealth extends Page
             'meta' => $unwritable === [] ? '3 / 3' : (3 - count($unwritable)).' / 3',
         ];
 
-        // 6. Public storage symlink
+        // 6. Public storage symlink (handles Linux symlinks, directories, and Windows NTFS junctions)
         $publicStorage = public_path('storage');
-        $linkOk = file_exists($publicStorage) && (is_link($publicStorage) || is_dir($publicStorage));
+        $linkOk = file_exists($publicStorage) && (@scandir($publicStorage) !== false);
         $storage[] = [
             'name' => 'Public Storage Link',
             'status' => $linkOk ? 'ok' : 'failed',
