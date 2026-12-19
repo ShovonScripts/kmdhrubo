@@ -40,7 +40,7 @@ class PhotographyController extends Controller
         $album = Album::query()
             ->published()
             ->where('slug', $slug)
-            ->with(['coverMedia', 'photos' => fn ($q) => $q->published()->with('media')->orderBy('sort_order')])
+            ->with(['coverMedia', 'photos' => fn ($q) => $q->published()->with(['media', 'album'])->orderBy('sort_order')])
             ->firstOrFail();
 
         return response()->json([

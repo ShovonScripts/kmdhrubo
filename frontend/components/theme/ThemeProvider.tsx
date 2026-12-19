@@ -4,9 +4,8 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useLayoutEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 
@@ -19,6 +18,7 @@ type ThemeContextValue = {
 };
 
 const STORAGE_KEY = 'theme';
+const THEME_EVENT = 'kmd:theme-change';
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: 'light',
@@ -38,39 +38,63 @@ function applyTheme(theme: Theme, animate = false): void {
   root.style.colorScheme = theme;
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'light';
+function getThemeSnapshot(): Theme {
+  try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === 'dark' ? 'dark' : 'light';
-  });
+    if (stored === 'dark' || stored === 'light') return stored;
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+  } catch {
+    // ignore storage errors
+  }
+  return 'light';
+}
+
+function getServerThemeSnapshot(): Theme {
+  return 'light';
+}
+
+function subscribeTheme(onStoreChange: () => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY || e.key === null) {
+      onStoreChange();
+    }
+  };
+  const onCustom = () => onStoreChange();
+
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(THEME_EVENT, onCustom);
+
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener(THEME_EVENT, onCustom);
+  };
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
   const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
     applyTheme(next, true);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  }, [theme, setTheme]);
+    const current = getThemeSnapshot();
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  }, [setTheme]);
 
   useLayoutEffect(() => {
     applyTheme(theme, false);
   }, [theme]);
-
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) {
-        const next: Theme = e.newValue === 'dark' ? 'dark' : 'light';
-        setThemeState(next);
-        applyTheme(next, true);
-      }
-    };
-
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>

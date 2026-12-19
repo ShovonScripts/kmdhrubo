@@ -12,6 +12,16 @@ export function ScrollEffects() {
   useEffect(() => {
     let raf = 0;
 
+    const revealVisible = () => {
+      const threshold = window.innerHeight + 200;
+      const targets = document.querySelectorAll<HTMLElement>('.kmd-reveal:not([data-revealed="true"])');
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top <= threshold) {
+          el.setAttribute('data-revealed', 'true');
+        }
+      }
+    };
+
     const updateScroll = () => {
       raf = 0;
       const doc = document.documentElement;
@@ -19,6 +29,7 @@ export function ScrollEffects() {
       const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 0);
       setProgress(maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0);
       setShowTop(scrollTop > 360);
+      revealVisible();
     };
 
     const onScroll = () => {
@@ -39,12 +50,15 @@ export function ScrollEffects() {
   }, [pathname]);
 
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>('.kmd-reveal'));
-    if (targets.length === 0) return;
-
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealAll = () => {
+      document.querySelectorAll<HTMLElement>('.kmd-reveal').forEach((el) => {
+        el.setAttribute('data-revealed', 'true');
+      });
+    };
+
     if (reducedMotion || !('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.setAttribute('data-revealed', 'true'));
+      revealAll();
       return;
     }
 
@@ -57,19 +71,36 @@ export function ScrollEffects() {
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+      { threshold: 0, rootMargin: '200px 0px 200px 0px' },
     );
 
-    for (const el of targets) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
-        el.setAttribute('data-revealed', 'true');
-      } else {
-        observer.observe(el);
+    const observeTargets = () => {
+      const targets = document.querySelectorAll<HTMLElement>('.kmd-reveal:not([data-revealed="true"])');
+      for (const el of targets) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight + 200) {
+          el.setAttribute('data-revealed', 'true');
+        } else {
+          observer.observe(el);
+        }
       }
+    };
+
+    observeTargets();
+    document.documentElement.classList.add('kmd-reveal-ready');
+
+    const mainEl = document.getElementById('main-content');
+    const mutObserver = mainEl
+      ? new MutationObserver(() => observeTargets())
+      : null;
+    if (mainEl && mutObserver) {
+      mutObserver.observe(mainEl, { childList: true, subtree: true });
     }
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      mutObserver?.disconnect();
+    };
   }, [pathname]);
 
   return (

@@ -4,6 +4,8 @@ import { PostCard } from '@/components/content/PostCard';
 import { apiGet } from '@/lib/api/client';
 import { HomeSchema } from '@/lib/api/schemas';
 
+export const dynamic = 'force-dynamic';
+
 async function getHomeData() {
   try {
     return await apiGet('/home', {
@@ -116,7 +118,7 @@ export default async function Home() {
           return (
             <section
               key={section.id}
-              className="kmd-reveal mx-auto max-w-[1200px] border-b border-border/70 px-5 py-16 md:px-8 md:py-20 xl:px-12"
+              className="mx-auto max-w-[1200px] border-b border-border/70 px-5 py-16 md:px-8 md:py-20 xl:px-12"
             >
               <div className="flex items-baseline justify-between gap-4">
                 {section.title ? (

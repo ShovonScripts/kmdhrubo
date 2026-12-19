@@ -23,6 +23,16 @@ export async function apiGet<T>(path: string, opts: ApiGetOptions<T>): Promise<T
     }
   }
 
+  const isDev = process.env.NODE_ENV === 'development';
+  const cacheInit: RequestInit = isDev
+    ? { cache: 'no-store' }
+    : {
+        next: {
+          tags: opts.tags,
+          revalidate: opts.revalidate ?? 3600,
+        },
+      };
+
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
@@ -34,10 +44,7 @@ export async function apiGet<T>(path: string, opts: ApiGetOptions<T>): Promise<T
           Accept: 'application/json',
           'User-Agent': 'kmdhrubo-web',
         },
-        next: {
-          tags: opts.tags,
-          revalidate: opts.revalidate ?? 3600,
-        },
+        ...cacheInit,
         signal: controller.signal,
       });
 
@@ -83,9 +90,12 @@ export async function apiGetPaginated<T>(
     }
   }
 
+  const isDev = process.env.NODE_ENV === 'development';
   const response = await fetch(url.toString(), {
     headers: { Accept: 'application/json', 'User-Agent': 'kmdhrubo-web' },
-    next: { tags: opts.tags, revalidate: opts.revalidate ?? 300 },
+    ...(isDev
+      ? { cache: 'no-store' as const }
+      : { next: { tags: opts.tags, revalidate: opts.revalidate ?? 300 } }),
   });
 
   if (response.status === 404) {

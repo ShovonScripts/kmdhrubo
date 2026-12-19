@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { revalidateTag } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { getServerEnv } from '@/lib/env';
 
@@ -23,7 +23,11 @@ export async function POST(request: Request) {
       : [];
 
     for (const tag of tags) {
-      revalidateTag(tag, 'max');
+      revalidateTag(tag, { expire: 0 });
+    }
+
+    if (tags.includes('home')) {
+      revalidatePath('/');
     }
 
     return NextResponse.json({ revalidated: tags });
