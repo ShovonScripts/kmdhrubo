@@ -15,6 +15,8 @@ class DeviceAndReferrerChart extends ChartWidget
 
     protected ?string $description = 'Desktop, mobile, and tablet share';
 
+    protected ?string $maxHeight = '240px';
+
     protected function getData(): array
     {
         $from = now('UTC')->subDays(30)->startOfDay();
@@ -28,7 +30,7 @@ class DeviceAndReferrerChart extends ChartWidget
                 [
                     'label' => 'Sessions',
                     'data' => [$desktop, $mobile, $tablet],
-                    'backgroundColor' => ['#1e3a8a', '#000000', '#60a5fa'],
+                    'backgroundColor' => ['#262626', '#737373', '#d4d4d4'],
                     'borderWidth' => 0,
                 ],
             ],
@@ -39,5 +41,12 @@ class DeviceAndReferrerChart extends ChartWidget
     protected function getType(): string
     {
         return 'polarArea';
+    }
+
+    protected function getOptions(): array
+    {
+        return [
+            'maintainAspectRatio' => false,
+        ];
     }
 }

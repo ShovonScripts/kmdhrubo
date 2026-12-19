@@ -20,6 +20,8 @@ class ContentBreakdownChart extends ChartWidget
 
     protected ?string $description = 'Published items across all modules';
 
+    protected ?string $maxHeight = '240px';
+
     protected function getData(): array
     {
         return [
@@ -34,11 +36,11 @@ class ContentBreakdownChart extends ChartWidget
                         Achievement::query()->published()->count(),
                     ],
                     'backgroundColor' => [
-                        '#1e3a8a',
-                        '#000000',
-                        '#3b82f6',
-                        '#525252',
-                        '#93c5fd',
+                        '#171717',
+                        '#404040',
+                        '#636363',
+                        '#858585',
+                        '#a8a8a8',
                         '#d4d4d4',
                     ],
                     'borderWidth' => 0,
@@ -51,5 +53,12 @@ class ContentBreakdownChart extends ChartWidget
     protected function getType(): string
     {
         return 'doughnut';
+    }
+
+    protected function getOptions(): array
+    {
+        return [
+            'maintainAspectRatio' => false,
+        ];
     }
 }

@@ -16,6 +16,8 @@ class PublishingActivityChart extends ChartWidget
 
     protected ?string $description = 'Articles and external publications (last 6 months)';
 
+    protected ?string $maxHeight = '240px';
+
     protected function getData(): array
     {
         $labels = [];
@@ -37,14 +39,14 @@ class PublishingActivityChart extends ChartWidget
                 [
                     'label' => 'Articles',
                     'data' => $postsData,
-                    'backgroundColor' => '#1e3a8a',
-                    'borderRadius' => 3,
+                    'backgroundColor' => '#404040',
+                    'borderRadius' => 4,
                 ],
                 [
                     'label' => 'Publications',
                     'data' => $pubsData,
-                    'backgroundColor' => '#60a5fa',
-                    'borderRadius' => 3,
+                    'backgroundColor' => '#a3a3a3',
+                    'borderRadius' => 4,
                 ],
             ],
             'labels' => $labels,
@@ -54,5 +56,12 @@ class PublishingActivityChart extends ChartWidget
     protected function getType(): string
     {
         return 'bar';
+    }
+
+    protected function getOptions(): array
+    {
+        return [
+            'maintainAspectRatio' => false,
+        ];
     }
 }

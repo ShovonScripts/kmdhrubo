@@ -207,7 +207,8 @@
 .fi-panel-admin .fi-ta-ctn,
 .fi-panel-admin .fi-fo-tabs,
 .fi-panel-admin .fi-modal-window,
-.fi-panel-admin .fi-no-notification {
+.fi-panel-admin .fi-no-notification,
+.fi-panel-admin .fi-dropdown-panel {
   background: var(--kmd-admin-glass) !important;
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);

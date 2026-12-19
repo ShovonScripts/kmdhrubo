@@ -15,6 +15,8 @@ class VisitorsTrendChart extends ChartWidget
 
     protected ?string $description = 'Daily unique visitors and pageviews';
 
+    protected ?string $maxHeight = '260px';
+
     protected int|string|array $columnSpan = [
         'md' => 2,
         'xl' => 2,
@@ -45,16 +47,16 @@ class VisitorsTrendChart extends ChartWidget
                 [
                     'label' => 'Pageviews',
                     'data' => $pageviews,
-                    'borderColor' => '#1e3a8a',
-                    'backgroundColor' => 'rgba(30, 58, 138, 0.10)',
+                    'borderColor' => '#525252',
+                    'backgroundColor' => 'rgba(82, 82, 82, 0.14)',
                     'fill' => true,
                     'tension' => 0.35,
                 ],
                 [
                     'label' => 'Visitors',
                     'data' => $visitors,
-                    'borderColor' => '#60a5fa',
-                    'backgroundColor' => 'rgba(96, 165, 250, 0.06)',
+                    'borderColor' => '#a3a3a3',
+                    'backgroundColor' => 'rgba(163, 163, 163, 0.10)',
                     'fill' => true,
                     'tension' => 0.35,
                 ],
@@ -66,5 +68,12 @@ class VisitorsTrendChart extends ChartWidget
     protected function getType(): string
     {
         return 'line';
+    }
+
+    protected function getOptions(): array
+    {
+        return [
+            'maintainAspectRatio' => false,
+        ];
     }
 }
