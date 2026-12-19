@@ -5,13 +5,19 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Listeners\RecordLoginMetadata;
+use App\Models\Achievement;
+use App\Models\Album;
 use App\Models\Category;
 use App\Models\Education;
 use App\Models\Experience;
 use App\Models\Media;
 use App\Models\Page;
+use App\Models\Photo;
 use App\Models\Post;
 use App\Models\Profile;
+use App\Models\Publication;
+use App\Models\ResearchProject;
+use App\Models\TalkShow;
 use App\Models\User;
 use App\Policies\RolePolicy;
 use Illuminate\Auth\Events\Login;
@@ -45,6 +51,12 @@ class AppServiceProvider extends ServiceProvider
             'media' => Media::class,
             'post' => Post::class,
             'page' => Page::class,
+            'talk_show' => TalkShow::class,
+            'publication' => Publication::class,
+            'research_project' => ResearchProject::class,
+            'album' => Album::class,
+            'photo' => Photo::class,
+            'achievement' => Achievement::class,
         ]);
 
         Gate::policy(Role::class, RolePolicy::class);
