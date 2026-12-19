@@ -16,11 +16,18 @@
         'creditPath' => $creditPath,
     ];
     $kindLabel = match ($kind) {
-        'image' => 'image',
-        'document' => 'PDF document',
-        'video' => 'video',
-        'audio' => 'audio file',
-        default => 'file',
+        'image' => 'an image',
+        'document' => 'a PDF document',
+        'video' => 'a video',
+        'audio' => 'an audio file',
+        default => 'a file',
+    };
+    $kindHeading = match ($kind) {
+        'image' => 'Image',
+        'document' => 'PDF Document',
+        'video' => 'Video',
+        'audio' => 'Audio File',
+        default => 'File',
     };
 @endphp
 
@@ -98,7 +105,7 @@
                 </div>
                 <div class="kmd-mp-drop-text">
                     <p class="kmd-mp-drop-title">
-                        <span x-text="dragging ? 'Drop {{ $kindLabel }} to upload' : 'Upload a {{ $kindLabel }} or pick from gallery'"></span>
+                        <span x-text="dragging ? 'Drop {{ $kindLabel }} to upload' : 'Upload {{ $kindLabel }} or pick from gallery'"></span>
                     </p>
                     <p class="kmd-mp-drop-sub">Drag &amp; drop here, browse your device, or reuse existing library media.</p>
                 </div>
@@ -127,7 +134,7 @@
             >
                 <div class="kmd-editor-modal kmd-mp-modal" role="dialog" aria-modal="true" aria-label="Media Gallery">
                     <div class="kmd-editor-modal-header">
-                        <span>Media Gallery — {{ ucfirst($kindLabel) }}</span>
+                        <span>Media Gallery — {{ $kindHeading }}</span>
                         <button type="button" @click="modalOpen = false" class="kmd-editor-btn" aria-label="Close gallery">✕</button>
                     </div>
 
@@ -153,7 +160,7 @@
                         </template>
 
                         <template x-if="!loading && items.length === 0">
-                            <p class="kmd-mp-empty">No matching media found. Upload a new {{ $kindLabel }} using the button above.</p>
+                            <p class="kmd-mp-empty">No matching media found. Upload {{ $kindLabel }} using the button above.</p>
                         </template>
 
                         <template x-if="!loading && items.length > 0">
