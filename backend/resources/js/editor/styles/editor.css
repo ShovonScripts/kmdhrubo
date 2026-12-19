@@ -326,3 +326,89 @@ html.dark .fi-topbar {
   font-size: 0.875rem;
   color: #737373;
 }
+
+/* System Health Page */
+.kmd-health-panel {
+  border: 1px solid #e5e5e5;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  overflow: hidden;
+  animation: kmd-admin-fade-up 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.dark .kmd-health-panel {
+  border-color: #262626;
+  background: #000000;
+}
+
+.kmd-health-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+.kmd-health-row:first-child {
+  border-top: 0;
+}
+
+.dark .kmd-health-row {
+  border-top-color: #222222;
+}
+
+.kmd-health-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.dark .kmd-health-name {
+  color: #fafafa;
+}
+
+.kmd-health-detail {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  color: #6e6e68;
+}
+
+.dark .kmd-health-detail {
+  color: #a3a3a3;
+}
+
+.kmd-health-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.kmd-health-badge.is-ok {
+  background: rgba(30, 58, 138, 0.1);
+  color: #1e3a8a;
+  border: 1px solid rgba(30, 58, 138, 0.25);
+}
+
+.dark .kmd-health-badge.is-ok {
+  background: rgba(96, 165, 250, 0.14);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.kmd-health-badge.is-warn {
+  background: #f4f4f1;
+  color: #000000;
+  border: 1px solid #d0d0c9;
+}
+
+.dark .kmd-health-badge.is-warn {
+  background: #141414;
+  color: #fafafa;
+  border: 1px solid #3a3a3a;
+}
