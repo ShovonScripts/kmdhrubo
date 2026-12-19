@@ -219,3 +219,122 @@ export const PageSchema = z.object({
   published_at: z.string().nullable().optional(),
   seo: SeoSchema,
 });
+
+export const TalkShowSummarySchema = z.object({
+  headline: z.string(),
+  subheadline: z.string().nullable().optional(),
+  slug: z.string(),
+  mode: z.enum(['embed', 'external']),
+  youtube_id: z.string().nullable().optional(),
+  external_url: z.string().nullable().optional(),
+  external_source_name: z.string().nullable().optional(),
+  program_name: z.string().nullable().optional(),
+  show_date: z.string(),
+  is_featured: z.boolean(),
+  thumbnail: MediaSchema.nullable().optional(),
+  category: CategoryRefSchema.nullable().optional(),
+});
+
+export const TalkShowDetailSchema = TalkShowSummarySchema.extend({
+  description: z.record(z.string(), z.unknown()).nullable().optional(),
+  description_text: z.string().nullable().optional(),
+  guests: z.array(z.record(z.string(), z.unknown())).default([]),
+  hosts: z.array(z.record(z.string(), z.unknown())).default([]),
+});
+
+export const PublicationSchema = z.object({
+  headline: z.string(),
+  slug: z.string(),
+  published_on: z.string(),
+  description: z.string().nullable().optional(),
+  original_url: z.string(),
+  is_featured: z.boolean(),
+  outlet: z.object({
+    name: z.string(),
+    slug: z.string(),
+    logo: MediaSchema.nullable().optional(),
+  }),
+  category: CategoryRefSchema.nullable().optional(),
+});
+
+export const ResearchSummarySchema = z.object({
+  title: z.string(),
+  slug: z.string(),
+  type: z.string(),
+  research_status: z.string(),
+  venue: z.string().nullable().optional(),
+  publication_date: z.string().nullable().optional(),
+  doi: z.string().nullable().optional(),
+  is_featured: z.boolean(),
+  thumbnail: MediaSchema.nullable().optional(),
+  category: CategoryRefSchema.nullable().optional(),
+});
+
+export const ResearchDetailSchema = ResearchSummarySchema.extend({
+  abstract: z.record(z.string(), z.unknown()).nullable().optional(),
+  abstract_text: z.string().nullable().optional(),
+  authors: z.array(z.record(z.string(), z.unknown())).default([]),
+  doi_url: z.string().nullable().optional(),
+  citation_text: z.string().nullable().optional(),
+  citation_bibtex: z.string().nullable().optional(),
+  external_url: z.string().nullable().optional(),
+  keywords: z.array(z.string()).default([]),
+  files: z
+    .array(
+      z.object({
+        id: z.string(),
+        label: z.string(),
+        file_kind: z.string(),
+        size_bytes: z.number(),
+        download_count: z.number(),
+        download_url: z.string(),
+      }),
+    )
+    .default([]),
+});
+
+export const PhotoSchema = z.object({
+  title: z.string(),
+  slug: z.string(),
+  caption: z.string().nullable().optional(),
+  description: z.string().nullable().optional(),
+  alt_text: z.string(),
+  location_name: z.string().nullable().optional(),
+  taken_at: z.string().nullable().optional(),
+  exif: z.record(z.string(), z.unknown()).default({}),
+  credit: z.string().nullable().optional(),
+  media: MediaSchema,
+  album: z.object({ title: z.string(), slug: z.string() }).nullable().optional(),
+});
+
+export type PhotoDto = z.infer<typeof PhotoSchema>;
+
+export const AlbumSummarySchema = z.object({
+  title: z.string(),
+  slug: z.string(),
+  description: z.string().nullable().optional(),
+  event_date: z.string().nullable().optional(),
+  location_name: z.string().nullable().optional(),
+  photos_count: z.number(),
+  cover: MediaSchema.nullable().optional(),
+});
+
+export const AlbumDetailSchema = z.object({
+  title: z.string(),
+  slug: z.string(),
+  description: z.string().nullable().optional(),
+  event_date: z.string().nullable().optional(),
+  location_name: z.string().nullable().optional(),
+  photos: z.array(PhotoSchema).default([]),
+});
+
+export const AchievementSchema = z.object({
+  title: z.string(),
+  slug: z.string(),
+  type: z.string(),
+  issuer: z.string().nullable().optional(),
+  achieved_on: z.string(),
+  description: z.string().nullable().optional(),
+  url: z.string().nullable().optional(),
+  is_featured: z.boolean(),
+});

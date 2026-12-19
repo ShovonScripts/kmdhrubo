@@ -7,9 +7,14 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\MediaResource;
 use App\Http\Resources\PostSummaryResource;
+use App\Models\Achievement;
 use App\Models\Page;
+use App\Models\Photo;
 use App\Models\Post;
 use App\Models\Profile;
+use App\Models\Publication;
+use App\Models\ResearchProject;
+use App\Models\TalkShow;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -35,22 +40,27 @@ class HomeController extends Controller
 
             $items = match ($section->type) {
                 'featured_posts' => PostSummaryResource::collection(
-                    Post::query()
-                        ->published()
-                        ->featured()
-                        ->with(['featuredMedia', 'categories', 'tags'])
-                        ->latest('published_at')
-                        ->limit($limit)
-                        ->get()
+                    Post::query()->published()->featured()->with(['featuredMedia', 'categories', 'tags'])->latest('published_at')->limit($limit)->get()
                 )->resolve($request),
                 'latest_posts' => PostSummaryResource::collection(
-                    Post::query()
-                        ->published()
-                        ->with(['featuredMedia', 'categories', 'tags'])
-                        ->latest('published_at')
-                        ->limit($limit)
-                        ->get()
+                    Post::query()->published()->with(['featuredMedia', 'categories', 'tags'])->latest('published_at')->limit($limit)->get()
                 )->resolve($request),
+                'latest_publications' => Publication::query()->published()->with(['mediaOrganization.logo', 'category'])->orderByDesc('published_on')->limit($limit)->get()
+                    ->map(fn (Publication $p): array => PublicationController::formatItem($p, $request))->all(),
+                'featured_talk_shows' => TalkShow::query()->published()->where('is_featured', true)->with(['thumbnail', 'category'])->orderByDesc('show_date')->limit($limit)->get()
+                    ->map(fn (TalkShow $s): array => TalkShowController::formatSummary($s, $request))->all(),
+                'featured_research' => ResearchProject::query()->published()->where('is_featured', true)->with(['category', 'thumbnail'])->orderByDesc('publication_date')->limit($limit)->get()
+                    ->map(fn (ResearchProject $r): array => ResearchController::formatSummary($r, $request))->all(),
+                'featured_photography' => Photo::query()->published()->where('is_featured', true)->with(['media', 'album'])->orderByDesc('taken_at')->limit($limit)->get()
+                    ->map(fn (Photo $p): array => PhotographyController::formatPhoto($p, $request))->all(),
+                'achievements_strip' => Achievement::query()->published()->orderByDesc('achieved_on')->limit($limit)->get()
+                    ->map(fn (Achievement $a): array => [
+                        'title' => $a->title,
+                        'slug' => $a->slug,
+                        'type' => $a->type->value,
+                        'issuer' => $a->issuer,
+                        'achieved_on' => $a->achieved_on->format('Y-m-d'),
+                    ])->all(),
                 default => [],
             };
 

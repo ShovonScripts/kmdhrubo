@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App\Services\Search;
 
 use App\Enums\ContentStatus;
+use App\Enums\TalkShowMode;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Publication;
+use App\Models\ResearchProject;
 use App\Models\SearchIndex;
+use App\Models\TalkShow;
 
 class SearchIndexer
 {
@@ -53,6 +57,69 @@ class SearchIndexer
                 'url_path' => $page->slug === 'home' ? '/' : "/{$page->slug}",
                 'external_url' => null,
                 'published_at' => $page->published_at,
+            ],
+        );
+    }
+
+    public function indexTalkShow(TalkShow $show): void
+    {
+        if ($show->status !== ContentStatus::Published || $show->trashed()) {
+            $this->remove('talk_show', $show->id);
+
+            return;
+        }
+
+        SearchIndex::query()->updateOrCreate(
+            ['searchable_type' => 'talk_show', 'searchable_id' => $show->id],
+            [
+                'content_type' => 'talk_show',
+                'title' => $show->headline,
+                'body' => trim(implode(' ', array_filter([$show->subheadline, $show->program_name, $show->description_text]))),
+                'url_path' => $show->mode === TalkShowMode::Embed ? "/talk-shows/{$show->slug}" : null,
+                'external_url' => $show->mode === TalkShowMode::External ? $show->external_url : null,
+                'published_at' => $show->published_at,
+            ],
+        );
+    }
+
+    public function indexPublication(Publication $publication): void
+    {
+        if ($publication->status !== ContentStatus::Published || $publication->trashed()) {
+            $this->remove('publication', $publication->id);
+
+            return;
+        }
+
+        SearchIndex::query()->updateOrCreate(
+            ['searchable_type' => 'publication', 'searchable_id' => $publication->id],
+            [
+                'content_type' => 'publication',
+                'title' => $publication->headline,
+                'body' => (string) ($publication->description ?? ''),
+                'url_path' => null,
+                'external_url' => $publication->original_url,
+                'published_at' => $publication->published_at,
+            ],
+        );
+    }
+
+    public function indexResearch(ResearchProject $project): void
+    {
+        if ($project->status !== ContentStatus::Published || $project->trashed()) {
+            $this->remove('research_project', $project->id);
+
+            return;
+        }
+
+        SearchIndex::query()->updateOrCreate(
+            ['searchable_type' => 'research_project', 'searchable_id' => $project->id],
+            [
+                'content_type' => 'research',
+                'title' => $project->title,
+                'body' => trim(implode(' ', array_filter([$project->venue, $project->abstract_text]))),
+                'url_path' => "/research/{$project->slug}",
+                'external_url' => null,
+                'published_at' => $project->published_at,
             ],
         );
     }

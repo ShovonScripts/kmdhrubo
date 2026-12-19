@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Models\Achievement;
 use App\Models\Education;
 use App\Models\Experience;
 use App\Models\Profile;
@@ -52,8 +53,6 @@ class ProfileResource extends JsonResource
         $timeline = $this->experiences
             ->where('is_visible', true)
             ->where('show_on_timeline', true)
-            ->sortByDesc('start_date')
-            ->values()
             ->map(fn (Experience $item): array => [
                 'date' => $item->start_date->format('Y-m-d'),
                 'end_date' => $item->end_date?->format('Y-m-d'),
@@ -61,7 +60,24 @@ class ProfileResource extends JsonResource
                 'title' => $item->role_title,
                 'subtitle' => $item->organization,
                 'description' => $item->description,
-            ])->all();
+            ])
+            ->concat(
+                Achievement::query()
+                    ->published()
+                    ->where('show_on_timeline', true)
+                    ->get()
+                    ->map(fn (Achievement $a): array => [
+                        'date' => $a->achieved_on->format('Y-m-d'),
+                        'end_date' => null,
+                        'kind' => 'achievement',
+                        'title' => $a->title,
+                        'subtitle' => $a->issuer ?? '',
+                        'description' => $a->description,
+                    ])
+            )
+            ->sortByDesc('date')
+            ->values()
+            ->all();
 
         return [
             'display_name' => $this->display_name,

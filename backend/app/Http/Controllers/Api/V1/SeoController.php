@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\TalkShowMode;
 use App\Http\Controllers\Controller;
+use App\Models\Album;
 use App\Models\Page;
+use App\Models\Photo;
 use App\Models\Post;
 use App\Models\Redirect;
+use App\Models\ResearchProject;
+use App\Models\TalkShow;
 use Illuminate\Http\JsonResponse;
 
 class SeoController extends Controller
@@ -19,6 +24,11 @@ class SeoController extends Controller
             ['url' => $frontendUrl.'/', 'last_modified' => now()->toIso8601ZuluString()],
             ['url' => $frontendUrl.'/about', 'last_modified' => now()->toIso8601ZuluString()],
             ['url' => $frontendUrl.'/blog', 'last_modified' => now()->toIso8601ZuluString()],
+            ['url' => $frontendUrl.'/talk-shows', 'last_modified' => now()->toIso8601ZuluString()],
+            ['url' => $frontendUrl.'/publications', 'last_modified' => now()->toIso8601ZuluString()],
+            ['url' => $frontendUrl.'/research', 'last_modified' => now()->toIso8601ZuluString()],
+            ['url' => $frontendUrl.'/photography', 'last_modified' => now()->toIso8601ZuluString()],
+            ['url' => $frontendUrl.'/achievements', 'last_modified' => now()->toIso8601ZuluString()],
         ];
 
         Post::query()
@@ -33,6 +43,47 @@ class SeoController extends Controller
                 $entries[] = [
                     'url' => "{$frontendUrl}/blog/{$post->slug}",
                     'last_modified' => ($post->updated_at ?? $post->published_at)?->toIso8601ZuluString(),
+                ];
+            });
+
+        TalkShow::query()
+            ->published()
+            ->where('mode', TalkShowMode::Embed->value)
+            ->get()
+            ->each(function (TalkShow $show) use (&$entries, $frontendUrl): void {
+                $entries[] = [
+                    'url' => "{$frontendUrl}/talk-shows/{$show->slug}",
+                    'last_modified' => ($show->updated_at ?? $show->published_at)?->toIso8601ZuluString(),
+                ];
+            });
+
+        ResearchProject::query()
+            ->published()
+            ->get()
+            ->each(function (ResearchProject $project) use (&$entries, $frontendUrl): void {
+                $entries[] = [
+                    'url' => "{$frontendUrl}/research/{$project->slug}",
+                    'last_modified' => ($project->updated_at ?? $project->published_at)?->toIso8601ZuluString(),
+                ];
+            });
+
+        Album::query()
+            ->published()
+            ->get()
+            ->each(function (Album $album) use (&$entries, $frontendUrl): void {
+                $entries[] = [
+                    'url' => "{$frontendUrl}/photography/albums/{$album->slug}",
+                    'last_modified' => ($album->updated_at ?? $album->published_at)?->toIso8601ZuluString(),
+                ];
+            });
+
+        Photo::query()
+            ->published()
+            ->get()
+            ->each(function (Photo $photo) use (&$entries, $frontendUrl): void {
+                $entries[] = [
+                    'url' => "{$frontendUrl}/photography/photos/{$photo->slug}",
+                    'last_modified' => ($photo->updated_at ?? $photo->published_at)?->toIso8601ZuluString(),
                 ];
             });
 
