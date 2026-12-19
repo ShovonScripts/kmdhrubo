@@ -78,7 +78,6 @@ class ResearchProjectResource extends Resource
                         ->searchable()
                         ->preload(),
                     TagsInput::make('keywords')->label('Keywords'),
-                    TiptapEditor::make('abstract_json')->label('Abstract')->preset('basic')->columnSpanFull(),
                 ]),
             Section::make('Authors & Citations')
                 ->schema([
@@ -93,6 +92,11 @@ class ResearchProjectResource extends Resource
                         ->columns(4),
                     Textarea::make('citation_text')->label('Citation (APA/MLA)')->rows(3),
                     Textarea::make('citation_bibtex')->label('BibTeX')->rows(4),
+                ]),
+            Section::make('Abstract')
+                ->columnSpanFull()
+                ->schema([
+                    TiptapEditor::make('abstract_json')->hiddenLabel()->preset('basic')->columnSpanFull(),
                 ]),
             Section::make('Files')
                 ->schema([

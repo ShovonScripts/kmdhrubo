@@ -1,5 +1,6 @@
 .kmd-editor-shell {
   position: relative;
+  width: 100%;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.78);
@@ -232,8 +233,8 @@
 .kmd-editor-workspace {
   display: flex;
   flex: 1;
-  min-height: 440px;
-  max-height: 70vh;
+  min-height: 520px;
+  max-height: 76vh;
 }
 
 .kmd-editor-shell.is-fullscreen .kmd-editor-workspace {
@@ -244,6 +245,7 @@
   flex: 1;
   min-width: 0;
   overflow-y: auto;
+  padding: 1.5rem 1.25rem;
 }
 
 .kmd-outline-drawer {
@@ -423,10 +425,30 @@
 
 .kmd-editor-content {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.125rem;
-  line-height: 1.75;
-  max-width: 72ch;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  min-height: 460px;
+  max-width: 74ch;
   margin: 0 auto;
+  padding: 2.25rem 2.75rem;
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.015);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+
+.dark .kmd-editor-content {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 640px) {
+  .kmd-editor-surface {
+    padding: 0.75rem 0.5rem;
+  }
+  .kmd-editor-content {
+    padding: 1.25rem 1.15rem;
+  }
 }
 
 .kmd-editor-content .is-editor-empty:first-child::before {

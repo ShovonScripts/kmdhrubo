@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources;
 
+use App\Filament\Forms\Components\TiptapEditor;
 use App\Filament\Resources\ProfileResource\Pages;
 use App\Models\Profile;
 use Filament\Actions\EditAction;
@@ -41,9 +42,11 @@ class ProfileResource extends Resource
                     TextInput::make('public_email')->label('Public Email')->email()->maxLength(191),
                 ]),
             Section::make('Biography')
+                ->columns(2)
+                ->columnSpanFull()
                 ->schema([
-                    Textarea::make('short_bio')->label('Short Bio')->maxLength(600)->rows(3),
-                    Textarea::make('bio_text')->label('Biography (Plain Text until Tiptap Editor in Phase 2)')->rows(8),
+                    Textarea::make('short_bio')->label('Short Bio')->maxLength(600)->rows(3)->columnSpanFull(),
+                    TiptapEditor::make('bio_json')->label('Biography')->preset('standard')->columnSpanFull(),
                     TagsInput::make('research_interests')->label('Research Interests'),
                     TagsInput::make('expertise')->label('Expertise'),
                 ]),

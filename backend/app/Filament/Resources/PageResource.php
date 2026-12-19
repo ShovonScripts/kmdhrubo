@@ -44,6 +44,8 @@ class PageResource extends Resource
     {
         return $schema->components([
             Section::make('Page')
+                ->columns(2)
+                ->columnSpanFull()
                 ->schema([
                     TextInput::make('title')
                         ->label('Title')
@@ -63,13 +65,18 @@ class PageResource extends Resource
                         ->default(ContentStatus::Draft->value)
                         ->required(),
                     DateTimePicker::make('published_at')->label('Published At (UTC)'),
-                    Toggle::make('show_in_search')->label('Show in Search')->default(true),
+                    Toggle::make('show_in_search')->label('Show in Search')->default(true)->columnSpanFull(),
+                ]),
+            Section::make('Page Content')
+                ->columnSpanFull()
+                ->schema([
                     TiptapEditor::make('content_json')
-                        ->label('Page Content')
+                        ->hiddenLabel()
                         ->preset('standard')
                         ->columnSpanFull(),
                 ]),
             Section::make('Sections (Homepage / Modular)')
+                ->columnSpanFull()
                 ->schema([
                     Repeater::make('sections')
                         ->relationship()

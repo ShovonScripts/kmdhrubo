@@ -92,9 +92,14 @@ class TalkShowResource extends Resource
                         ->searchable()
                         ->preload(),
                 ]),
-            Section::make('Description & Participants')
+            Section::make('Description')
+                ->columnSpanFull()
                 ->schema([
-                    TiptapEditor::make('description_json')->label('Description')->preset('basic')->columnSpanFull(),
+                    TiptapEditor::make('description_json')->hiddenLabel()->preset('basic')->columnSpanFull(),
+                ]),
+            Section::make('Participants')
+                ->columnSpanFull()
+                ->schema([
                     Repeater::make('guests')->label('Guests')->schema([
                         TextInput::make('name')->required(),
                         TextInput::make('title'),

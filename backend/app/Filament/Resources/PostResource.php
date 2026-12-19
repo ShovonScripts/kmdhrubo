@@ -67,10 +67,6 @@ class PostResource extends Resource
                         ->unique(ignoreRecord: true)
                         ->maxLength(191),
                     Textarea::make('excerpt')->label('Excerpt')->maxLength(500)->rows(3),
-                    TiptapEditor::make('content_json')
-                        ->label('Body')
-                        ->preset('full')
-                        ->columnSpanFull(),
                 ]),
             Section::make('Taxonomy & Media')
                 ->schema([
@@ -99,7 +95,18 @@ class PostResource extends Resource
                     TextInput::make('featured_image_caption')->label('Featured Image Caption')->maxLength(300),
                     TextInput::make('featured_image_credit')->label('Featured Image Credit')->maxLength(160),
                 ]),
+            Section::make('Body')
+                ->description('Type "/" for quick blocks, use Ctrl+F to find & replace, or toggle Outline / Zen Mode.')
+                ->columnSpanFull()
+                ->schema([
+                    TiptapEditor::make('content_json')
+                        ->hiddenLabel()
+                        ->preset('full')
+                        ->columnSpanFull(),
+                ]),
             Section::make('Publishing & Options')
+                ->columns(2)
+                ->columnSpanFull()
                 ->schema([
                     TextInput::make('reading_time_minutes')->label('Reading Time (min)')->numeric()->default(1),
                     Toggle::make('reading_time_is_manual')->label('Manual Reading Time Override'),
