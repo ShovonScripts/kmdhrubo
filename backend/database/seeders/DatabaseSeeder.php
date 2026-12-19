@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             PageSeeder::class,
             MenuSeeder::class,
+            NotificationPreferencesSeeder::class,
         ]);
     }
 }
