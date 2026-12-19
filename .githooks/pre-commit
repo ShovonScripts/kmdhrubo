@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -e
+
+if [ -x "backend/vendor/bin/pint" ]; then
+  (cd backend && ./vendor/bin/pint --test)
+fi
+
+if [ -f "frontend/package.json" ] && [ -d "frontend/node_modules" ]; then
+  (cd frontend && npm run lint)
+fi

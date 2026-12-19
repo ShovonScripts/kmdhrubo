@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "../styles/prose-editorial.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f4f4f4;
+  --fg: #0a0a0a;
+  --fg-secondary: #525252;
+  --fg-muted: #737373;
+  --border: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --inverse-bg: #0a0a0a;
+  --inverse-fg: #ffffff;
+  --focus: #0a0a0a;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --highlight: #e5e5e5;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --fg: #fafafa;
+  --fg-secondary: #a3a3a3;
+  --fg-muted: #8a8a8a;
+  --border: #262626;
+  --border-strong: #3a3a3a;
+  --inverse-bg: #fafafa;
+  --inverse-fg: #0a0a0a;
+  --focus: #fafafa;
+  --overlay: rgba(0, 0, 0, 0.75);
+  --highlight: #3a3a3a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-inverse-bg: var(--inverse-bg);
+  --color-inverse-fg: var(--inverse-fg);
+  --color-focus: var(--focus);
+  --color-overlay: var(--overlay);
+  --color-highlight: var(--highlight);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
