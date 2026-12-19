@@ -45,4 +45,9 @@ return [
         'secret_key' => env('TURNSTILE_SECRET_KEY', ''),
     ],
 
+    'telegram' => [
+        'bot_token' => env('TELEGRAM_BOT_TOKEN', ''),
+        'default_chat_id' => env('TELEGRAM_DEFAULT_CHAT_ID', ''),
+    ],
+
 ];

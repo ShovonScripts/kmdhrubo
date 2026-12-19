@@ -18,10 +18,14 @@ class SendTelegramMessage implements ShouldQueue
     /** @var list<int> */
     public array $backoff = [10, 30, 120, 300, 900];
 
+    /**
+     * @param  array{parse_mode?: string|null, disable_web_page_preview?: bool, disable_notification?: bool, message_thread_id?: int|null}  $options
+     */
     public function __construct(
         public readonly int $logId,
         public readonly string $chatId,
         public readonly string $message,
+        public readonly array $options = [],
     ) {
         $this->onQueue('notifications');
     }
@@ -34,7 +38,7 @@ class SendTelegramMessage implements ShouldQueue
         }
 
         $log->increment('attempts');
-        $result = $client->sendMessage($this->chatId, $this->message);
+        $result = $client->sendMessage($this->chatId, $this->message, $this->options);
 
         if ($result['ok']) {
             $log->update([
