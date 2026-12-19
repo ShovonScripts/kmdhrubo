@@ -25,9 +25,9 @@ class RoleResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-shield-check';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Access & Security';
+    protected static string|\UnitEnum|null $navigationGroup = 'Settings & Access';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 5;
 
     protected static ?string $navigationLabel = 'Roles & Access';
 

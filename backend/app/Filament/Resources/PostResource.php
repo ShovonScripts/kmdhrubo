@@ -44,7 +44,7 @@ class PostResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Editorial';
+    protected static string|\UnitEnum|null $navigationGroup = 'Content & Publishing';
 
     protected static ?string $navigationLabel = 'Articles';
 

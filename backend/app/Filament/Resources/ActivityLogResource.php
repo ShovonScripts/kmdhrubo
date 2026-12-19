@@ -21,11 +21,11 @@ class ActivityLogResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-list';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Access & Security';
+    protected static string|\UnitEnum|null $navigationGroup = 'Settings & Access';
 
     protected static ?string $navigationLabel = 'Activity Logs';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 6;
 
     public static function canAccess(): bool
     {

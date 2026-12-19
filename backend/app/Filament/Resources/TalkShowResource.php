@@ -37,9 +37,9 @@ class TalkShowResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-tv';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Content Modules';
+    protected static string|\UnitEnum|null $navigationGroup = 'Content & Publishing';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {

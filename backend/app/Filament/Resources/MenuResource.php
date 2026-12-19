@@ -23,7 +23,7 @@ class MenuResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-bars-3';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Site Structure';
+    protected static string|\UnitEnum|null $navigationGroup = 'Site & Pages';
 
     protected static ?int $navigationSort = 2;
 

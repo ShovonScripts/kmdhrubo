@@ -34,9 +34,9 @@ class PhotoResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-camera';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Content Modules';
+    protected static string|\UnitEnum|null $navigationGroup = 'Content & Publishing';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 6;
 
     public static function form(Schema $schema): Schema
     {

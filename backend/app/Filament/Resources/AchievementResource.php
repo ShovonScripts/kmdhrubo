@@ -34,9 +34,9 @@ class AchievementResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-trophy';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Content Modules';
+    protected static string|\UnitEnum|null $navigationGroup = 'Content & Publishing';
 
-    protected static ?int $navigationSort = 6;
+    protected static ?int $navigationSort = 7;
 
     public static function form(Schema $schema): Schema
     {

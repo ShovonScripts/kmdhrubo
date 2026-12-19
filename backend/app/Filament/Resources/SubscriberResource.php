@@ -19,9 +19,9 @@ class SubscriberResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-at-symbol';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Engagement';
+    protected static string|\UnitEnum|null $navigationGroup = 'Audience & Analytics';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 3;
 
     public static function table(Table $table): Table
     {

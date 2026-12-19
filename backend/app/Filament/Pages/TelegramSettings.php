@@ -28,7 +28,7 @@ class TelegramSettings extends Page implements HasForms
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-bell';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Configuration';
+    protected static string|\UnitEnum|null $navigationGroup = 'Settings & Access';
 
     protected static ?int $navigationSort = 2;
 

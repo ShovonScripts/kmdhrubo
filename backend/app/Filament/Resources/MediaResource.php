@@ -28,7 +28,7 @@ class MediaResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-photo';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Media & Structure';
+    protected static string|\UnitEnum|null $navigationGroup = 'Media & Taxonomy';
 
     protected static ?int $navigationSort = 1;
 

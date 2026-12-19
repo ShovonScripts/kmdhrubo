@@ -24,7 +24,7 @@ class SystemHealth extends Page
 {
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-heart';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Configuration';
+    protected static string|\UnitEnum|null $navigationGroup = 'Settings & Access';
 
     protected static ?int $navigationSort = 3;
 

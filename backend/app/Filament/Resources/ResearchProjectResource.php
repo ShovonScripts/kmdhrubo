@@ -41,11 +41,11 @@ class ResearchProjectResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-beaker';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Content Modules';
+    protected static string|\UnitEnum|null $navigationGroup = 'Content & Publishing';
 
     protected static ?string $navigationLabel = 'Research';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     public static function form(Schema $schema): Schema
     {
