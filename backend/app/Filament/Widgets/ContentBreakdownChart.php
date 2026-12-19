@@ -34,7 +34,7 @@ class ContentBreakdownChart extends ChartWidget
                         Achievement::query()->published()->count(),
                     ],
                     'backgroundColor' => [
-                        '#161615',
+                        '#000000',
                         '#3f3f3c',
                         '#686862',
                         '#8c8c84',

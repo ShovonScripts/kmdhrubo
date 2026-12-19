@@ -45,8 +45,8 @@ class VisitorsTrendChart extends ChartWidget
                 [
                     'label' => 'Pageviews',
                     'data' => $pageviews,
-                    'borderColor' => '#161615',
-                    'backgroundColor' => 'rgba(22, 22, 21, 0.08)',
+                    'borderColor' => '#000000',
+                    'backgroundColor' => 'rgba(0, 0, 0, 0.08)',
                     'fill' => true,
                     'tension' => 0.35,
                 ],

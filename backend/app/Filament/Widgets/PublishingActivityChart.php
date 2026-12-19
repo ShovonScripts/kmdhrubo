@@ -37,7 +37,7 @@ class PublishingActivityChart extends ChartWidget
                 [
                     'label' => 'Articles',
                     'data' => $postsData,
-                    'backgroundColor' => '#161615',
+                    'backgroundColor' => '#000000',
                     'borderRadius' => 3,
                 ],
                 [

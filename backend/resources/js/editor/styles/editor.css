@@ -1,12 +1,12 @@
 .kmd-editor-shell {
   border: 1px solid #d4d4d4;
   background: #ffffff;
-  color: #0a0a0a;
+  color: #000000;
 }
 
 .dark .kmd-editor-shell {
   border-color: #3a3a3a;
-  background: #0a0a0a;
+  background: #000000;
   color: #fafafa;
 }
 
@@ -53,13 +53,13 @@
 }
 
 .kmd-editor-btn.is-active {
-  background: #0a0a0a;
+  background: #000000;
   color: #ffffff;
 }
 
 .dark .kmd-editor-btn.is-active {
   background: #fafafa;
-  color: #0a0a0a;
+  color: #000000;
 }
 
 .kmd-editor-content {
@@ -115,7 +115,7 @@
   border-radius: 0.5rem;
   border: 1px solid #e5e5e5;
   background: #ffffff;
-  color: #161615;
+  color: #000000;
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1;
@@ -133,14 +133,21 @@
 }
 
 .dark .kmd-admin-theme-btn {
-  border-color: #2e2e2a;
-  background: #181816;
-  color: #eaeae5;
+  border-color: #262626;
+  background: #000000;
+  color: #fafafa;
 }
 
 .dark .kmd-admin-theme-btn:hover {
-  background: #222220;
-  border-color: #3a3a35;
+  background: #141414;
+  border-color: #3a3a3a;
+}
+
+html.dark body,
+html.dark .fi-body,
+html.dark .fi-sidebar,
+html.dark .fi-topbar {
+  background-color: #000000 !important;
 }
 
 /* Monochrome editorial refinement for Filament cards & topbar */

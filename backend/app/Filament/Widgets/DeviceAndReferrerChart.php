@@ -28,7 +28,7 @@ class DeviceAndReferrerChart extends ChartWidget
                 [
                     'label' => 'Sessions',
                     'data' => [$desktop, $mobile, $tablet],
-                    'backgroundColor' => ['#161615', '#686862', '#b4b4ac'],
+                    'backgroundColor' => ['#000000', '#686862', '#b4b4ac'],
                     'borderWidth' => 0,
                 ],
             ],
