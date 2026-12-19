@@ -69,6 +69,8 @@ class RoleResource extends Resource
                         })
                         ->afterStateHydrated(function (ToggleButtons $component, ?Role $record): void {
                             if (! $record) {
+                                $component->state('no_permissions');
+
                                 return;
                             }
                             $count = $record->permissions()->count();

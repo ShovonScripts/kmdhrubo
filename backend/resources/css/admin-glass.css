@@ -376,6 +376,7 @@
   transform: translateY(-1px);
 }
 
+.fi-panel-admin .fi-fo-toggle-buttons .fi-btn[aria-pressed="true"],
 .fi-panel-admin .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input:checked + .fi-btn,
 .fi-panel-admin .fi-fo-toggle-buttons .fi-btn:has(:checked),
 .fi-panel-admin .fi-fo-toggle-buttons .fi-fo-toggle-buttons-btn-ctn:has(:checked) .fi-btn {
@@ -385,6 +386,7 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
 }
 
+.dark .fi-panel-admin .fi-fo-toggle-buttons .fi-btn[aria-pressed="true"],
 .dark .fi-panel-admin .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input:checked + .fi-btn,
 .dark .fi-panel-admin .fi-fo-toggle-buttons .fi-btn:has(:checked),
 .dark .fi-panel-admin .fi-fo-toggle-buttons .fi-fo-toggle-buttons-btn-ctn:has(:checked) .fi-btn {
