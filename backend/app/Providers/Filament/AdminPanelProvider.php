@@ -49,8 +49,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 NavigationGroup::make('Content & Publishing')
-                    ->collapsible()
-                    ->collapsed(false),
+                    ->collapsible(),
                 NavigationGroup::make('Media & Taxonomy')
                     ->collapsible()
                     ->collapsed(),
