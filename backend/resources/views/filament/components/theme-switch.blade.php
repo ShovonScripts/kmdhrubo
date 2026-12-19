@@ -9,16 +9,21 @@
             window.dispatchEvent(new CustomEvent('theme-changed', { detail: mode }));
         }
     }"
-    class="flex items-center"
+    class="kmd-admin-theme-wrap"
 >
     <button
         type="button"
         @click="toggle()"
         :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-        class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+        class="kmd-admin-theme-btn"
     >
-        <x-heroicon-o-moon x-show="isDark" class="h-4 w-4" />
-        <x-heroicon-o-sun x-show="!isDark" class="h-4 w-4" />
+        <svg x-show="isDark" x-cloak width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <svg x-show="!isDark" x-cloak width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
         <span x-text="isDark ? 'Dark' : 'Light'"></span>
     </button>
 </div>

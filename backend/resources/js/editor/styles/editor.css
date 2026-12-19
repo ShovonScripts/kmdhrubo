@@ -99,7 +99,63 @@
   color: #8a8a8a;
 }
 
-/* Smooth Filament Admin Dashboard animations */
+/* Smooth Filament Admin Dashboard animations & monochrome polish */
+.kmd-admin-theme-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+.kmd-admin-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.125rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  color: #161615;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.kmd-admin-theme-btn:hover {
+  background: #f4f4f1;
+  border-color: #d0d0c9;
+}
+
+.kmd-admin-theme-btn:active {
+  transform: scale(0.97);
+}
+
+.dark .kmd-admin-theme-btn {
+  border-color: #2e2e2a;
+  background: #181816;
+  color: #eaeae5;
+}
+
+.dark .kmd-admin-theme-btn:hover {
+  background: #222220;
+  border-color: #3a3a35;
+}
+
+/* Monochrome editorial refinement for Filament cards & topbar */
+.fi-topbar {
+  backdrop-filter: blur(8px);
+}
+
+.fi-section,
+.fi-wi-stats-overview-stat,
+.fi-wi-chart,
+.fi-ta-ctn {
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+}
+
 @keyframes kmd-admin-fade-up {
   from {
     opacity: 0;
@@ -113,10 +169,10 @@
 
 .fi-wi-widget,
 .fi-wi-stats-overview-stat {
-  animation: kmd-admin-fade-up 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: kmd-admin-fade-up 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
   transition:
     transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    border-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .fi-wi-stats-overview-stat:hover {
