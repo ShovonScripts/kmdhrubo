@@ -9,34 +9,44 @@ type Props = {
 
 export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-10 text-xs text-fg-muted md:flex-row md:items-center md:justify-between md:px-8 xl:px-12">
-        <div>
-          <span>© {new Date().getFullYear()} {siteName}</span>
+    <footer className="mt-20 border-t border-border bg-surface/50">
+      <div className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 xl:px-12">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-xs">
+            <Link href="/" className="font-serif text-lg font-medium text-fg">
+              {siteName}
+            </Link>
+            <p className="mt-2 text-xs leading-relaxed text-fg-muted">
+              Independent journalism, academic research, essays, and documentary photography.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs text-fg-secondary">
+            {footerItems.map((item) => (
+              <Link
+                key={`${item.label}-${item.url}`}
+                href={item.url}
+                className="transition-colors duration-150 hover:text-fg"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5">
-          {footerItems.map((item) => (
-            <Link
-              key={`${item.label}-${item.url}`}
-              href={item.url}
-              className="hover:text-fg"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-4">
-          {legalItems.map((item) => (
-            <Link
-              key={`${item.label}-${item.url}`}
-              href={item.url}
-              className="hover:text-fg"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
+          <div className="flex flex-wrap items-center gap-5">
+            {legalItems.map((item) => (
+              <Link
+                key={`${item.label}-${item.url}`}
+                href={item.url}
+                className="transition-colors duration-150 hover:text-fg"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

@@ -20,26 +20,23 @@ export default async function Home() {
 
   if (sections.length === 0) {
     return (
-      <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
-        <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
-          KM Dhrubo
-        </p>
-        <h1 className="mt-4 font-serif text-5xl font-medium leading-[1.02] tracking-[-0.025em] text-fg md:text-7xl">
+      <section className="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28 xl:px-12">
+        <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-[-0.025em] text-fg md:text-7xl">
           KM Dhrubo
         </h1>
-        <p className="mt-6 max-w-[60ch] font-serif text-xl leading-[1.45] text-fg-secondary">
+        <p className="mt-6 max-w-[56ch] font-serif text-xl leading-[1.55] text-fg-secondary md:text-2xl">
           Journalist, researcher, author, talk-show host and photographer.
         </p>
-        <div className="mt-10 flex flex-wrap gap-4">
+        <div className="mt-10 flex flex-wrap gap-3">
           <Link
             href="/blog"
-            className="inline-flex h-11 items-center border border-inverse-bg bg-inverse-bg px-6 text-sm font-medium text-inverse-fg transition-colors hover:bg-transparent hover:text-fg"
+            className="inline-flex h-11 items-center rounded-[4px] border border-inverse-bg bg-inverse-bg px-6 text-sm font-medium text-inverse-fg transition-[background-color,color,transform] duration-150 ease-out hover:bg-transparent hover:text-fg active:scale-[0.98]"
           >
-            Read the work
+            Read articles
           </Link>
           <Link
             href="/about"
-            className="inline-flex h-11 items-center border border-border-strong px-6 text-sm font-medium text-fg transition-colors hover:bg-surface-2"
+            className="inline-flex h-11 items-center rounded-[4px] border border-border-strong bg-surface px-6 text-sm font-medium text-fg transition-[background-color,transform] duration-150 ease-out hover:bg-surface-2 active:scale-[0.98]"
           >
             About
           </Link>
@@ -59,52 +56,88 @@ export default async function Home() {
               key={section.id}
               className="mx-auto max-w-[1200px] border-b border-border px-5 py-16 md:px-8 md:py-24 xl:px-12"
             >
-              {section.eyebrow ? (
-                <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
-                  {section.eyebrow}
-                </p>
-              ) : null}
-              <h1 className="mt-4 font-serif text-5xl font-medium leading-[1.02] tracking-[-0.025em] text-fg md:text-7xl">
-                {headline}
-              </h1>
-              {intro ? (
-                <p className="mt-6 max-w-[60ch] font-serif text-xl leading-[1.45] text-fg-secondary">
-                  {intro}
-                </p>
-              ) : null}
-              {section.designations && section.designations.length > 0 ? (
-                <p className="mt-4 text-xs uppercase tracking-[0.06em] text-fg-muted">
-                  {section.designations.join(' · ')}
-                </p>
-              ) : null}
+              <div className="max-w-3xl">
+                <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-[-0.028em] text-fg md:text-7xl">
+                  {headline}
+                </h1>
+                {intro ? (
+                  <p className="mt-6 font-serif text-xl leading-[1.55] text-fg-secondary md:text-2xl">
+                    {intro}
+                  </p>
+                ) : null}
+
+                {section.designations && section.designations.length > 0 ? (
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {section.designations.map((role) => (
+                      <span
+                        key={role}
+                        className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-fg-secondary"
+                      >
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link
+                    href="/blog"
+                    className="inline-flex h-11 items-center rounded-[4px] border border-inverse-bg bg-inverse-bg px-6 text-sm font-medium text-inverse-fg transition-[background-color,color,transform] duration-150 ease-out hover:bg-transparent hover:text-fg active:scale-[0.98]"
+                  >
+                    Read articles
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-11 items-center rounded-[4px] border border-border-strong bg-surface px-6 text-sm font-medium text-fg transition-[background-color,transform] duration-150 ease-out hover:bg-surface-2 active:scale-[0.98]"
+                  >
+                    Get in touch
+                  </Link>
+                </div>
+              </div>
             </section>
           );
         }
 
         if (section.type === 'featured_posts' || section.type === 'latest_posts') {
+          const [lead, ...rest] = section.items;
           return (
             <section
               key={section.id}
-              className="mx-auto max-w-[1200px] border-b border-border px-5 py-16 md:px-8 md:py-24 xl:px-12"
+              className="mx-auto max-w-[1200px] border-b border-border px-5 py-16 md:px-8 md:py-20 xl:px-12"
             >
-              {section.eyebrow ? (
-                <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
-                  {section.eyebrow}
-                </p>
-              ) : null}
-              {section.title ? (
-                <h2 className="mt-2 font-serif text-3xl font-medium tracking-[-0.015em] text-fg">
-                  {section.title}
-                </h2>
-              ) : null}
-              {section.items.length > 0 ? (
-                <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex items-baseline justify-between gap-4">
+                {section.title ? (
+                  <h2 className="font-serif text-2xl font-medium tracking-[-0.015em] text-fg md:text-3xl">
+                    {section.title}
+                  </h2>
+                ) : null}
+                <Link
+                  href="/blog"
+                  className="text-xs font-medium text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
+                >
+                  View all
+                </Link>
+              </div>
+
+              {section.items.length === 0 ? (
+                <p className="mt-6 text-sm text-fg-muted">Nothing published here yet.</p>
+              ) : section.type === 'featured_posts' && lead && rest.length > 0 ? (
+                <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-7">
+                    <PostCard post={lead} variant="lead" />
+                  </div>
+                  <div className="grid grid-cols-1 gap-6 lg:col-span-5">
+                    {rest.map((post) => (
+                      <PostCard key={post.slug} post={post} />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {section.items.map((post) => (
                     <PostCard key={post.slug} post={post} />
                   ))}
                 </div>
-              ) : (
-                <p className="mt-6 text-sm text-fg-muted">Nothing published here yet.</p>
               )}
             </section>
           );

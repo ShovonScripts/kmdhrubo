@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ReadingProgress } from '@/components/article/ReadingProgress';
 import { ResponsiveImage } from '@/components/media/ResponsiveImage';
 import { PostCard } from '@/components/content/PostCard';
 import { RichTextRenderer } from '@/components/renderer/RichTextRenderer';
@@ -54,6 +55,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
+      <ReadingProgress />
       <JsonLd data={articleJsonLd} />
 
       <header className="max-w-[68ch]">
