@@ -29,6 +29,7 @@
 | ADR-020 | Draft preview via short-lived signed preview token + Next.js Draft Mode | Authors preview unpublished content in the real frontend | `GET /api/v1/preview/{type}/{id}` requires service token + signed query |
 | ADR-021 | Image/file uploads never served from the app domain executing scripts; stored under `storage/app/public` or S3, served via `media.kmdhrubo.com` or CDN path | XSS/upload isolation | Optional subdomain `media.` (ASM-12) |
 | ADR-022 | Admin and API share one Laravel codebase and DB but have separate route files and middleware groups | Simplicity | `routes/api.php` (public), `routes/admin` handled by Filament |
+| ADR-025 | Editorial Ink Blue (`#1E3A8A` light / `#60A5FA` dark) adopted as the 3rd accent colour alongside `#000000` and `#FFFFFF` | Owner preference for visual depth & link/chart clarity | Applied to links, active nav, reading progress, Filament primary colour, and dashboard charts |
 
 ## 2. Assumptions
 

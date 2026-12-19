@@ -43,7 +43,7 @@ export function PostCard({ post, variant = 'default' }: Props) {
         {primaryCategory ? (
           <Link
             href={`/blog/category/${primaryCategory.slug}`}
-            className="inline-block text-xs font-medium text-fg-muted transition-colors hover:text-fg"
+            className="inline-block text-xs font-medium text-accent transition-colors hover:text-accent-hover"
           >
             {primaryCategory.name}
           </Link>

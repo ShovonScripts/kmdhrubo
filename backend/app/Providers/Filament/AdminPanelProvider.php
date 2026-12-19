@@ -41,7 +41,7 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode()
             ->login()
             ->colors([
-                'primary' => Color::Neutral,
+                'primary' => Color::hex('#1E3A8A'),
                 'gray' => Color::Neutral,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

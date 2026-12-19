@@ -64,7 +64,7 @@ export function SiteHeader({ siteName, items }: Props) {
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-1 text-[13.5px] transition-colors duration-150 ${
                   isActive
-                    ? 'font-medium text-fg after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1.5px] after:bg-fg'
+                    ? 'font-medium text-fg after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-accent'
                     : 'text-fg-secondary hover:text-fg'
                 }`}
               >
