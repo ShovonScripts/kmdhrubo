@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Widgets\ContentBreakdownChart;
+use App\Filament\Widgets\DeviceAndReferrerChart;
+use App\Filament\Widgets\PlatformStatsWidget;
+use App\Filament\Widgets\PublishingActivityChart;
+use App\Filament\Widgets\RecentContactsWidget;
+use App\Filament\Widgets\VisitorsTrendChart;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -13,7 +19,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Facades\FilamentView;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -46,7 +51,12 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
+                PlatformStatsWidget::class,
+                VisitorsTrendChart::class,
+                ContentBreakdownChart::class,
+                PublishingActivityChart::class,
+                DeviceAndReferrerChart::class,
+                RecentContactsWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

@@ -10,89 +10,70 @@ import {
   type ReactNode,
 } from 'react';
 
-export type Theme = 'system' | 'light' | 'dark';
-export type ResolvedTheme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 type ThemeContextValue = {
   theme: Theme;
-  resolvedTheme: ResolvedTheme;
   setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
 };
 
 const STORAGE_KEY = 'theme';
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'system',
-  resolvedTheme: 'light',
+  theme: 'light',
   setTheme: () => {},
+  toggleTheme: () => {},
 });
 
-function getSystemTheme(): ResolvedTheme {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-function applyTheme(theme: Theme): ResolvedTheme {
-  const resolved = theme === 'system' ? getSystemTheme() : theme;
+function applyTheme(theme: Theme, animate = false): void {
   const root = document.documentElement;
-  root.classList.toggle('dark', resolved === 'dark');
-  root.style.colorScheme = resolved;
-  return resolved;
+  if (animate) {
+    root.classList.add('kmd-theme-transition');
+    window.setTimeout(() => {
+      root.classList.remove('kmd-theme-transition');
+    }, 280);
+  }
+  root.classList.toggle('dark', theme === 'dark');
+  root.style.colorScheme = theme;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'system';
+    if (typeof window === 'undefined') return 'light';
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === 'light' || stored === 'dark' || stored === 'system'
-      ? stored
-      : 'system';
+    return stored === 'dark' ? 'dark' : 'light';
   });
-
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() =>
-    theme === 'system' ? getSystemTheme() : theme,
-  );
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
-    setResolvedTheme(applyTheme(next));
+    applyTheme(next, true);
   }, []);
 
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  }, [theme, setTheme]);
+
   useLayoutEffect(() => {
-    applyTheme(theme);
+    applyTheme(theme, false);
   }, [theme]);
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const onMediaChange = () => {
-      if (theme === 'system') {
-        setResolvedTheme(applyTheme('system'));
-      }
-    };
-
     const onStorage = (e: StorageEvent) => {
       if (e.key === STORAGE_KEY) {
-        const next: Theme =
-          e.newValue === 'light' || e.newValue === 'dark' || e.newValue === 'system'
-            ? e.newValue
-            : 'system';
+        const next: Theme = e.newValue === 'dark' ? 'dark' : 'light';
         setThemeState(next);
-        setResolvedTheme(applyTheme(next));
+        applyTheme(next, true);
       }
     };
 
-    media.addEventListener('change', onMediaChange);
     window.addEventListener('storage', onStorage);
-    return () => {
-      media.removeEventListener('change', onMediaChange);
-      window.removeEventListener('storage', onStorage);
-    };
-  }, [theme]);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

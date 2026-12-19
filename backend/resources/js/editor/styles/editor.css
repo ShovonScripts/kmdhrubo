@@ -98,3 +98,35 @@
   border-top-color: #262626;
   color: #8a8a8a;
 }
+
+/* Smooth Filament Admin Dashboard animations */
+@keyframes kmd-admin-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fi-wi-widget,
+.fi-wi-stats-overview-stat {
+  animation: kmd-admin-fade-up 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.fi-wi-stats-overview-stat:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi-wi-widget,
+  .fi-wi-stats-overview-stat {
+    animation: none !important;
+    transition: none !important;
+  }
+}

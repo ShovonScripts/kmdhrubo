@@ -129,6 +129,16 @@ body {
   }
 }
 
+html.kmd-theme-transition,
+html.kmd-theme-transition *,
+html.kmd-theme-transition *::before,
+html.kmd-theme-transition *::after {
+  transition:
+    background-color 260ms var(--ease-out),
+    color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
