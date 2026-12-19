@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { Tracker } from '@/components/analytics/Tracker';
+import { SoundProvider } from '@/components/audio/SoundProvider';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
@@ -66,25 +67,27 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="min-h-full flex flex-col bg-bg text-fg">
         <ThemeProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-inverse-bg focus:px-4 focus:py-2 focus:text-sm focus:text-inverse-fg"
-          >
-            Skip to content
-          </a>
-          <SiteHeader
-            siteName={siteName}
-            items={site?.menus.header ?? []}
-          />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter
-            siteName={siteName}
-            footerItems={site?.menus.footer ?? []}
-            legalItems={site?.menus.footer_legal ?? []}
-          />
-          <Tracker />
+          <SoundProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-inverse-bg focus:px-4 focus:py-2 focus:text-sm focus:text-inverse-fg"
+            >
+              Skip to content
+            </a>
+            <SiteHeader
+              siteName={siteName}
+              items={site?.menus.header ?? []}
+            />
+            <main id="main-content" className="kmd-enter flex-1">
+              {children}
+            </main>
+            <SiteFooter
+              siteName={siteName}
+              footerItems={site?.menus.footer ?? []}
+              legalItems={site?.menus.footer_legal ?? []}
+            />
+            <Tracker />
+          </SoundProvider>
         </ThemeProvider>
       </body>
     </html>

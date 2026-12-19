@@ -21,7 +21,7 @@ export function PostCard({ post, variant = 'default' }: Props) {
 
   return (
     <article
-      className={`group flex flex-col justify-between rounded-[4px] border border-border bg-bg p-6 transition-[background-color,border-color] duration-200 ease-out hover:border-border-strong hover:bg-surface ${
+      className={`kmd-card-hover group flex flex-col justify-between rounded-[4px] border border-border bg-bg p-6 hover:border-border-strong hover:bg-surface ${
         isLead ? 'md:p-8' : ''
       }`}
     >

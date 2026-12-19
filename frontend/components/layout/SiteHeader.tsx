@@ -1,9 +1,10 @@
 'use client';
 
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Search, Volume2, VolumeX, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useSound } from '@/components/audio/SoundProvider';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import type { SiteDto } from '@/lib/api/schemas';
 
@@ -12,9 +13,13 @@ type Props = {
   items: SiteDto['menus']['header'];
 };
 
+const emptySubscribe = () => () => {};
+
 export function SiteHeader({ siteName, items }: Props) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { enabled: soundEnabled, toggle: toggleSound } = useSound();
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -78,6 +83,20 @@ export function SiteHeader({ siteName, items }: Props) {
             <Search className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </Link>
 
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={mounted && !soundEnabled ? 'Enable click sound' : 'Mute click sound'}
+            aria-pressed={mounted ? soundEnabled : true}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-transparent text-fg-secondary transition-colors duration-150 hover:border-border hover:bg-surface hover:text-fg active:scale-[0.97]"
+          >
+            {mounted && !soundEnabled ? (
+              <VolumeX className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Volume2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </button>
+
           <ThemeToggle />
 
           <button
@@ -99,7 +118,7 @@ export function SiteHeader({ siteName, items }: Props) {
       {mobileOpen ? (
         <nav
           aria-label="Mobile"
-          className="border-t border-border bg-bg px-5 py-4 md:hidden"
+          className="kmd-enter border-t border-border bg-bg px-5 py-4 md:hidden"
         >
           <ul className="space-y-1">
             {items.map((item) => {

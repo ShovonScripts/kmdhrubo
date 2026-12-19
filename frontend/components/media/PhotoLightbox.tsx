@@ -75,7 +75,7 @@ export function PhotoLightbox({ photos }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-overlay p-4 text-white backdrop-blur-xs md:p-8"
+          className="kmd-modal-enter fixed inset-0 z-50 flex flex-col justify-between bg-overlay p-4 text-white backdrop-blur-xs md:p-8"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase tracking-wider">
