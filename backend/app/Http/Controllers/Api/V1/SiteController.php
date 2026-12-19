@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Menu;
+use App\Models\MenuItem;
 use App\Models\Profile;
 use App\Models\SocialLink;
 use App\Services\SettingsService;
@@ -28,7 +30,20 @@ class SiteController extends Controller
             ])
             ->all();
 
-        $profileExists = Profile::query()->exists();
+        $menus = Menu::query()
+            ->whereIn('key', ['header', 'footer', 'footer_legal'])
+            ->with(['items' => fn ($q) => $q->where('is_visible', true)->whereNull('parent_id')->with(['children' => fn ($c) => $c->where('is_visible', true)])])
+            ->get()
+            ->keyBy('key');
+
+        $formatMenu = function (string $key) use ($menus): array {
+            $menu = $menus->get($key);
+            if (! $menu) {
+                return [];
+            }
+
+            return $menu->items->map(fn (MenuItem $item): array => MenuController::formatItem($item))->values()->all();
+        };
 
         return response()->json([
             'data' => [
@@ -41,9 +56,9 @@ class SiteController extends Controller
                 'features' => $public['features'],
                 'social_links' => $socialLinks,
                 'menus' => [
-                    'header' => [],
-                    'footer' => [],
-                    'footer_legal' => [],
+                    'header' => $formatMenu('header'),
+                    'footer' => $formatMenu('footer'),
+                    'footer_legal' => $formatMenu('footer_legal'),
                 ],
                 'defaults' => [
                     'seo' => [
@@ -55,7 +70,7 @@ class SiteController extends Controller
                     'categories' => $public['contact']['categories'],
                 ],
                 'turnstile_site_key' => $public['turnstile_site_key'],
-                'profile_configured' => $profileExists,
+                'profile_configured' => Profile::query()->exists(),
             ],
         ]);
     }

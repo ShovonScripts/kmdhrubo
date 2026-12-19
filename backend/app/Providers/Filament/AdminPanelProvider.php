@@ -13,6 +13,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Facades\FilamentView;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -63,5 +64,16 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
                 EnsureTwoFactorVerified::class,
             ]);
+    }
+
+    public function boot(): void
+    {
+        FilamentView::registerRenderHook(
+            'panels::head.end',
+            fn (): string => app('Illuminate\Foundation\Vite')([
+                'resources/js/editor/styles/editor.css',
+                'resources/js/editor/index.js',
+            ])->toHtml(),
+        );
     }
 }

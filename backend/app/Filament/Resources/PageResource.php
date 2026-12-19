@@ -1,0 +1,138 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Filament\Resources;
+
+use App\Enums\ContentStatus;
+use App\Filament\Forms\Components\TiptapEditor;
+use App\Filament\Resources\PageResource\Pages;
+use App\Models\Page;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\RestoreAction;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\KeyValue;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Str;
+
+class PageResource extends Resource
+{
+    protected static ?string $model = Page::class;
+
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Site Structure';
+
+    protected static ?int $navigationSort = 1;
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            Section::make('Page')
+                ->schema([
+                    TextInput::make('title')
+                        ->label('Title')
+                        ->required()
+                        ->maxLength(180)
+                        ->live(onBlur: true)
+                        ->afterStateUpdated(fn (?string $state, callable $set, string $operation) => ($operation === 'create' && $state) ? $set('slug', Str::slug($state)) : null),
+                    TextInput::make('slug')
+                        ->label('Slug')
+                        ->required()
+                        ->unique(ignoreRecord: true)
+                        ->disabled(fn (?Page $record): bool => (bool) $record?->is_system)
+                        ->maxLength(191),
+                    Select::make('status')
+                        ->label('Status')
+                        ->options(collect(ContentStatus::cases())->mapWithKeys(fn (ContentStatus $s): array => [$s->value => ucfirst($s->value)])->all())
+                        ->default(ContentStatus::Draft->value)
+                        ->required(),
+                    DateTimePicker::make('published_at')->label('Published At (UTC)'),
+                    Toggle::make('show_in_search')->label('Show in Search')->default(true),
+                    TiptapEditor::make('content_json')
+                        ->label('Page Content')
+                        ->preset('standard')
+                        ->columnSpanFull(),
+                ]),
+            Section::make('Sections (Homepage / Modular)')
+                ->schema([
+                    Repeater::make('sections')
+                        ->relationship()
+                        ->schema([
+                            Select::make('type')
+                                ->label('Section Type')
+                                ->options([
+                                    'hero' => 'Hero',
+                                    'featured_posts' => 'Featured Posts',
+                                    'latest_posts' => 'Latest Posts',
+                                    'latest_publications' => 'Latest Publications',
+                                    'featured_talk_shows' => 'Featured Talk Shows',
+                                    'featured_research' => 'Featured Research',
+                                    'featured_photography' => 'Featured Photography',
+                                    'achievements_strip' => 'Achievements Strip',
+                                    'rich_text' => 'Rich Text Block',
+                                ])
+                                ->required(),
+                            TextInput::make('eyebrow')->label('Eyebrow')->maxLength(80),
+                            TextInput::make('title')->label('Title')->maxLength(160),
+                            Textarea::make('description')->label('Description')->maxLength(500),
+                            KeyValue::make('config')->label('Config'),
+                            Toggle::make('is_enabled')->label('Enabled')->default(true),
+                            TextInput::make('sort_order')->label('Order')->numeric()->default(0),
+                        ])
+                        ->orderColumn('sort_order'),
+                ]),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('title')->label('Title')->searchable()->sortable(),
+                TextColumn::make('slug')->label('Slug')->searchable(),
+                TextColumn::make('status')->label('Status')->badge(),
+                IconColumn::make('is_system')->label('System')->boolean(),
+                TextColumn::make('updated_at')->label('Updated')->dateTime(),
+            ])
+            ->filters([
+                TrashedFilter::make(),
+            ])
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
+                RestoreAction::make(),
+            ]);
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
+            ]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListPages::route('/'),
+            'create' => Pages\CreatePage::route('/create'),
+            'edit' => Pages\EditPage::route('/{record}/edit'),
+        ];
+    }
+}

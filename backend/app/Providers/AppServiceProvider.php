@@ -9,6 +9,8 @@ use App\Models\Category;
 use App\Models\Education;
 use App\Models\Experience;
 use App\Models\Media;
+use App\Models\Page;
+use App\Models\Post;
 use App\Models\Profile;
 use App\Models\User;
 use App\Policies\RolePolicy;
@@ -41,6 +43,8 @@ class AppServiceProvider extends ServiceProvider
             'experience' => Experience::class,
             'category' => Category::class,
             'media' => Media::class,
+            'post' => Post::class,
+            'page' => Page::class,
         ]);
 
         Gate::policy(Role::class, RolePolicy::class);
