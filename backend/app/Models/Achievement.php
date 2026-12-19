@@ -33,6 +33,15 @@ class Achievement extends Model
         'sort_order',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $achievement): void {
+            if ($achievement->status === ContentStatus::Published && $achievement->published_at === null) {
+                $achievement->published_at = now();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [
