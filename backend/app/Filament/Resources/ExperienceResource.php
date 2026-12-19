@@ -161,15 +161,10 @@ class ExperienceResource extends Resource
             ->columns([
                 TextColumn::make('organization')
                     ->label('Organization')
-                    ->searchable()
+                    ->searchable(['organization', 'role_title', 'location'])
                     ->sortable()
                     ->weight('semibold')
-                    ->description(fn (Experience $record): ?string => $record->location),
-                TextColumn::make('role_title')
-                    ->label('Role')
-                    ->searchable()
-                    ->limit(40)
-                    ->tooltip(fn (Experience $record): string => $record->role_title),
+                    ->description(fn (Experience $record): string => $record->role_title.($record->location ? " · {$record->location}" : '')),
                 TextColumn::make('type')
                     ->label('Type')
                     ->badge()
