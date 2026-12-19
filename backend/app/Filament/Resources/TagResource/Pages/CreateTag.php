@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace App\Filament\Resources\TagResource\Pages;
 
 use App\Filament\Resources\TagResource;
+use App\Services\Frontend\RevalidationClient;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateTag extends CreateRecord
 {
     protected static string $resource = TagResource::class;
+
+    protected function afterCreate(): void
+    {
+        app(RevalidationClient::class)->revalidate(['tags', 'posts', 'post-list', 'home']);
+    }
 }
