@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enums\ContentStatus;
 use App\Enums\TalkShowMode;
+use App\Services\Tiptap\TextExtractor;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -46,8 +47,20 @@ class TalkShow extends Model
     protected static function booted(): void
     {
         static::saving(function (self $show): void {
-            if ($show->mode === TalkShowMode::Embed && $show->youtube_url && ! $show->youtube_id) {
-                $show->youtube_id = self::extractYoutubeId($show->youtube_url);
+            if ($show->mode === TalkShowMode::Embed) {
+                if ($show->youtube_url && ($show->isDirty('youtube_url') || ! $show->youtube_id)) {
+                    $show->youtube_id = self::extractYoutubeId($show->youtube_url);
+                }
+            } else {
+                $show->youtube_id = null;
+            }
+
+            if ($show->status === ContentStatus::Published && $show->published_at === null) {
+                $show->published_at = now();
+            }
+
+            if (is_array($show->description_json) && $show->isDirty('description_json')) {
+                $show->description_text = app(TextExtractor::class)->extract($show->description_json);
             }
         });
     }
