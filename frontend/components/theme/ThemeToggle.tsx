@@ -1,8 +1,8 @@
 'use client';
 
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
+import { useTheme } from '@/components/theme/ThemeProvider';
 
 const CYCLE = ['system', 'light', 'dark'] as const;
 const emptySubscribe = () => () => {};

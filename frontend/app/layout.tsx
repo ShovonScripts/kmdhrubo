@@ -54,6 +54,8 @@ async function getSiteData(): Promise<SiteDto | null> {
   }
 }
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
+
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const site = await getSiteData();
   const siteName = site?.name ?? 'KM Dhrubo';
@@ -64,6 +66,9 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
       className={`${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-bg text-fg">
         <ThemeProvider>
           <a
