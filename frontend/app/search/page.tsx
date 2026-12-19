@@ -1,3 +1,4 @@
+import { ArrowUpRight, Search } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { z } from 'zod';
@@ -51,14 +52,14 @@ export default async function SearchPage({ searchParams }: Props) {
 
   return (
     <section className="mx-auto max-w-[900px] px-5 py-16 md:px-8 md:py-24">
-      <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
+      <p className="kmd-stagger-1 text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
         Archive Search
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em]">
+      <h1 className="kmd-stagger-2 mt-3 font-serif text-4xl font-medium tracking-[-0.02em]">
         Search
       </h1>
 
-      <form method="GET" action="/search" className="mt-8 flex gap-3">
+      <form method="GET" action="/search" className="kmd-stagger-3 mt-8 flex flex-col gap-3 sm:flex-row">
         <label htmlFor="search-q" className="sr-only">
           Search query
         </label>
@@ -68,43 +69,59 @@ export default async function SearchPage({ searchParams }: Props) {
           type="search"
           defaultValue={query}
           placeholder="Search articles, research, talk shows…"
-          className="h-12 flex-1 border border-border-strong bg-bg px-4 text-sm text-fg"
+          className="h-12 flex-1 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] px-5 text-sm text-fg backdrop-blur-md transition-[border-color,background-color] duration-200 focus:border-[var(--glass-border-hover)] focus:bg-[var(--glass-bg-strong)]"
         />
         <button
           type="submit"
-          className="h-12 border border-inverse-bg bg-inverse-bg px-6 text-sm font-medium text-inverse-fg hover:bg-transparent hover:text-fg"
+          className="kmd-btn-gradient inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 text-sm font-medium"
         >
-          Search
+          <Search className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+          <span>Search</span>
         </button>
       </form>
 
       {query.length >= 2 ? (
-        <div className="mt-10 divide-y divide-border border-t border-b border-border">
+        <div className="mt-10 space-y-3.5">
           {results.length === 0 ? (
-            <p className="py-8 text-sm text-fg-muted">No results found for “{query}”.</p>
+            <div className="kmd-glass kmd-enter rounded-xl p-8">
+              <p className="text-sm text-fg-muted">No results found for “{query}”.</p>
+            </div>
           ) : (
             results.map((item, idx) => {
               const href = item.url_path ?? item.external_url ?? '/';
               const cleanTitle = item.title.replace(/<\/?mark>/g, '');
               const cleanSnippet = item.snippet.replace(/<\/?mark>/g, '');
               return (
-                <article key={`${href}-${idx}`} className="py-5">
-                  <p className="text-xs uppercase tracking-wider text-fg-muted">
+                <article
+                  key={`${href}-${idx}`}
+                  className="kmd-glass kmd-card-hover kmd-reveal group rounded-xl p-5"
+                >
+                  <span className="kmd-glass-pill inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-fg-secondary">
                     {item.content_type.replace('_', ' ')}
-                  </p>
-                  <h2 className="mt-1 font-serif text-xl font-medium">
+                  </span>
+                  <h2 className="mt-2 font-serif text-xl font-medium">
                     {item.external_url ? (
-                      <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        {cleanTitle} ↗
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-baseline gap-1.5 underline-offset-4 group-hover:underline"
+                      >
+                        <span>{cleanTitle}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" strokeWidth={1.6} aria-hidden="true" />
                       </a>
                     ) : (
-                      <Link href={href} className="hover:underline">
-                        {cleanTitle}
+                      <Link
+                        href={href}
+                        className="inline-flex items-baseline gap-1.5 underline-offset-4 group-hover:underline"
+                      >
+                        <span>{cleanTitle}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" strokeWidth={1.6} aria-hidden="true" />
                       </Link>
                     )}
                   </h2>
                   {cleanSnippet ? (
-                    <p className="mt-1 text-sm text-fg-secondary">{cleanSnippet}</p>
+                    <p className="mt-1.5 text-sm text-fg-secondary">{cleanSnippet}</p>
                   ) : null}
                 </article>
               );

@@ -17,7 +17,7 @@ export function ContactForm({ categories }: Props) {
     return (
       <div
         role="status"
-        className="border border-border bg-surface p-6 font-serif text-lg text-fg"
+        className="kmd-glass kmd-enter rounded-xl p-6 font-serif text-lg text-fg"
       >
         {state.message}
       </div>
@@ -54,7 +54,7 @@ export function ContactForm({ categories }: Props) {
           type="text"
           required
           maxLength={120}
-          className="mt-2 h-12 w-full border border-border-strong bg-bg px-3 text-sm text-fg"
+          className="mt-2 h-12 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3.5 text-sm text-fg backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-200 focus:border-[var(--glass-border-hover)] focus:bg-[var(--glass-bg-strong)]"
         />
       </div>
 
@@ -68,7 +68,7 @@ export function ContactForm({ categories }: Props) {
           type="email"
           required
           maxLength={191}
-          className="mt-2 h-12 w-full border border-border-strong bg-bg px-3 text-sm text-fg"
+          className="mt-2 h-12 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3.5 text-sm text-fg backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-200 focus:border-[var(--glass-border-hover)] focus:bg-[var(--glass-bg-strong)]"
         />
       </div>
 
@@ -79,7 +79,7 @@ export function ContactForm({ categories }: Props) {
         <select
           id="contact-category"
           name="category"
-          className="mt-2 h-12 w-full border border-border-strong bg-bg px-3 text-sm text-fg"
+          className="mt-2 h-12 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3.5 text-sm text-fg backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-200 focus:border-[var(--glass-border-hover)] focus:bg-[var(--glass-bg-strong)]"
         >
           {categories.map((cat) => (
             <option key={cat} value={cat}>
@@ -99,7 +99,7 @@ export function ContactForm({ categories }: Props) {
           type="text"
           required
           maxLength={200}
-          className="mt-2 h-12 w-full border border-border-strong bg-bg px-3 text-sm text-fg"
+          className="mt-2 h-12 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3.5 text-sm text-fg backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-200 focus:border-[var(--glass-border-hover)] focus:bg-[var(--glass-bg-strong)]"
         />
       </div>
 
@@ -114,14 +114,14 @@ export function ContactForm({ categories }: Props) {
           minLength={10}
           maxLength={5000}
           rows={6}
-          className="mt-2 w-full border border-border-strong bg-bg p-3 text-sm text-fg"
+          className="mt-2 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] p-3.5 text-sm text-fg backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-200 focus:border-[var(--glass-border-hover)] focus:bg-[var(--glass-bg-strong)]"
         />
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="kmd-btn-gradient inline-flex h-11 items-center rounded-[4px] border px-6 text-sm font-medium disabled:opacity-50"
+        className="kmd-btn-gradient inline-flex h-11 items-center rounded-full border px-7 text-sm font-medium disabled:opacity-50"
       >
         {pending ? 'Sending…' : 'Send Message'}
       </button>

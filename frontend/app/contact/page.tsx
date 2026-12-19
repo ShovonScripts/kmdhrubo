@@ -33,22 +33,22 @@ export default async function ContactPage() {
 
   return (
     <section className="mx-auto max-w-[760px] px-5 py-16 md:px-8 md:py-24">
-      <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
+      <p className="kmd-stagger-1 text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
         Correspondence
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
+      <h1 className="kmd-stagger-2 mt-3 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         Contact
       </h1>
       {publicEmail ? (
-        <p className="mt-4 text-sm text-fg-secondary">
+        <p className="kmd-stagger-2 mt-4 text-sm text-fg-secondary">
           Direct email:{' '}
-          <a href={`mailto:${publicEmail}`} className="underline">
+          <a href={`mailto:${publicEmail}`} className="underline underline-offset-4 transition-opacity hover:opacity-75">
             {publicEmail}
           </a>
         </p>
       ) : null}
 
-      <div className="mt-10">
+      <div className="kmd-glass kmd-stagger-3 mt-10 rounded-2xl p-6 md:p-8">
         <ContactForm categories={categories} />
       </div>
     </section>

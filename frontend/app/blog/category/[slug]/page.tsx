@@ -47,20 +47,22 @@ export default async function BlogCategoryPage({ params }: Props) {
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
-      <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
+      <p className="kmd-stagger-1 text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
         Category
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em]">
+      <h1 className="kmd-stagger-2 mt-3 font-serif text-4xl font-medium tracking-[-0.02em]">
         {cat.name}
       </h1>
       {cat.description ? (
-        <p className="mt-4 max-w-[60ch] text-fg-secondary">{cat.description}</p>
+        <p className="kmd-stagger-3 mt-4 max-w-[60ch] text-fg-secondary">{cat.description}</p>
       ) : null}
 
       {posts.length === 0 ? (
-        <p className="mt-10 text-sm text-fg-muted">No articles in this category yet.</p>
+        <div className="kmd-glass kmd-stagger-3 mt-10 rounded-xl p-8">
+          <p className="text-sm text-fg-muted">No articles in this category yet.</p>
+        </div>
       ) : (
-        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}

@@ -21,8 +21,8 @@ export function YoutubeFacade({
   const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&autoplay=1${start > 0 ? `&start=${start}` : ''}`;
 
   return (
-    <figure className="my-8">
-      <div className="relative aspect-video w-full overflow-hidden border border-border bg-surface">
+    <figure className="kmd-reveal my-8">
+      <div className="kmd-glass relative aspect-video w-full overflow-hidden rounded-xl">
         {loaded ? (
           <iframe
             src={src}
@@ -38,10 +38,10 @@ export function YoutubeFacade({
             type="button"
             onClick={() => setLoaded(true)}
             aria-label={`Play video: ${title}`}
-            className="group relative flex h-full w-full items-center justify-center bg-surface text-fg transition-colors hover:bg-surface-2"
+            className="group relative flex h-full w-full items-center justify-center bg-transparent text-fg transition-colors duration-300 hover:bg-surface/40"
           >
-            <span className="inline-flex h-14 w-14 items-center justify-center border border-border-strong bg-inverse-bg text-inverse-fg transition-transform group-hover:scale-105">
-              <Play className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+            <span className="kmd-btn-gradient inline-flex h-16 w-16 items-center justify-center rounded-full border transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-110 group-active:scale-95">
+              <Play className="ml-0.5 h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
             </span>
           </button>
         )}

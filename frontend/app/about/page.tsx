@@ -51,7 +51,7 @@ export default async function AboutPage() {
               {profile.designations.map((role) => (
                 <span
                   key={role}
-                  className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-fg-secondary"
+                  className="kmd-glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-fg-secondary"
                 >
                   {role}
                 </span>
@@ -89,14 +89,14 @@ export default async function AboutPage() {
               href={profile.cv.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="kmd-btn-gradient inline-flex h-11 w-full items-center justify-center rounded-[4px] border px-5 text-sm font-medium"
+              className="kmd-btn-gradient inline-flex h-11 w-full items-center justify-center rounded-full border px-5 text-sm font-medium"
             >
               Download CV (PDF)
             </a>
           ) : null}
 
           {profile.social_links.length > 0 ? (
-            <div className="rounded-[4px] border border-border bg-surface p-5">
+            <div className="kmd-glass kmd-reveal rounded-xl p-5">
               <h2 className="text-xs font-medium text-fg-muted">
                 Profiles & Links
               </h2>

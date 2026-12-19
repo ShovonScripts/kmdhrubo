@@ -52,10 +52,10 @@ export default async function StaticCmsPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
-      <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-fg md:text-5xl">
+      <h1 className="kmd-stagger-1 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-fg md:text-5xl">
         {page.title}
       </h1>
-      <div className="mt-10">
+      <div className="kmd-stagger-2 mt-10">
         <RichTextRenderer content={page.content} mediaMap={page.content_media} />
       </div>
     </article>

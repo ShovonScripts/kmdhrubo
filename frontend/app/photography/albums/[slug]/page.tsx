@@ -31,14 +31,14 @@ export default async function AlbumDetailPage({ params }: Props) {
 
   return (
     <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
-      <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
+      <p className="kmd-stagger-1 text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
         Album {album.event_date ? `· ${album.event_date}` : ''}
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
+      <h1 className="kmd-stagger-2 mt-3 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         {album.title}
       </h1>
       {album.description ? (
-        <p className="mt-4 max-w-[60ch] text-fg-secondary">{album.description}</p>
+        <p className="kmd-stagger-3 mt-4 max-w-[60ch] text-fg-secondary">{album.description}</p>
       ) : null}
 
       <div className="mt-12">

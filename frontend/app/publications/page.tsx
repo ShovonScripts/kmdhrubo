@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { apiGetPaginated } from '@/lib/api/client';
 import { PublicationSchema } from '@/lib/api/schemas';
@@ -18,24 +19,28 @@ export default async function PublicationsPage() {
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
-      <h1 className="font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
+      <h1 className="kmd-stagger-1 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         Publications
       </h1>
-      <p className="mt-3 max-w-[56ch] text-sm text-fg-secondary">
+      <p className="kmd-stagger-2 mt-3 max-w-[56ch] text-sm text-fg-secondary">
         Columns, investigations, and reported features published in external media outlets.
       </p>
 
       {publications.length === 0 ? (
-        <p className="mt-10 text-sm text-fg-muted">Nothing published here yet.</p>
+        <div className="kmd-glass kmd-stagger-3 mt-10 rounded-xl p-8">
+          <p className="text-sm text-fg-muted">Nothing published here yet.</p>
+        </div>
       ) : (
-        <div className="mt-12 space-y-3">
+        <div className="mt-12 space-y-3.5">
           {publications.map((pub) => (
             <article
               key={pub.slug}
-              className="kmd-card-hover grid grid-cols-1 gap-3 rounded-[4px] border border-border bg-bg p-5 hover:border-border-strong hover:bg-surface md:grid-cols-12 md:items-center"
+              className="kmd-glass kmd-card-hover kmd-reveal group grid grid-cols-1 gap-3 rounded-xl p-5 md:grid-cols-12 md:items-center"
             >
-              <div className="text-xs font-medium text-accent md:col-span-3">
-                {pub.outlet.name}
+              <div className="md:col-span-3">
+                <span className="kmd-glass-pill inline-block rounded-full px-3 py-1 text-xs font-medium text-fg-secondary">
+                  {pub.outlet.name}
+                </span>
               </div>
               <div className="md:col-span-7">
                 <h2 className="font-serif text-xl font-medium">
@@ -43,9 +48,14 @@ export default async function PublicationsPage() {
                     href={pub.original_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline-offset-4 hover:underline"
+                    className="inline-flex items-baseline gap-1.5 underline-offset-4 group-hover:underline"
                   >
-                    {pub.headline} ↗
+                    <span>{pub.headline}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-fg-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
                   </a>
                 </h2>
                 {pub.description ? (

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { z } from 'zod';
 import { apiGet } from '@/lib/api/client';
@@ -19,36 +20,45 @@ export default async function AchievementsPage() {
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
-      <h1 className="font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
+      <h1 className="kmd-stagger-1 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         Achievements
       </h1>
-      <p className="mt-3 max-w-[56ch] text-sm text-fg-secondary">
+      <p className="kmd-stagger-2 mt-3 max-w-[56ch] text-sm text-fg-secondary">
         Fellowships, awards, scholarships, and academic milestones.
       </p>
 
       {items.length === 0 ? (
-        <p className="mt-10 text-sm text-fg-muted">Nothing published here yet.</p>
+        <div className="kmd-glass kmd-stagger-3 mt-10 rounded-xl p-8">
+          <p className="text-sm text-fg-muted">Nothing published here yet.</p>
+        </div>
       ) : (
-        <div className="mt-12 space-y-3">
+        <div className="mt-12 space-y-3.5">
           {items.map((item) => (
             <article
               key={item.slug}
-              className="kmd-card-hover grid grid-cols-1 gap-2 rounded-[4px] border border-border bg-bg p-6 hover:border-border-strong hover:bg-surface md:grid-cols-12"
+              className="kmd-glass kmd-card-hover kmd-reveal group grid grid-cols-1 gap-3 rounded-xl p-6 md:grid-cols-12 md:items-start"
             >
-              <div className="text-xs tabular-nums text-fg-muted md:col-span-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums text-fg-muted md:col-span-3">
                 <span>{item.achieved_on}</span>
-                <span className="ml-2 font-medium text-accent capitalize">{item.type}</span>
+                <span className="kmd-glass-pill rounded-full px-2.5 py-0.5 text-[11px] font-medium capitalize text-fg-secondary">
+                  {item.type}
+                </span>
               </div>
               <div className="md:col-span-9">
-                <h2 className="font-serif text-xl font-medium">
+                <h2 className="font-serif text-xl font-medium text-fg">
                   {item.url ? (
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-accent underline-offset-4 hover:underline"
+                      className="inline-flex items-baseline gap-1.5 underline-offset-4 group-hover:underline"
                     >
-                      {item.title} ↗
+                      <span>{item.title}</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-fg-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
                     </a>
                   ) : (
                     item.title

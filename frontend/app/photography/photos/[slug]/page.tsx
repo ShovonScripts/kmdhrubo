@@ -31,14 +31,14 @@ export default async function PhotoDetailPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24">
-      <h1 className="font-serif text-4xl font-medium tracking-[-0.02em]">{photo.title}</h1>
+      <h1 className="kmd-stagger-1 font-serif text-4xl font-medium tracking-[-0.02em]">{photo.title}</h1>
       {photo.location_name ? (
-        <p className="mt-2 text-xs uppercase tracking-wider text-fg-muted">
+        <p className="kmd-stagger-2 mt-2 text-xs uppercase tracking-wider text-fg-muted">
           {photo.location_name}
         </p>
       ) : null}
 
-      <figure className="mt-8 border border-border">
+      <figure className="kmd-glass kmd-stagger-3 mt-8 overflow-hidden rounded-xl">
         <ResponsiveImage media={photo.media} alt={photo.alt_text} priority />
         {photo.caption ? (
           <figcaption className="p-4 text-sm text-fg-secondary">{photo.caption}</figcaption>

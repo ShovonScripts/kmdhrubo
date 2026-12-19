@@ -32,14 +32,14 @@ export default async function TalkShowDetailPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-[960px] px-5 py-16 md:px-8 md:py-24">
-      <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
+      <p className="kmd-stagger-1 text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
         {show.program_name ?? 'Talk Show'} · {show.show_date}
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
+      <h1 className="kmd-stagger-2 mt-3 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         {show.headline}
       </h1>
       {show.subheadline ? (
-        <p className="mt-4 font-serif text-xl text-fg-secondary">{show.subheadline}</p>
+        <p className="kmd-stagger-3 mt-4 font-serif text-xl text-fg-secondary">{show.subheadline}</p>
       ) : null}
 
       {show.youtube_id ? (

@@ -9,11 +9,14 @@ type Props = {
 
 export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
   return (
-    <footer className="mt-20 border-t border-border bg-surface/40 backdrop-blur-xs">
+    <footer className="mt-20 border-t border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-lg">
       <div className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 xl:px-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
-            <Link href="/" className="font-serif text-lg font-medium text-fg">
+            <Link
+              href="/"
+              className="font-serif text-lg font-medium text-fg transition-opacity duration-150 hover:opacity-75"
+            >
               {siteName}
             </Link>
             <p className="mt-2 text-xs leading-relaxed text-fg-muted">
@@ -26,7 +29,7 @@ export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
               <Link
                 key={`${item.label}-${item.url}`}
                 href={item.url}
-                className="transition-colors duration-150 hover:text-fg"
+                className="relative py-0.5 transition-colors duration-200 hover:text-fg after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-fg after:transition-transform after:duration-200 hover:after:scale-x-100"
               >
                 {item.label}
               </Link>
@@ -34,7 +37,7 @@ export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-[var(--glass-border)] pt-6 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
             <span aria-hidden="true">·</span>
@@ -44,7 +47,7 @@ export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
                 href="https://prodo.top/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent underline decoration-1 underline-offset-3 transition-colors hover:text-accent-hover"
+                className="text-fg underline decoration-1 underline-offset-3 transition-opacity hover:opacity-75"
               >
                 Prodo
               </a>{' '}
@@ -53,7 +56,7 @@ export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
                 href="https://www.facebook.com/shovon.5271"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent underline decoration-1 underline-offset-3 transition-colors hover:text-accent-hover"
+                className="text-fg underline decoration-1 underline-offset-3 transition-opacity hover:opacity-75"
               >
                 Shovon
               </a>

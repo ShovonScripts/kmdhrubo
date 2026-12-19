@@ -4,6 +4,7 @@ import { Tracker } from '@/components/analytics/Tracker';
 import { SoundProvider } from '@/components/audio/SoundProvider';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { ScrollEffects } from '@/components/layout/ScrollEffects';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { apiGet } from '@/lib/api/client';
 import { SiteSchema, type SiteDto } from '@/lib/api/schemas';
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <ThemeProvider>
           <SoundProvider>
             <div className="kmd-ambient-bg" aria-hidden="true" />
+            <ScrollEffects />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-inverse-bg focus:px-4 focus:py-2 focus:text-sm focus:text-inverse-fg"

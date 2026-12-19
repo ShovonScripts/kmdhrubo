@@ -62,23 +62,23 @@ export default async function BlogPostPage({ params }: Props) {
         {primaryCategory ? (
           <Link
             href={`/blog/category/${primaryCategory.slug}`}
-            className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted hover:text-fg"
+            className="kmd-glass-pill kmd-stagger-1 inline-block rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-fg-secondary hover:text-fg"
           >
             {primaryCategory.name}
           </Link>
         ) : null}
 
-        <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-fg md:text-5xl">
+        <h1 className="kmd-stagger-1 mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-fg md:text-5xl">
           {post.title}
         </h1>
 
         {post.subtitle ? (
-          <p className="mt-4 font-serif text-xl leading-[1.45] text-fg-secondary">
+          <p className="kmd-stagger-2 mt-4 font-serif text-xl leading-[1.45] text-fg-secondary">
             {post.subtitle}
           </p>
         ) : null}
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-xs tabular-nums text-fg-muted">
+        <div className="kmd-stagger-3 mt-6 flex flex-wrap items-center gap-3 text-xs tabular-nums text-fg-muted">
           {post.author ? <span>{post.author.name}</span> : null}
           {post.published_at ? (
             <>
@@ -98,12 +98,14 @@ export default async function BlogPostPage({ params }: Props) {
       </header>
 
       {post.featured_media ? (
-        <figure className="mt-10 max-w-[960px]">
-          <ResponsiveImage
-            media={post.featured_media}
-            alt={post.featured_image_alt ?? post.featured_media.alt ?? post.title}
-            priority
-          />
+        <figure className="kmd-stagger-4 mt-10 max-w-[960px]">
+          <div className="overflow-hidden rounded-xl border border-[var(--glass-border)] shadow-[var(--glass-shadow)]">
+            <ResponsiveImage
+              media={post.featured_media}
+              alt={post.featured_image_alt ?? post.featured_media.alt ?? post.title}
+              priority
+            />
+          </div>
           {post.featured_image_caption || post.featured_image_credit ? (
             <figcaption className="mt-2 text-[13px] text-fg-muted">
               {post.featured_image_caption}
@@ -127,14 +129,14 @@ export default async function BlogPostPage({ params }: Props) {
 
         {toc.length > 0 ? (
           <aside className="hidden lg:col-span-4 lg:block">
-            <nav aria-label="Table of contents" className="sticky top-8 border-l border-border pl-5">
+            <nav aria-label="Table of contents" className="kmd-glass sticky top-24 rounded-xl p-5">
               <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
                 Contents
               </p>
               <ul className="mt-3 space-y-2 text-sm text-fg-secondary">
                 {toc.map((item) => (
                   <li key={item.id} style={{ paddingLeft: `${(item.level - 2) * 12}px` }}>
-                    <a href={`#${item.id}`} className="hover:text-fg">
+                    <a href={`#${item.id}`} className="transition-colors duration-150 hover:text-fg">
                       {item.text}
                     </a>
                   </li>
@@ -146,12 +148,12 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       {post.tags.length > 0 ? (
-        <div className="mt-12 flex flex-wrap gap-2 border-t border-border pt-6">
+        <div className="kmd-reveal mt-12 flex flex-wrap gap-2 border-t border-[var(--glass-border)] pt-6">
           {post.tags.map((tag) => (
             <Link
               key={tag.slug}
               href={`/blog/tag/${tag.slug}`}
-              className="border border-border-strong px-3 py-1 text-xs text-fg-secondary hover:bg-surface-2 hover:text-fg"
+              className="kmd-glass-pill rounded-full px-3.5 py-1 text-xs text-fg-secondary hover:text-fg"
             >
               #{tag.name}
             </Link>
@@ -160,7 +162,7 @@ export default async function BlogPostPage({ params }: Props) {
       ) : null}
 
       {post.related.length > 0 ? (
-        <section className="mt-16 border-t border-border pt-12">
+        <section className="kmd-reveal mt-16 border-t border-[var(--glass-border)] pt-12">
           <h2 className="font-serif text-2xl font-medium">Related Articles</h2>
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
             {post.related.map((rel) => (

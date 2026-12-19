@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { PostCard } from '@/components/content/PostCard';
 import { apiGet } from '@/lib/api/client';
@@ -21,25 +22,32 @@ export default async function Home() {
   if (sections.length === 0) {
     return (
       <section className="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28 xl:px-12">
-        <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-[-0.025em] text-fg md:text-7xl">
-          KM Dhrubo
-        </h1>
-        <p className="mt-6 max-w-[56ch] font-serif text-xl leading-[1.55] text-fg-secondary md:text-2xl">
-          Journalist, researcher, author, talk-show host and photographer.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Link
-            href="/blog"
-            className="kmd-btn-gradient inline-flex h-11 items-center rounded-[4px] border px-6 text-sm font-medium"
-          >
-            Read articles
-          </Link>
-          <Link
-            href="/about"
-            className="inline-flex h-11 items-center rounded-[4px] border border-border-strong bg-surface px-6 text-sm font-medium text-fg transition-[background-color,transform] duration-150 ease-out hover:bg-surface-2 active:scale-[0.98]"
-          >
-            About
-          </Link>
+        <div className="kmd-glass max-w-3xl rounded-2xl p-8 md:p-12">
+          <h1 className="kmd-stagger-1 font-serif text-5xl font-medium leading-[1.02] tracking-[-0.025em] text-fg md:text-7xl">
+            KM Dhrubo
+          </h1>
+          <p className="kmd-stagger-2 mt-6 max-w-[56ch] font-serif text-xl leading-[1.55] text-fg-secondary md:text-2xl">
+            Journalist, researcher, author, talk-show host and photographer.
+          </p>
+          <div className="kmd-stagger-3 mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/blog"
+              className="kmd-btn-gradient group inline-flex h-11 items-center gap-2 rounded-full border px-6 text-sm font-medium"
+            >
+              <span>Read articles</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-1"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              href="/about"
+              className="kmd-btn-glass inline-flex h-11 items-center rounded-full px-6 text-sm font-medium"
+            >
+              About
+            </Link>
+          </div>
         </div>
       </section>
     );
@@ -54,24 +62,24 @@ export default async function Home() {
           return (
             <section
               key={section.id}
-              className="mx-auto max-w-[1200px] border-b border-border px-5 py-16 md:px-8 md:py-24 xl:px-12"
+              className="mx-auto max-w-[1200px] border-b border-border/70 px-5 py-16 md:px-8 md:py-24 xl:px-12"
             >
-              <div className="max-w-3xl">
-                <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-[-0.028em] text-fg md:text-7xl">
+              <div className="kmd-glass max-w-3xl rounded-2xl p-8 md:p-12">
+                <h1 className="kmd-stagger-1 font-serif text-5xl font-medium leading-[1.02] tracking-[-0.028em] text-fg md:text-7xl">
                   {headline}
                 </h1>
                 {intro ? (
-                  <p className="mt-6 font-serif text-xl leading-[1.55] text-fg-secondary md:text-2xl">
+                  <p className="kmd-stagger-2 mt-6 font-serif text-xl leading-[1.55] text-fg-secondary md:text-2xl">
                     {intro}
                   </p>
                 ) : null}
 
                 {section.designations && section.designations.length > 0 ? (
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  <div className="kmd-stagger-3 mt-6 flex flex-wrap gap-2">
                     {section.designations.map((role) => (
                       <span
                         key={role}
-                        className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-fg-secondary"
+                        className="kmd-glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-fg-secondary"
                       >
                         {role}
                       </span>
@@ -79,16 +87,21 @@ export default async function Home() {
                   </div>
                 ) : null}
 
-                <div className="mt-9 flex flex-wrap gap-3">
+                <div className="kmd-stagger-4 mt-9 flex flex-wrap gap-3">
                   <Link
                     href="/blog"
-                    className="kmd-btn-gradient inline-flex h-11 items-center rounded-[4px] border px-6 text-sm font-medium"
+                    className="kmd-btn-gradient group inline-flex h-11 items-center gap-2 rounded-full border px-6 text-sm font-medium"
                   >
-                    Read articles
+                    <span>Read articles</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-1"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex h-11 items-center rounded-[4px] border border-border-strong bg-surface px-6 text-sm font-medium text-fg transition-[background-color,transform] duration-150 ease-out hover:bg-surface-2 active:scale-[0.98]"
+                    className="kmd-btn-glass inline-flex h-11 items-center rounded-full px-6 text-sm font-medium"
                   >
                     Get in touch
                   </Link>
@@ -103,7 +116,7 @@ export default async function Home() {
           return (
             <section
               key={section.id}
-              className="mx-auto max-w-[1200px] border-b border-border px-5 py-16 md:px-8 md:py-20 xl:px-12"
+              className="kmd-reveal mx-auto max-w-[1200px] border-b border-border/70 px-5 py-16 md:px-8 md:py-20 xl:px-12"
             >
               <div className="flex items-baseline justify-between gap-4">
                 {section.title ? (
@@ -113,9 +126,10 @@ export default async function Home() {
                 ) : null}
                 <Link
                   href="/blog"
-                  className="text-xs font-medium text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
+                  className="kmd-glass-pill inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-fg-secondary hover:text-fg"
                 >
-                  View all
+                  <span>View all</span>
+                  <ArrowRight className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
                 </Link>
               </div>
 

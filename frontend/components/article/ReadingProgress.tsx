@@ -3,18 +3,21 @@
 import { useEffect, useState } from 'react';
 
 export function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
+  const [pct, setPct] = useState(0);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       const doc = document.documentElement;
       const total = doc.scrollHeight - doc.clientHeight;
       if (total <= 0) {
-        setProgress(0);
+        setPct(0);
+        setVisible(false);
         return;
       }
-      const pct = Math.min(100, Math.max(0, (window.scrollY / total) * 100));
-      setProgress(pct);
+      const nextPct = Math.min(100, Math.max(0, Math.round((window.scrollY / total) * 100)));
+      setPct(nextPct);
+      setVisible(window.scrollY > 120);
     };
 
     onScroll();
@@ -25,12 +28,11 @@ export function ReadingProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent"
+      className={`kmd-glass-pill pointer-events-none fixed bottom-5 left-5 z-40 rounded-full px-3 py-1.5 text-[11px] font-medium tabular-nums text-fg-secondary transition-[opacity,transform] duration-300 ease-[var(--ease-out)] md:bottom-8 md:left-8 ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+      }`}
     >
-      <div
-        className="h-full bg-accent transition-[width] duration-75 ease-linear"
-        style={{ width: `${progress}%` }}
-      />
+      {pct}% read
     </div>
   );
 }
