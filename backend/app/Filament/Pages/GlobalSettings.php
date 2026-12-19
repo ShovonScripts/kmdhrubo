@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace App\Filament\Pages;
 
+use App\Filament\Forms\Components\MediaPicker;
+use App\Services\Frontend\RevalidationClient;
 use App\Services\SettingsService;
+use DateTimeZone;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -41,70 +46,274 @@ class GlobalSettings extends Page implements HasForms
     public function mount(SettingsService $settings): void
     {
         $this->form->fill([
-            'site_name' => $settings->get('general', 'site_name', 'KM Dhrubo'),
-            'tagline' => $settings->get('general', 'tagline', ''),
-            'timezone' => $settings->get('general', 'timezone', 'Asia/Dhaka'),
-            'title_template' => $settings->get('seo', 'title_template', '%s — KM Dhrubo'),
-            'default_description' => $settings->get('seo', 'default_description', ''),
-            'public_email' => $settings->get('contact', 'public_email', ''),
-            'contact_categories' => $settings->get('contact', 'categories', []),
+            'site_name' => (string) $settings->get('general', 'site_name', 'KM Dhrubo'),
+            'tagline' => (string) $settings->get('general', 'tagline', ''),
+            'timezone' => (string) $settings->get('general', 'timezone', 'Asia/Dhaka'),
+            'locale' => (string) $settings->get('general', 'locale', 'en'),
+            'footer_note' => (string) $settings->get('general', 'footer_note', ''),
+            'logo_media_id' => $settings->get('branding', 'logo_media_id'),
+            'favicon_media_id' => $settings->get('branding', 'favicon_media_id'),
+            'og_image_media_id' => $settings->get('seo', 'og_image_media_id'),
+            'title_template' => (string) $settings->get('seo', 'title_template', '%s — KM Dhrubo'),
+            'twitter_handle' => (string) $settings->get('seo', 'twitter_handle', ''),
+            'default_description' => (string) $settings->get('seo', 'default_description', ''),
+            'robots_index' => (bool) $settings->get('seo', 'robots_index', true),
+            'public_email' => (string) $settings->get('contact', 'public_email', ''),
+            'location' => (string) $settings->get('contact', 'location', ''),
+            'contact_categories' => array_values((array) $settings->get('contact', 'categories', [])),
             'feature_newsletter' => (bool) $settings->get('features', 'newsletter', true),
             'feature_search' => (bool) $settings->get('features', 'search', true),
+            'feature_comments' => (bool) $settings->get('features', 'comments', false),
             'analytics_enabled' => (bool) $settings->get('analytics', 'enabled', true),
             'analytics_respect_dnt' => (bool) $settings->get('analytics', 'respect_dnt', true),
             'analytics_retention_days' => (int) $settings->get('analytics', 'retention_days', 180),
+            'analytics_exclude_ips' => array_values((array) $settings->get('analytics', 'exclude_ips', [])),
         ]);
     }
 
     public function form(Schema $schema): Schema
     {
+        $timezones = collect(DateTimeZone::listIdentifiers())
+            ->mapWithKeys(fn (string $tz): array => [$tz => $tz])
+            ->all();
+
         return $schema
             ->statePath('data')
             ->components([
-                Section::make('General')
+                Section::make('General Identity')
+                    ->description('Core site naming, regional timezone, language, and footer attribution used across the public site and API.')
+                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
-                        TextInput::make('site_name')->label('Site Name')->required()->maxLength(120),
-                        TextInput::make('tagline')->label('Tagline')->maxLength(255),
-                        TextInput::make('timezone')->label('Display Timezone')->required()->maxLength(60),
+                        TextInput::make('site_name')
+                            ->label('Site Name')
+                            ->required()
+                            ->maxLength(120)
+                            ->placeholder('KM Dhrubo')
+                            ->helperText('Shown in the navbar, footer, RSS feed, and default browser title.'),
+                        TextInput::make('tagline')
+                            ->label('Tagline')
+                            ->maxLength(255)
+                            ->placeholder('Journalist, Researcher & Author')
+                            ->helperText('Short summary shown in the footer and site metadata.'),
+                        Select::make('timezone')
+                            ->label('Display Timezone')
+                            ->options($timezones)
+                            ->searchable()
+                            ->required()
+                            ->helperText('Used for publish timestamps, RSS dates, and Telegram quiet hours.'),
+                        Select::make('locale')
+                            ->label('Site Locale')
+                            ->options([
+                                'en' => 'English (en)',
+                                'bn' => 'Bengali (bn)',
+                                'en-US' => 'English US (en-US)',
+                                'en-GB' => 'English UK (en-GB)',
+                            ])
+                            ->default('en')
+                            ->required()
+                            ->helperText('Sets the document language attribute for accessibility and SEO.'),
+                        TextInput::make('footer_note')
+                            ->label('Footer Summary / Attribution (Optional)')
+                            ->maxLength(255)
+                            ->placeholder('Independent journalism, academic research, essays, and documentary photography.')
+                            ->helperText('Leave blank to use the default editorial description under the footer wordmark.')
+                            ->columnSpanFull(),
                     ]),
-                Section::make('SEO Defaults')
+
+                Section::make('Brand Assets')
+                    ->description('Upload from your device or reuse existing library images for logo, browser icon, and social link previews.')
+                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
-                        TextInput::make('title_template')->label('Title Template')->required()->maxLength(120),
-                        TextInput::make('default_description')->label('Default Meta Description')->maxLength(170),
+                        MediaPicker::make('logo_media_id')
+                            ->label('Site Logo (Optional)')
+                            ->kind('image')
+                            ->folder('branding')
+                            ->helperText('Monochrome SVG/PNG mark exposed via /api/v1/site.'),
+                        MediaPicker::make('favicon_media_id')
+                            ->label('Favicon / Site Icon (Optional)')
+                            ->kind('image')
+                            ->folder('branding')
+                            ->helperText('Square PNG/JPG (32×32 or 512×512) used as the browser tab icon.'),
+                        MediaPicker::make('og_image_media_id')
+                            ->label('Default Social Share (OG) Image')
+                            ->kind('image')
+                            ->folder('seo')
+                            ->helperText('Recommended 1200×630px. Used when sharing pages that have no featured image.')
+                            ->columnSpanFull(),
                     ]),
-                Section::make('Contact & Features')
+
+                Section::make('SEO & Discovery Defaults')
+                    ->description('Fallback metadata applied across pages that do not define custom SEO overrides.')
+                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
-                        TextInput::make('public_email')->label('Public Contact Email')->email()->maxLength(191),
-                        TagsInput::make('contact_categories')->label('Contact Categories'),
-                        Toggle::make('feature_newsletter')->label('Enable Newsletter'),
-                        Toggle::make('feature_search')->label('Enable Search'),
+                        TextInput::make('title_template')
+                            ->label('Title Template')
+                            ->required()
+                            ->maxLength(120)
+                            ->placeholder('%s — KM Dhrubo')
+                            ->helperText('Use %s where the individual page title should appear.'),
+                        TextInput::make('twitter_handle')
+                            ->label('X / Twitter Handle (Optional)')
+                            ->maxLength(40)
+                            ->placeholder('@kmdhrubo')
+                            ->helperText('Included in Twitter/X social card metadata.'),
+                        Textarea::make('default_description')
+                            ->label('Default Meta Description')
+                            ->rows(3)
+                            ->maxLength(170)
+                            ->placeholder('Independent journalism, research, essays, talk shows, and documentary photography.')
+                            ->helperText('Keep between 120–160 characters for optimal search snippets.')
+                            ->columnSpanFull(),
+                        Toggle::make('robots_index')
+                            ->label('Allow Search Engine Indexing')
+                            ->helperText('Turn off on staging environments to emit noindex/nofollow robots metadata.')
+                            ->columnSpanFull(),
                     ]),
+
+                Section::make('Contact & Correspondence')
+                    ->description('Controls the public contact details and inquiry dropdown shown on /contact.')
+                    ->columns(2)
+                    ->columnSpanFull()
+                    ->schema([
+                        TextInput::make('public_email')
+                            ->label('Public Contact Email')
+                            ->email()
+                            ->maxLength(191)
+                            ->placeholder('contact@kmdhrubo.com')
+                            ->helperText('Displayed publicly on the Contact page.'),
+                        TextInput::make('location')
+                            ->label('Base City / Location (Optional)')
+                            ->maxLength(120)
+                            ->placeholder('Dhaka, Bangladesh')
+                            ->helperText('Exposed via /api/v1/site for profile/contact displays.'),
+                        TagsInput::make('contact_categories')
+                            ->label('Contact Form Inquiry Categories')
+                            ->placeholder('Type a category and press Enter')
+                            ->helperText('Populate the Inquiry Type dropdown on /contact.')
+                            ->columnSpanFull(),
+                    ]),
+
+                Section::make('Features & Public Controls')
+                    ->description('Enable or disable public platform modules exposed to the frontend.')
+                    ->columns(2)
+                    ->columnSpanFull()
+                    ->schema([
+                        Toggle::make('feature_newsletter')
+                            ->label('Enable Newsletter')
+                            ->helperText('Controls public newsletter subscription endpoints and UI availability.'),
+                        Toggle::make('feature_search')
+                            ->label('Enable Site Search')
+                            ->helperText('Controls public archive search availability.'),
+                        Toggle::make('feature_comments')
+                            ->label('Enable Comments Flag')
+                            ->helperText('Feature flag exposed via /api/v1/site for future comment modules.')
+                            ->columnSpanFull(),
+                    ]),
+
                 Section::make('Analytics & Privacy')
+                    ->description('First-party cookie-free analytics settings. Visitor IPs are hashed daily and never stored raw.')
+                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
-                        Toggle::make('analytics_enabled')->label('Enable First-Party Analytics'),
-                        Toggle::make('analytics_respect_dnt')->label('Respect Do Not Track / GPC'),
-                        TextInput::make('analytics_retention_days')->label('Raw Event Retention (Days)')->numeric()->minValue(7)->maxValue(730),
+                        Toggle::make('analytics_enabled')
+                            ->label('Enable First-Party Analytics')
+                            ->helperText('Turn off to stop recording incoming pageviews and events.'),
+                        Toggle::make('analytics_respect_dnt')
+                            ->label('Respect Do Not Track / GPC')
+                            ->helperText('Skip tracking in the browser when DNT or Global Privacy Control is enabled.'),
+                        TextInput::make('analytics_retention_days')
+                            ->label('Raw Event Retention (Days)')
+                            ->numeric()
+                            ->minValue(7)
+                            ->maxValue(730)
+                            ->required()
+                            ->helperText('Daily rollup aggregates stay forever; raw events older than this are purged.'),
+                        TagsInput::make('analytics_exclude_ips')
+                            ->label('Excluded IP Addresses (Optional)')
+                            ->placeholder('Enter an IP (e.g. 127.0.0.1) and press Enter')
+                            ->helperText('Incoming analytics events from these IPs are silently ignored.')
+                            ->columnSpanFull(),
                     ]),
             ]);
     }
 
-    public function save(SettingsService $settings): void
+    public function save(SettingsService $settings, RevalidationClient $revalidation): void
     {
         $state = $this->form->getState();
 
-        $settings->set('general', 'site_name', $state['site_name']);
-        $settings->set('general', 'tagline', $state['tagline']);
-        $settings->set('general', 'timezone', $state['timezone']);
-        $settings->set('seo', 'title_template', $state['title_template']);
-        $settings->set('seo', 'default_description', $state['default_description']);
-        $settings->set('contact', 'public_email', $state['public_email']);
-        $settings->set('contact', 'categories', $state['contact_categories']);
-        $settings->set('features', 'newsletter', (bool) $state['feature_newsletter']);
-        $settings->set('features', 'search', (bool) $state['feature_search']);
-        $settings->set('analytics', 'enabled', (bool) $state['analytics_enabled']);
-        $settings->set('analytics', 'respect_dnt', (bool) $state['analytics_respect_dnt']);
-        $settings->set('analytics', 'retention_days', (int) $state['analytics_retention_days']);
+        $settings->set('general', 'site_name', trim((string) $state['site_name']));
+        $settings->set('general', 'tagline', trim((string) ($state['tagline'] ?? '')));
+        $settings->set('general', 'timezone', trim((string) $state['timezone']));
+        $settings->set('general', 'locale', trim((string) ($state['locale'] ?? 'en')));
+        $settings->set('general', 'footer_note', trim((string) ($state['footer_note'] ?? '')));
 
-        Notification::make()->title('Settings saved')->success()->send();
+        $settings->set('branding', 'logo_media_id', is_numeric($state['logo_media_id'] ?? null) ? (int) $state['logo_media_id'] : null);
+        $settings->set('branding', 'favicon_media_id', is_numeric($state['favicon_media_id'] ?? null) ? (int) $state['favicon_media_id'] : null);
+        $settings->set('seo', 'og_image_media_id', is_numeric($state['og_image_media_id'] ?? null) ? (int) $state['og_image_media_id'] : null);
+
+        $settings->set('seo', 'title_template', trim((string) $state['title_template']));
+        $settings->set('seo', 'twitter_handle', trim((string) ($state['twitter_handle'] ?? '')));
+        $settings->set('seo', 'default_description', trim((string) ($state['default_description'] ?? '')));
+        $settings->set('seo', 'robots_index', (bool) ($state['robots_index'] ?? true));
+
+        $settings->set('contact', 'public_email', trim((string) ($state['public_email'] ?? '')));
+        $settings->set('contact', 'location', trim((string) ($state['location'] ?? '')));
+        $settings->set('contact', 'categories', array_values(array_filter(array_map('trim', (array) ($state['contact_categories'] ?? [])))));
+
+        $settings->set('features', 'newsletter', (bool) ($state['feature_newsletter'] ?? true));
+        $settings->set('features', 'search', (bool) ($state['feature_search'] ?? true));
+        $settings->set('features', 'comments', (bool) ($state['feature_comments'] ?? false));
+
+        $settings->set('analytics', 'enabled', (bool) ($state['analytics_enabled'] ?? true));
+        $settings->set('analytics', 'respect_dnt', (bool) ($state['analytics_respect_dnt'] ?? true));
+        $settings->set('analytics', 'retention_days', max(7, min(730, (int) ($state['analytics_retention_days'] ?? 180))));
+        $settings->set('analytics', 'exclude_ips', array_values(array_filter(array_map('trim', (array) ($state['analytics_exclude_ips'] ?? [])))));
+
+        $revalidation->revalidate(['settings', 'home', 'menus']);
+
+        Notification::make()
+            ->title('Global settings saved')
+            ->body('Database cache cleared and frontend revalidation triggered.')
+            ->success()
+            ->send();
+    }
+
+    public function syncFrontend(RevalidationClient $revalidation): void
+    {
+        $revalidation->revalidate(['settings', 'home', 'menus', 'posts', 'pages']);
+
+        Notification::make()
+            ->title('Frontend cache sync requested')
+            ->body('Sent revalidation ping for settings, home, menus, posts, and pages.')
+            ->success()
+            ->send();
+    }
+
+    /** @return array<string, mixed> */
+    public function getStatusSummary(): array
+    {
+        $settings = app(SettingsService::class);
+        $categories = (array) $settings->get('contact', 'categories', []);
+        $featuresOn = array_values(array_filter([
+            (bool) $settings->get('features', 'newsletter', true) ? 'Newsletter' : null,
+            (bool) $settings->get('features', 'search', true) ? 'Search' : null,
+            (bool) $settings->get('analytics', 'enabled', true) ? 'Analytics' : null,
+        ]));
+
+        return [
+            'site_name' => (string) $settings->get('general', 'site_name', 'KM Dhrubo'),
+            'timezone' => (string) $settings->get('general', 'timezone', 'Asia/Dhaka'),
+            'public_email' => (string) $settings->get('contact', 'public_email', ''),
+            'category_count' => count($categories),
+            'features_label' => $featuresOn !== [] ? implode(' · ', $featuresOn) : 'All off',
+            'robots_index' => (bool) $settings->get('seo', 'robots_index', true),
+            'retention_days' => (int) $settings->get('analytics', 'retention_days', 180),
+            'respect_dnt' => (bool) $settings->get('analytics', 'respect_dnt', true),
+            'frontend_url' => rtrim((string) config('kmdhrubo.domains.frontend', 'http://localhost:3000'), '/'),
+            'telegram_url' => TelegramSettings::getUrl(),
+        ];
     }
 }

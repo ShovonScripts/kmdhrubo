@@ -30,6 +30,11 @@ class IngestEvent
             return false;
         }
 
+        $excludedIps = $this->settings->get('analytics', 'exclude_ips', []);
+        if (is_array($excludedIps) && $ip !== '' && in_array($ip, $excludedIps, true)) {
+            return false;
+        }
+
         if ($this->bots->isBot($userAgent)) {
             return false;
         }

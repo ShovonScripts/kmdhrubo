@@ -58,12 +58,22 @@ export const SiteSchema = z.object({
   description: z.string().nullable().optional(),
   url: z.string(),
   timezone: z.string(),
+  locale: z.string().optional().default('en'),
+  footer_note: z.string().nullable().optional(),
+  logo: MediaSchema.nullable().optional(),
+  favicon: MediaSchema.nullable().optional(),
+  default_og_image: MediaSchema.nullable().optional(),
   features: z.object({
     newsletter: z.boolean(),
     comments: z.boolean(),
     search: z.boolean(),
     analytics: z.boolean().optional().default(true),
   }),
+  analytics: z
+    .object({
+      respect_dnt: z.boolean().optional().default(true),
+    })
+    .optional(),
   social_links: z.array(SocialLinkSchema),
   menus: z.object({
     header: z.array(MenuItemSchema),
@@ -73,10 +83,13 @@ export const SiteSchema = z.object({
   defaults: z.object({
     seo: z.object({
       title_template: z.string(),
+      robots_index: z.boolean().optional().default(true),
+      twitter_handle: z.string().optional().default(''),
     }),
   }),
   contact: z.object({
     email_public: z.string().nullable().optional(),
+    location: z.string().nullable().optional(),
     categories: z.array(z.string()).optional().default([]),
   }),
 });

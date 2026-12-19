@@ -3,11 +3,18 @@ import type { SiteDto } from '@/lib/api/schemas';
 
 type Props = {
   siteName: string;
+  tagline?: string | null;
+  footerNote?: string | null;
   footerItems: SiteDto['menus']['footer'];
   legalItems: SiteDto['menus']['footer_legal'];
 };
 
-export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
+export function SiteFooter({ siteName, tagline, footerNote, footerItems, legalItems }: Props) {
+  const summary =
+    footerNote?.trim() ||
+    tagline?.trim() ||
+    'Independent journalism, academic research, essays, and documentary photography.';
+
   return (
     <footer className="mt-20 border-t border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-lg">
       <div className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 xl:px-12">
@@ -20,7 +27,7 @@ export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
               {siteName}
             </Link>
             <p className="mt-2 text-xs leading-relaxed text-fg-muted">
-              Independent journalism, academic research, essays, and documentary photography.
+              {summary}
             </p>
           </div>
 

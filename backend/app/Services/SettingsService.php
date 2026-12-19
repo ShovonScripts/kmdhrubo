@@ -59,14 +59,20 @@ class SettingsService
             'site_name' => $this->get('general', 'site_name', config('app.name', 'KM Dhrubo')),
             'tagline' => $this->get('general', 'tagline', 'Journalist, Researcher & Author'),
             'timezone' => $this->get('general', 'timezone', 'Asia/Dhaka'),
+            'locale' => $this->get('general', 'locale', 'en'),
+            'footer_note' => $this->get('general', 'footer_note', ''),
             'features' => [
                 'newsletter' => (bool) $this->get('features', 'newsletter', config('kmdhrubo.features.newsletter')),
                 'comments' => (bool) $this->get('features', 'comments', config('kmdhrubo.features.comments')),
                 'search' => (bool) $this->get('features', 'search', true),
                 'analytics' => (bool) $this->get('analytics', 'enabled', config('kmdhrubo.features.analytics')),
             ],
+            'analytics' => [
+                'respect_dnt' => (bool) $this->get('analytics', 'respect_dnt', true),
+            ],
             'contact' => [
                 'public_email' => $this->get('contact', 'public_email'),
+                'location' => $this->get('contact', 'location', ''),
                 'categories' => $this->get('contact', 'categories', ['General', 'Editorial', 'Speaking', 'Research']),
             ],
             'turnstile_site_key' => config('services.turnstile.site_key'),

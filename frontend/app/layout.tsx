@@ -28,14 +28,42 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: 'KM Dhrubo',
-    template: '%s — KM Dhrubo',
-  },
-  description:
-    'Journalist, researcher, writer, talk-show host and photographer.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteData();
+  const siteName = site?.name || 'KM Dhrubo';
+  const rawTemplate = site?.defaults.seo.title_template?.trim() || `%s — ${siteName}`;
+  const template = rawTemplate.includes('%s') ? rawTemplate : `%s — ${siteName}`;
+  const description =
+    site?.description?.trim() ||
+    site?.tagline?.trim() ||
+    'Journalist, researcher, writer, talk-show host and photographer.';
+  const robotsIndex = site?.defaults.seo.robots_index ?? true;
+  const ogImageUrl = site?.default_og_image?.url;
+  const twitterHandle = site?.defaults.seo.twitter_handle?.trim();
+
+  return {
+    title: {
+      default: siteName,
+      template,
+    },
+    description,
+    robots: robotsIndex ? { index: true, follow: true } : { index: false, follow: false },
+    icons: site?.favicon?.url ? { icon: site.favicon.url } : undefined,
+    openGraph: {
+      siteName,
+      title: siteName,
+      description,
+      images: ogImageUrl ? [{ url: ogImageUrl }] : undefined,
+    },
+    twitter: {
+      card: ogImageUrl ? 'summary_large_image' : 'summary',
+      title: siteName,
+      description,
+      creator: twitterHandle || undefined,
+      images: ogImageUrl ? [ogImageUrl] : undefined,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -62,7 +90,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 
   return (
     <html
-      lang="en"
+      lang={site?.locale || 'en'}
       suppressHydrationWarning
       className={`${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
@@ -93,10 +121,15 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             </main>
             <SiteFooter
               siteName={siteName}
+              tagline={site?.tagline}
+              footerNote={site?.footer_note}
               footerItems={site?.menus.footer ?? []}
               legalItems={site?.menus.footer_legal ?? []}
             />
-            <Tracker />
+            <Tracker
+              enabled={site?.features.analytics ?? true}
+              respectDnt={site?.analytics?.respect_dnt ?? true}
+            />
           </SoundProvider>
         </ThemeProvider>
       </body>

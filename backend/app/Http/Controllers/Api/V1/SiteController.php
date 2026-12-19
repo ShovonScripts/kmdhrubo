@@ -5,18 +5,40 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\MediaResource;
+use App\Models\Media;
 use App\Models\Menu;
 use App\Models\MenuItem;
 use App\Models\Profile;
 use App\Models\SocialLink;
 use App\Services\SettingsService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class SiteController extends Controller
 {
-    public function __invoke(SettingsService $settings): JsonResponse
+    public function __invoke(Request $request, SettingsService $settings): JsonResponse
     {
         $public = $settings->publicSiteSettings();
+
+        $mediaIds = array_values(array_filter([
+            $settings->get('branding', 'logo_media_id'),
+            $settings->get('branding', 'favicon_media_id'),
+            $settings->get('seo', 'og_image_media_id'),
+        ], fn (mixed $id): bool => is_numeric($id) && (int) $id > 0));
+
+        $mediaMap = $mediaIds === []
+            ? collect()
+            : Media::query()->whereIn('id', array_map('intval', $mediaIds))->get()->keyBy('id');
+
+        $resolveMedia = function (mixed $id) use ($mediaMap, $request): ?array {
+            if (! is_numeric($id)) {
+                return null;
+            }
+            $media = $mediaMap->get((int) $id);
+
+            return $media ? MediaResource::make($media)->resolve($request) : null;
+        };
 
         $socialLinks = SocialLink::query()
             ->where('is_visible', true)
@@ -52,8 +74,13 @@ class SiteController extends Controller
                 'description' => $settings->get('seo', 'default_description', ''),
                 'url' => config('kmdhrubo.domains.frontend', 'https://kmdhrubo.com'),
                 'timezone' => $public['timezone'],
-                'logo' => null,
+                'locale' => $public['locale'],
+                'footer_note' => $public['footer_note'],
+                'logo' => $resolveMedia($settings->get('branding', 'logo_media_id')),
+                'favicon' => $resolveMedia($settings->get('branding', 'favicon_media_id')),
+                'default_og_image' => $resolveMedia($settings->get('seo', 'og_image_media_id')),
                 'features' => $public['features'],
+                'analytics' => $public['analytics'],
                 'social_links' => $socialLinks,
                 'menus' => [
                     'header' => $formatMenu('header'),
@@ -63,10 +90,13 @@ class SiteController extends Controller
                 'defaults' => [
                     'seo' => [
                         'title_template' => $settings->get('seo', 'title_template', '%s — KM Dhrubo'),
+                        'robots_index' => (bool) $settings->get('seo', 'robots_index', true),
+                        'twitter_handle' => (string) $settings->get('seo', 'twitter_handle', ''),
                     ],
                 ],
                 'contact' => [
                     'email_public' => $public['contact']['public_email'],
+                    'location' => $public['contact']['location'],
                     'categories' => $public['contact']['categories'],
                 ],
                 'turnstile_site_key' => $public['turnstile_site_key'],

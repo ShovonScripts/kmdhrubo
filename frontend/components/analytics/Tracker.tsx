@@ -4,12 +4,21 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { publicEnv } from '@/lib/env';
 
-export function Tracker() {
+type Props = {
+  enabled?: boolean;
+  respectDnt?: boolean;
+};
+
+export function Tracker({ enabled = true, respectDnt = true }: Props) {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (!enabled) {
+      return;
+    }
+
     const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-    if (nav.doNotTrack === '1' || nav.globalPrivacyControl === true) {
+    if (respectDnt && (nav.doNotTrack === '1' || nav.globalPrivacyControl === true)) {
       return;
     }
 
@@ -32,7 +41,7 @@ export function Tracker() {
         keepalive: true,
       }).catch(() => {});
     }
-  }, [pathname]);
+  }, [enabled, pathname, respectDnt]);
 
   return null;
 }
