@@ -10,9 +10,11 @@ use App\Enums\TalkShowMode;
 use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Forms\Components\TiptapEditor;
 use App\Filament\Resources\TalkShowResource\Pages;
+use App\Models\Category;
 use App\Models\TalkShow;
 use App\Services\Frontend\RevalidationClient;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
@@ -99,7 +101,11 @@ class TalkShowResource extends Resource
                                 ->afterStateUpdated(fn (?string $state, Set $set) => $state ? $set('slug', Str::slug($state)) : null),
                             TextInput::make('slug')->required()->maxLength(120),
                         ])
-                        ->mutateRelationshipDataBeforeCreateUsing(fn (array $data): array => array_merge($data, ['scope' => CategoryScope::TalkShow->value]))
+                        ->createOptionUsing(fn (array $data): int => (int) Category::query()->create([
+                            'name' => $data['name'],
+                            'slug' => $data['slug'],
+                            'scope' => CategoryScope::TalkShow->value,
+                        ])->getKey())
                         ->columnSpanFull(),
                 ]),
 
@@ -247,7 +253,7 @@ class TalkShowResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->weight('semibold')
-                    ->limit(48)
+                    ->limit(38)
                     ->description(fn (TalkShow $record): string => implode(' · ', array_filter([
                         $record->program_name ?: $record->external_source_name,
                         $record->category?->name,
@@ -268,6 +274,8 @@ class TalkShowResource extends Resource
                 IconColumn::make('is_featured')
                     ->label('Featured')
                     ->boolean()
+                    ->trueColor('primary')
+                    ->falseColor('gray')
                     ->toggleable(),
             ])
             ->defaultSort('show_date', 'desc')
@@ -283,38 +291,38 @@ class TalkShowResource extends Resource
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                Action::make('togglePublish')
-                    ->label(fn (TalkShow $record): string => $record->status === ContentStatus::Published ? 'Unpublish' : 'Publish')
-                    ->icon(fn (TalkShow $record): string => $record->status === ContentStatus::Published ? 'heroicon-o-arrow-uturn-left' : 'heroicon-o-check-circle')
-                    ->color('gray')
-                    ->visible(fn (TalkShow $record): bool => ! $record->trashed())
-                    ->action(function (TalkShow $record, RevalidationClient $revalidation): void {
-                        if ($record->status === ContentStatus::Published) {
-                            $record->update(['status' => ContentStatus::Draft]);
-                            $msg = 'Moved to Draft';
-                        } else {
-                            $record->update([
-                                'status' => ContentStatus::Published,
-                                'published_at' => $record->published_at ?? now(),
-                            ]);
-                            $msg = 'Talk show published';
-                        }
-                        $revalidation->revalidate(['talk-shows', 'home']);
-                        Notification::make()->title($msg)->success()->send();
-                    }),
-                Action::make('viewLive')
-                    ->label('View')
-                    ->icon('heroicon-o-arrow-top-right-on-square')
-                    ->color('gray')
-                    ->visible(fn (TalkShow $record): bool => ! $record->trashed() && $record->status === ContentStatus::Published)
-                    ->url(fn (TalkShow $record): string => $record->mode === TalkShowMode::External && $record->external_url
-                        ? $record->external_url
-                        : rtrim((string) config('kmdhrubo.domains.frontend', 'http://localhost:3000'), '/').'/talk-shows/'.$record->slug, shouldOpenInNewTab: true),
                 EditAction::make(),
-                DeleteAction::make()
-                    ->after(fn (RevalidationClient $revalidation) => $revalidation->revalidate(['talk-shows', 'home'])),
-                RestoreAction::make()
-                    ->after(fn (RevalidationClient $revalidation) => $revalidation->revalidate(['talk-shows', 'home'])),
+                ActionGroup::make([
+                    Action::make('togglePublish')
+                        ->label(fn (TalkShow $record): string => $record->status === ContentStatus::Published ? 'Unpublish' : 'Publish')
+                        ->icon(fn (TalkShow $record): string => $record->status === ContentStatus::Published ? 'heroicon-o-arrow-uturn-left' : 'heroicon-o-check-circle')
+                        ->visible(fn (TalkShow $record): bool => ! $record->trashed())
+                        ->action(function (TalkShow $record, RevalidationClient $revalidation): void {
+                            if ($record->status === ContentStatus::Published) {
+                                $record->update(['status' => ContentStatus::Draft]);
+                                $msg = 'Moved to Draft';
+                            } else {
+                                $record->update([
+                                    'status' => ContentStatus::Published,
+                                    'published_at' => $record->published_at ?? now(),
+                                ]);
+                                $msg = 'Talk show published';
+                            }
+                            $revalidation->revalidate(['talk-shows', 'home']);
+                            Notification::make()->title($msg)->success()->send();
+                        }),
+                    Action::make('viewLive')
+                        ->label('View Live')
+                        ->icon('heroicon-o-arrow-top-right-on-square')
+                        ->visible(fn (TalkShow $record): bool => ! $record->trashed() && $record->status === ContentStatus::Published)
+                        ->url(fn (TalkShow $record): string => $record->mode === TalkShowMode::External && $record->external_url
+                            ? $record->external_url
+                            : rtrim((string) config('kmdhrubo.domains.frontend', 'http://localhost:3000'), '/').'/talk-shows/'.$record->slug, shouldOpenInNewTab: true),
+                    DeleteAction::make()
+                        ->after(fn (RevalidationClient $revalidation) => $revalidation->revalidate(['talk-shows', 'home'])),
+                    RestoreAction::make()
+                        ->after(fn (RevalidationClient $revalidation) => $revalidation->revalidate(['talk-shows', 'home'])),
+                ]),
             ])
             ->emptyStateHeading('No talk shows yet')
             ->emptyStateDescription('Add a YouTube embed or external broadcast appearance to showcase it on your site.');

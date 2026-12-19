@@ -24,7 +24,8 @@ class EditPage extends EditRecord
                 ->label('View Live Page')
                 ->icon('heroicon-o-arrow-top-right-on-square')
                 ->url("{$frontendUrl}{$path}", shouldOpenInNewTab: true),
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->hidden(fn (): bool => (bool) $this->record->is_system),
         ];
     }
 
