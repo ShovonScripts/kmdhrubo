@@ -81,7 +81,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $superAdmin->syncPermissions($allPermissions);
 
         $admin = Role::findOrCreate('Admin', 'web');
-        $adminExcluded = ['roles.manage', 'backup.manage'];
+        $adminExcluded = ['backup.manage'];
         $admin->syncPermissions(array_values(array_diff($allPermissions, $adminExcluded)));
 
         $editor = Role::findOrCreate('Editor', 'web');
