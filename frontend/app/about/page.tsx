@@ -37,14 +37,26 @@ export default async function AboutPage() {
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
-            About
-          </p>
-          <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-fg md:text-5xl">
+          <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-fg md:text-5xl">
             {profile.display_name}
           </h1>
           {profile.headline ? (
-            <p className="mt-4 font-serif text-xl text-fg-secondary">{profile.headline}</p>
+            <p className="mt-4 font-serif text-xl leading-[1.5] text-fg-secondary">
+              {profile.headline}
+            </p>
+          ) : null}
+
+          {profile.designations.length > 0 ? (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {profile.designations.map((role) => (
+                <span
+                  key={role}
+                  className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-fg-secondary"
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
           ) : null}
 
           <div className="mt-8">
@@ -77,25 +89,25 @@ export default async function AboutPage() {
               href={profile.cv.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 w-full items-center justify-center border border-inverse-bg bg-inverse-bg px-5 text-sm font-medium text-inverse-fg transition-colors hover:bg-transparent hover:text-fg"
+              className="inline-flex h-11 w-full items-center justify-center rounded-[4px] border border-accent bg-accent px-5 text-sm font-medium text-accent-fg transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent-hover active:scale-[0.98]"
             >
               Download CV (PDF)
             </a>
           ) : null}
 
           {profile.social_links.length > 0 ? (
-            <div className="border-t border-border pt-6">
-              <h2 className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
+            <div className="rounded-[4px] border border-border bg-surface p-5">
+              <h2 className="text-xs font-medium text-fg-muted">
                 Profiles & Links
               </h2>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-3 space-y-2.5 text-sm">
                 {profile.social_links.map((link) => (
                   <li key={`${link.platform}-${link.url}`}>
                     <a
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline decoration-1 underline-offset-3 hover:decoration-2"
+                      className="text-accent underline decoration-1 underline-offset-3 transition-colors hover:text-accent-hover hover:decoration-2"
                     >
                       {link.label} ↗
                     </a>

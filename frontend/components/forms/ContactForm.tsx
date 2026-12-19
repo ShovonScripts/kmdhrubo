@@ -121,7 +121,7 @@ export function ContactForm({ categories }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-11 items-center border border-inverse-bg bg-inverse-bg px-6 text-sm font-medium text-inverse-fg transition-colors hover:bg-transparent hover:text-fg disabled:opacity-50"
+        className="inline-flex h-11 items-center rounded-[4px] border border-accent bg-accent px-6 text-sm font-medium text-accent-fg transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent-hover active:scale-[0.98] disabled:opacity-50"
       >
         {pending ? 'Sending…' : 'Send Message'}
       </button>

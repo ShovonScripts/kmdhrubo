@@ -18,20 +18,23 @@ export default async function PublicationsPage() {
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
-      <p className="text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
-        External Press
-      </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
+      <h1 className="font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         Publications
       </h1>
+      <p className="mt-3 max-w-[56ch] text-sm text-fg-secondary">
+        Columns, investigations, and reported features published in external media outlets.
+      </p>
 
       {publications.length === 0 ? (
         <p className="mt-10 text-sm text-fg-muted">Nothing published here yet.</p>
       ) : (
-        <div className="mt-12 divide-y divide-border border-t border-b border-border">
+        <div className="mt-12 space-y-3">
           {publications.map((pub) => (
-            <article key={pub.slug} className="grid grid-cols-1 gap-3 py-6 md:grid-cols-12 md:items-center">
-              <div className="text-xs font-medium uppercase tracking-wider text-fg-muted md:col-span-3">
+            <article
+              key={pub.slug}
+              className="kmd-card-hover grid grid-cols-1 gap-3 rounded-[4px] border border-border bg-bg p-5 hover:border-border-strong hover:bg-surface md:grid-cols-12 md:items-center"
+            >
+              <div className="text-xs font-medium text-accent md:col-span-3">
                 {pub.outlet.name}
               </div>
               <div className="md:col-span-7">
@@ -40,7 +43,7 @@ export default async function PublicationsPage() {
                     href={pub.original_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline"
+                    className="underline-offset-4 hover:underline"
                   >
                     {pub.headline} ↗
                   </a>
