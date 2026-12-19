@@ -37,8 +37,6 @@ class User extends Authenticatable implements FilamentUser
     protected $hidden = [
         'password',
         'remember_token',
-        'two_factor_secret',
-        'two_factor_recovery_codes',
     ];
 
     protected function casts(): array
@@ -47,9 +45,6 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
-            'two_factor_secret' => 'encrypted',
-            'two_factor_recovery_codes' => 'encrypted:array',
-            'two_factor_confirmed_at' => 'datetime',
             'last_login_at' => 'datetime',
         ];
     }
@@ -62,17 +57,6 @@ class User extends Authenticatable implements FilamentUser
     public function isSuperAdmin(): bool
     {
         return $this->hasRole('Super Admin');
-    }
-
-    public function requiresTwoFactor(): bool
-    {
-        return $this->hasAnyRole(['Super Admin', 'Admin']);
-    }
-
-    public function hasConfirmedTwoFactor(): bool
-    {
-        return ($this->attributes['two_factor_secret'] ?? null) !== null
-            && ($this->attributes['two_factor_confirmed_at'] ?? null) !== null;
     }
 
     public function avatar(): BelongsTo

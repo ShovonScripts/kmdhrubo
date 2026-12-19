@@ -34,7 +34,7 @@ Task ID format `P{phase}-{nn}`; "Deps" lists prerequisite tasks.
 | ID | Task | Deps | Output |
 |----|------|------|--------|
 | P1-01 | Migrations: users, permission tables, activity_logs, settings, media (+mediables), categories, tags, profile tables | P0 | Schema per migration order |
-| P1-02 | Roles/permissions seeder, policies base, 2FA, login throttling, session config | P1-01 | RBAC matrix tests |
+| P1-02 | Roles/permissions seeder, policies base, login throttling, session config | P1-01 | RBAC matrix tests |
 | P1-03 | User & Role resources (modules 26, 27) | P1-02 | Admin user mgmt |
 | P1-04 | Settings service + Global Settings page (module 25), cache | P1-01 | Typed settings API |
 | P1-05 | Media pipeline (upload validation, variants job, blur) + Media Library page + picker (module 18) | P1-01 | Upload→variants works; tests |

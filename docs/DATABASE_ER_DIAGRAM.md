@@ -20,7 +20,6 @@ erDiagram
     bigint id PK
     string email UK
     bool is_active
-    text two_factor_secret
   }
   profiles {
     bigint id PK

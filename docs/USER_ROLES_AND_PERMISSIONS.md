@@ -8,8 +8,8 @@
 | Actor | Authenticated | Description |
 |-------|---------------|-------------|
 | Visitor | No | Reads the public site, submits contact/newsletter |
-| Super Admin | Yes (2FA) | Owner. Full access including system, backups, roles |
-| Admin | Yes (2FA) | Full content + settings, no system/backup/role management |
+| Super Admin | Yes | Owner. Full access including system, backups, roles |
+| Admin | Yes | Full content + settings, no system/backup/role management |
 | Editor | Yes | Create/edit/publish all editorial content, manage media, moderate contacts |
 | Author | Yes | Create/edit **own** drafts and submit; cannot publish |
 | Analyst | Yes | Read-only access to analytics and content lists |
@@ -55,9 +55,8 @@ Resources: `post`, `page`, `category`, `tag`, `talk_show`, `publication`, `resea
 2. Author ownership: policy `update` allows when `post.author_id === user.id` and status is `draft`.
 3. `publish` permission gates status transitions to `scheduled`/`published` (enforced in a domain action, not only in UI).
 4. At least one active Super Admin must always exist (guard in `UserPolicy@delete` and role changes).
-5. 2FA mandatory for Super Admin/Admin; enforced via middleware that redirects to setup.
-6. Sessions: 120 min idle timeout, "log out other devices" action, new-device login triggers Telegram alert (see [TELEGRAM_NOTIFICATION_SYSTEM.md](TELEGRAM_NOTIFICATION_SYSTEM.md)).
-7. Role changes and permission changes are written to `activity_logs`.
+5. Sessions: 120 min idle timeout, "log out other devices" action, new-device login triggers Telegram alert (see [TELEGRAM_NOTIFICATION_SYSTEM.md](TELEGRAM_NOTIFICATION_SYSTEM.md)).
+6. Role changes and permission changes are written to `activity_logs`.
 
 ## 5. Public API Authorization
 

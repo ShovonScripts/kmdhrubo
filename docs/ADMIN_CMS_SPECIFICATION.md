@@ -8,7 +8,7 @@
 | Item | Value |
 |------|-------|
 | Panel ID | `admin`, path `/`, domain `admin.kmdhrubo.com` |
-| Auth | Session guard `web`, login page customised, TOTP 2FA, rate-limited login |
+| Auth | Session guard `web`, login page customised, rate-limited login |
 | Theme | Custom Filament theme CSS (monochrome tokens, Newsreader headings / Inter UI); dark mode enabled with system default |
 | Navigation groups | **Content**, **Media**, **Profile**, **Site**, **Engagement**, **Insights**, **System** |
 | Global search | Enabled for Posts, Talk shows, Publications, Research, Pages, Contacts |
@@ -44,7 +44,7 @@
 | 23 | Telegram Notifications | `TelegramSettingsPage` + `NotificationLogResource` | System | Token status (masked), chat IDs, event toggles, quiet hours, test message, history, retry |
 | 24 | SEO Management | `SeoSettingsPage`, `RedirectResource`, SEO fields on every resource | Site | Defaults, title templates, robots rules preview, sitemap preview, redirect CRUD, missing-meta audit widget |
 | 25 | Global Settings | `GlobalSettingsPage` (tabs) | Site | General, Contact, Social, Features, Analytics, Privacy, Mail, Integrations |
-| 26 | User Management | `UserResource` | System | Create/invite, activate/deactivate, force logout, 2FA reset (Super Admin) |
+| 26 | User Management | `UserResource` | System | Create/invite, activate/deactivate, force logout (Super Admin) |
 | 27 | Role & Permission Management | `RoleResource` | System | Permission matrix editor (Super Admin only) |
 | 28 | Activity Logs | `ActivityLogResource` (read-only) | System | Filter by user/event/subject, diff viewer, export |
 | 29 | System Health | `SystemHealthPage` | System | Spatie Health checks: DB, Redis, queue heartbeat, scheduler heartbeat, disk, cache, last backup age, failed jobs, SSL expiry, PHP/Node versions |

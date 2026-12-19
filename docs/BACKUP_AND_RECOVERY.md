@@ -60,13 +60,13 @@ Prefer **soft-delete restore** in admin (90-day window) or revision restore; oth
 7. Run post-restore checks (§6). Target ≤ 4 h.
 
 ### 5.4 Compromise recovery
-Rebuild from clean image rather than clean in place; restore data from backup predating intrusion; rotate **all** secrets ([ENVIRONMENT_CONFIGURATION.md](ENVIRONMENT_CONFIGURATION.md) §7); review activity logs; force password resets & 2FA re-enrolment.
+Rebuild from clean image rather than clean in place; restore data from backup predating intrusion; rotate **all** secrets ([ENVIRONMENT_CONFIGURATION.md](ENVIRONMENT_CONFIGURATION.md) §7); review activity logs; force password resets.
 
 ## 6. Post-Restore Verification Checklist
 
 - [ ] Row counts per major table within expected ± tolerance
 - [ ] Latest published post present; media loads (sample 20 URLs)
-- [ ] Admin login + 2FA works; roles intact
+- [ ] Admin login works; roles intact
 - [ ] Scheduled content queue sane (no mass-publish of stale items — run `content:publish-due --dry-run`)
 - [ ] Search index rebuilt; sitemap correct
 - [ ] Analytics aggregates intact (raw events may be partial)

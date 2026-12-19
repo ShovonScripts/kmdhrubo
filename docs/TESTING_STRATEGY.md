@@ -38,7 +38,7 @@ Contact: valid submit persists, queues notifications, honeypot/time-trap/Turnsti
 Collect: always 202; bot dropped; DB has no IP-like strings (regex scan of inserted rows); session continuation within 30 min; UTM parse.
 
 ### Authentication & Authorization
-Login throttle/lockout, 2FA enforcement, session invalidation, password reset; **policy matrix test** generated from [USER_ROLES_AND_PERMISSIONS.md](USER_ROLES_AND_PERMISSIONS.md) (role × resource × action expectations); Author cannot publish/edit others; Analyst limited to analytics; Sanctum ability checks for preview; `/admin-api` forbidden without permission.
+Login throttle/lockout, session invalidation, password reset; **policy matrix test** generated from [USER_ROLES_AND_PERMISSIONS.md](USER_ROLES_AND_PERMISSIONS.md) (role × resource × action expectations); Author cannot publish/edit others; Analyst limited to analytics; Sanctum ability checks for preview; `/admin-api` forbidden without permission.
 
 ### Database
 Migrations run fresh and rollback; constraint tests (unique slug, CHECK enum, FK behaviour: media deletion blocked while used, SET NULL on category delete); soft-delete scopes; seeders idempotent; query-count budgets on list endpoints (`assertQueryCount`).
@@ -68,7 +68,7 @@ Rollup correctness vs fixtures (idempotent re-run), retention purge boundaries, 
 
 | # | Scenario | Key assertions |
 |---|----------|----------------|
-| E1 | Admin login (+2FA with test TOTP) | Redirect to dashboard; wrong password throttled |
+| E1 | Admin login | Redirect to dashboard; wrong password throttled |
 | E2 | Create article (title, body, categories, tags, featured image) | Saved as draft; not visible publicly |
 | E3 | Edit article (rich formatting, table, link) | Revision created; JSON valid |
 | E4 | Publish article | Public page 200 within 10 s (revalidation), in sitemap/search/RSS, Telegram log `article_published` |

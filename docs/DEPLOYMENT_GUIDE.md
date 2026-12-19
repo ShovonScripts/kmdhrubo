@@ -150,4 +150,4 @@ Vertical first. Then: offload media to R2/S3 + CDN; move MySQL to managed instan
 
 ## 11. Go-Live Checklist
 
-DNS (A/AAAA, CAA), TLS valid on all hosts, `APP_ENV=production`, `APP_DEBUG=false`, caches built, queue & scheduler verified, owner account + 2FA, Telegram test passed, mail SPF/DKIM/DMARC, robots/sitemap live, Search Console verified, backups + restore drill done, monitoring alerts tested, staging `noindex` confirmed. Cross-check [SECURITY_REQUIREMENTS.md](SECURITY_REQUIREMENTS.md) §15 and [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+DNS (A/AAAA, CAA), TLS valid on all hosts, `APP_ENV=production`, `APP_DEBUG=false`, caches built, queue & scheduler verified, owner account configured, Telegram test passed, mail SPF/DKIM/DMARC, robots/sitemap live, Search Console verified, backups + restore drill done, monitoring alerts tested, staging `noindex` confirmed. Cross-check [SECURITY_REQUIREMENTS.md](SECURITY_REQUIREMENTS.md) §15 and [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).

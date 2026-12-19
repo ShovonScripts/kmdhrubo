@@ -9,7 +9,6 @@ Test column: `E#` = Playwright scenario in [TESTING_STRATEGY.md](TESTING_STRATEG
 
 | ID | Criterion | Req | Test |
 |----|-----------|-----|------|
-| AC-AUTH-01 | Admin/Super Admin cannot reach the panel without completing 2FA | SEC-AUTH-03 | E1, F |
 | AC-AUTH-02 | 6th failed login within a minute is throttled with generic message; Telegram `suspicious_login` raised at threshold | SEC-AUTH-04 | F |
 | AC-AUTH-03 | Author cannot publish or edit another user's post (UI hidden and API/Action denied) | FR-ADM-01 | E19, F |
 | AC-AUTH-04 | Analyst can open analytics but receives 403 on content resources | FR-ADM-01 | E19, F |

@@ -15,10 +15,7 @@ return new class extends Migration
             $table->string('email', 191)->change();
             $table->boolean('is_active')->default(true)->after('password');
             $table->string('timezone', 60)->default('Asia/Dhaka')->after('is_active');
-            $table->text('two_factor_secret')->nullable()->after('timezone');
-            $table->text('two_factor_recovery_codes')->nullable()->after('two_factor_secret');
-            $table->timestamp('two_factor_confirmed_at')->nullable()->after('two_factor_recovery_codes');
-            $table->timestamp('last_login_at')->nullable()->after('two_factor_confirmed_at');
+            $table->timestamp('last_login_at')->nullable()->after('timezone');
             $table->char('last_login_ip_hash', 64)->nullable()->after('last_login_at');
             $table->softDeletes();
         });
@@ -31,9 +28,6 @@ return new class extends Migration
             $table->dropColumn([
                 'is_active',
                 'timezone',
-                'two_factor_secret',
-                'two_factor_recovery_codes',
-                'two_factor_confirmed_at',
                 'last_login_at',
                 'last_login_ip_hash',
             ]);

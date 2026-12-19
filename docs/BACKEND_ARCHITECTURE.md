@@ -164,4 +164,4 @@ All commands use `onOneServer()->withoutOverlapping()` as appropriate.
 
 ## 10. Key Packages (baseline; verify)
 
-`filament/filament`, `spatie/laravel-permission`, `spatie/laravel-activitylog`, `spatie/laravel-backup`, `spatie/laravel-health`, `laravel/horizon`, `laravel/sanctum`, `ueberdosis/tiptap-php`, `intervention/image`, `geoip2/geoip2`, `matomo/device-detector` (UA parsing), `jaybizzle/crawler-detect`, `mews/purifier` or `ezyang/htmlpurifier` (derived HTML sanitisation), `pragmarx/google2fa` (or Filament's built-in MFA), `larastan/larastan`, `pestphp/pest`.
+`filament/filament`, `spatie/laravel-permission`, `spatie/laravel-activitylog`, `spatie/laravel-backup`, `spatie/laravel-health`, `laravel/horizon`, `laravel/sanctum`, `ueberdosis/tiptap-php`, `intervention/image`, `geoip2/geoip2`, `matomo/device-detector` (UA parsing), `jaybizzle/crawler-detect`, `mews/purifier` or `ezyang/htmlpurifier` (derived HTML sanitisation), `larastan/larastan`, `pestphp/pest`.

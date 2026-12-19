@@ -26,7 +26,6 @@
 users(
   id, name VARCHAR(120), email VARCHAR(191) UNIQUE, email_verified_at, password VARCHAR(255),
   is_active TINYINT(1) DEFAULT 1, timezone VARCHAR(60) DEFAULT 'Asia/Dhaka', avatar_media_id NULL FK media SET NULL,
-  two_factor_secret TEXT NULL (encrypted), two_factor_recovery_codes TEXT NULL (encrypted), two_factor_confirmed_at NULL,
   last_login_at NULL, last_login_ip_hash CHAR(64) NULL, remember_token, created_at, updated_at, deleted_at
 )
 -- Spatie: roles, permissions, model_has_roles, model_has_permissions, role_has_permissions (standard schema)

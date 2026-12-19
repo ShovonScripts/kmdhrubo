@@ -115,6 +115,6 @@ Both apps ship `.env.example` with every key, safe placeholders, comments; CI ch
 | `TELEGRAM_BOT_TOKEN` | BotFather `/revoke`, update env, `config:cache`, restart Horizon | — |
 | `TURNSTILE_SECRET_KEY` | Cloudflare dashboard | update both site key (frontend) & secret |
 | `PREVIEW_API_TOKEN` | Revoke/recreate Sanctum token | preview unavailable until updated |
-| `APP_KEY` | Documented procedure: decrypt/re-encrypt encrypted settings & 2FA secrets (`php artisan kmd:rotate-app-key`) | logs out all sessions |
+| `APP_KEY` | Documented procedure: decrypt/re-encrypt encrypted settings (`php artisan kmd:rotate-app-key`) | logs out all sessions |
 | DB/Redis passwords | Change in service + env, reload | brief downtime |
 | `ANALYTICS_HASH_PEPPER` | Change at midnight UTC | visitor continuity resets (acceptable) |

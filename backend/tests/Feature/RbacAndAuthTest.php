@@ -48,7 +48,7 @@ class RbacAndAuthTest extends TestCase
         $this->assertFalse($analyst->can('settings.manage'));
     }
 
-    public function test_admin_can_access_admin_panel_without_2fa(): void
+    public function test_admin_can_access_admin_panel(): void
     {
         $admin = User::factory()->create(['is_active' => true]);
         $admin->assignRole('Admin');
@@ -58,7 +58,7 @@ class RbacAndAuthTest extends TestCase
             ->assertOk();
     }
 
-    public function test_editor_without_2fa_can_access_admin_panel(): void
+    public function test_editor_can_access_admin_panel(): void
     {
         $editor = User::factory()->create(['is_active' => true]);
         $editor->assignRole('Editor');

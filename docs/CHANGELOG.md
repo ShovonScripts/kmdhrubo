@@ -12,7 +12,7 @@ All notable changes to the **documentation package and, later, the application**
 ### Verified Versions (ADR-014)
 - **PHP:** `8.2.12` (local XAMPP CLI; Laravel 12.x supported, CI targets 8.3)
 - **Laravel Framework:** `12.77.0` (`laravel/laravel` `v12.12.2`)
-- **Filament:** `4.0.0` (`livewire/livewire` `v3.8.15`, `ueberdosis/tiptap-php` `2.2.1`, `pragmarx/google2fa` `v8.0.3`)
+- **Filament:** `4.0.0` (`livewire/livewire` `v3.8.15`, `ueberdosis/tiptap-php` `2.2.1`)
 - **Node.js:** `24.14.0` (npm `11.9.0`)
 - **Next.js:** `16.5.3` (React `19.3.1`, React DOM `19.3.1`)
 - **Tailwind CSS:** `4.3.3` (`@tailwindcss/turbopack` `4.3.3`)

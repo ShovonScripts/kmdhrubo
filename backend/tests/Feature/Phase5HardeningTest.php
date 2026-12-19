@@ -38,18 +38,14 @@ class Phase5HardeningTest extends TestCase
 
         $superAdmin = User::factory()->create([
             'is_active' => true,
-            'two_factor_secret' => 'TESTSECRET123456',
-            'two_factor_confirmed_at' => now(),
         ]);
         $superAdmin->assignRole('Super Admin');
 
         $this->actingAs($superAdmin)
-            ->withSession(['two_factor_verified' => true])
             ->get('/admin/system-health')
             ->assertOk();
 
         $this->actingAs($superAdmin)
-            ->withSession(['two_factor_verified' => true])
             ->get('/admin/activity-logs')
             ->assertOk();
     }

@@ -7,7 +7,7 @@
 
 | Asset | Threats | Primary controls |
 |-------|---------|------------------|
-| Admin accounts | Credential stuffing, phishing, session theft | 2FA, rate limit, lockout, strong password policy, secure cookies, new-login alerts |
+| Admin accounts | Credential stuffing, phishing, session theft | Rate limit, lockout, strong password policy, secure cookies, new-login alerts |
 | Content integrity | Unauthorised edit, stored XSS | RBAC, policies, schema validation, sanitised derived HTML, CSP |
 | Uploads | Malware, polyglots, SSRF, decompression bombs | MIME sniffing, re-encoding, isolated media host, limits |
 | Visitor privacy | Over-collection | Analytics minimisation (ADR-008) |
@@ -21,7 +21,6 @@
 |----|---------|
 | SEC-AUTH-01 | Passwords hashed with **Argon2id** (`HASH_DRIVER=argon2id`, memory 64 MB, time 4, threads 1; tune on VPS) |
 | SEC-AUTH-02 | Password policy: ≥ 12 chars, breached-password check (`Password::min(12)->uncompromised()`), no forced rotation |
-| SEC-AUTH-03 | TOTP 2FA mandatory for Super Admin/Admin; recovery codes (hashed) |
 | SEC-AUTH-04 | Login throttle: 5 attempts/min per email+IP, exponential lockout, generic error messages |
 | SEC-AUTH-05 | Session cookie: `Secure; HttpOnly; SameSite=Lax`, host-only on `admin.kmdhrubo.com`, 120 min idle, regenerate on login, invalidate on password change |
 | SEC-AUTH-06 | Password reset tokens 60 min, throttled; reset invalidates sessions |
@@ -93,7 +92,7 @@ Limits in [API_SPECIFICATION.md](API_SPECIFICATION.md) §17 via Laravel `RateLim
 ## 10. Data Protection
 
 - DB and backups encrypted (server disk encryption + GPG/age for offsite backups).
-- Encrypted columns: 2FA secrets, encrypted settings (chat IDs, API keys).
+- Encrypted columns: encrypted settings (chat IDs, API keys).
 - IP addresses: hashed (HMAC) where needed; analytics none.
 - Data subject requests: documented procedure to delete a contact/subscriber record.
 - Retention defaults: contacts 24 months, activity logs 365 days, notification logs 180 days.
@@ -117,7 +116,6 @@ Encrypted, offsite, restore-tested; backup download only for Super Admin via exp
 ## 15. Security Checklist (pre-launch gate)
 
 **Authentication**
-- [ ] 2FA enforced for all admin-level users
 - [ ] Argon2id configured; password policy active
 - [ ] Login throttling & lockout tested
 - [ ] Session cookies Secure/HttpOnly/SameSite verified

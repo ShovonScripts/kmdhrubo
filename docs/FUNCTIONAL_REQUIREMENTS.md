@@ -161,7 +161,6 @@ See [TELEGRAM_NOTIFICATION_SYSTEM.md](TELEGRAM_NOTIFICATION_SYSTEM.md). Requirem
 | FR-ADM-02 | Activity log for create/update/delete/publish/login events | M |
 | FR-ADM-03 | System Health page (queue, scheduler heartbeat, disk, DB, Redis, last backup) | M |
 | FR-ADM-04 | Backup management page (list, trigger, download link for Super Admin) | M |
-| FR-ADM-05 | Two-factor authentication (TOTP) for admin users | M |
 
 ## 17. Traceability
 
