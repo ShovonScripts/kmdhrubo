@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
-import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { apiGet } from '@/lib/api/client';
+import { SiteSchema, type SiteDto } from '@/lib/api/schemas';
 import './globals.css';
 
 const newsreader = Newsreader({
@@ -38,7 +41,22 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+async function getSiteData(): Promise<SiteDto | null> {
+  try {
+    return await apiGet('/site', {
+      schema: SiteSchema,
+      tags: ['settings', 'menus'],
+      revalidate: 3600,
+    });
+  } catch {
+    return null;
+  }
+}
+
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const site = await getSiteData();
+  const siteName = site?.name ?? 'KM Dhrubo';
+
   return (
     <html
       lang="en"
@@ -53,23 +71,18 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           >
             Skip to content
           </a>
-          <header className="border-b border-border">
-            <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-5 md:px-8 xl:px-12">
-              <span className="font-serif text-xl font-medium tracking-tight text-fg">
-                KM Dhrubo
-              </span>
-              <ThemeToggle />
-            </div>
-          </header>
+          <SiteHeader
+            siteName={siteName}
+            items={site?.menus.header ?? []}
+          />
           <main id="main-content" className="flex-1">
             {children}
           </main>
-          <footer className="border-t border-border">
-            <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-8 text-xs text-fg-muted md:px-8 xl:px-12">
-              <span>© {new Date().getFullYear()} KM Dhrubo</span>
-              <span>Editorial Platform</span>
-            </div>
-          </footer>
+          <SiteFooter
+            siteName={siteName}
+            footerItems={site?.menus.footer ?? []}
+            legalItems={site?.menus.footer_legal ?? []}
+          />
         </ThemeProvider>
       </body>
     </html>

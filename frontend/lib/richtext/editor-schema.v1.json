@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KM Dhrubo Tiptap Document Schema v1",
+  "version": 1,
+  "limits": {
+    "maxDepth": 20,
+    "maxNodes": 20000,
+    "maxBytes": 2097152,
+    "maxTableRows": 20,
+    "maxTableCols": 20
+  },
+  "nodes": {
+    "doc": { "attrs": ["schemaVersion"] },
+    "paragraph": { "attrs": ["textAlign"] },
+    "heading": { "attrs": ["level", "textAlign"], "levels": [1, 2, 3, 4, 5, 6] },
+    "bulletList": { "attrs": [] },
+    "orderedList": { "attrs": ["start"] },
+    "listItem": { "attrs": [] },
+    "blockquote": { "attrs": ["cite"] },
+    "codeBlock": {
+      "attrs": ["language"],
+      "languages": ["plaintext", "javascript", "typescript", "php", "json", "bash", "sql", "python", "html", "css"]
+    },
+    "horizontalRule": { "attrs": [] },
+    "hardBreak": { "attrs": [] },
+    "figureImage": {
+      "attrs": ["mediaId", "alt", "decorative", "caption", "credit", "align", "widthPct", "link"],
+      "aligns": ["left", "center", "right", "wide", "full"],
+      "widthPcts": [25, 50, 75, 100]
+    },
+    "youtubeEmbed": {
+      "attrs": ["videoId", "start", "caption", "align"],
+      "aligns": ["center", "wide"]
+    },
+    "videoEmbed": {
+      "attrs": ["mediaId", "posterMediaId", "caption"]
+    },
+    "linkEmbed": {
+      "attrs": ["url", "title", "provider"]
+    },
+    "table": { "attrs": [] },
+    "tableRow": { "attrs": [] },
+    "tableHeader": { "attrs": ["colspan", "rowspan"] },
+    "tableCell": { "attrs": ["colspan", "rowspan"] },
+    "text": { "attrs": [] }
+  },
+  "marks": {
+    "bold": { "attrs": [] },
+    "italic": { "attrs": [] },
+    "underline": { "attrs": [] },
+    "strike": { "attrs": [] },
+    "code": { "attrs": [] },
+    "link": { "attrs": ["href", "target", "rel"] },
+    "textStyle": {
+      "attrs": ["color"],
+      "colors": ["gray-1", "gray-2", "gray-3"]
+    },
+    "highlight": {
+      "attrs": ["color"],
+      "colors": ["highlight-1", "highlight-2", "highlight-3"]
+    }
+  },
+  "textAligns": ["left", "center", "right", "justify"],
+  "allowedLinkSchemes": ["http", "https", "mailto", "tel"]
+}
