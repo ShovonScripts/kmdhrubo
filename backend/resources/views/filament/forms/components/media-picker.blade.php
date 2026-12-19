@@ -72,7 +72,11 @@
                             Choose from Gallery
                         </button>
                         <a :href="selected.url" target="_blank" rel="noopener noreferrer" class="kmd-mp-btn" title="Open file in new tab">
-                            Open ↗
+                            <span>Open</span>
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17L17 7" />
+                                <path d="M7 7h10v10" />
+                            </svg>
                         </a>
                         <button type="button" @click="clearSelection()" class="kmd-mp-btn is-danger">
                             Remove
