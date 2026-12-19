@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources;
 
+use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Forms\Components\TiptapEditor;
 use App\Filament\Resources\ProfileResource\Pages;
 use App\Models\Profile;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -51,17 +51,17 @@ class ProfileResource extends Resource
                     TagsInput::make('expertise')->label('Expertise'),
                 ]),
             Section::make('Media')
+                ->columns(2)
+                ->columnSpanFull()
                 ->schema([
-                    Select::make('portrait_media_id')
+                    MediaPicker::make('portrait_media_id')
                         ->label('Portrait')
-                        ->relationship('portrait', 'original_name')
-                        ->searchable()
-                        ->preload(),
-                    Select::make('cv_media_id')
+                        ->kind('image')
+                        ->folder('profile'),
+                    MediaPicker::make('cv_media_id')
                         ->label('CV (PDF)')
-                        ->relationship('cv', 'original_name')
-                        ->searchable()
-                        ->preload(),
+                        ->kind('document')
+                        ->folder('profile'),
                 ]),
             Section::make('Social & Academic Links')
                 ->schema([

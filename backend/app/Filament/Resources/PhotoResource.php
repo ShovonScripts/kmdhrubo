@@ -6,6 +6,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\CategoryScope;
 use App\Enums\ContentStatus;
+use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Resources\PhotoResource\Pages;
 use App\Models\Photo;
 use Filament\Actions\DeleteAction;
@@ -41,7 +42,15 @@ class PhotoResource extends Resource
     {
         return $schema->components([
             Select::make('album_id')->label('Album')->relationship('album', 'title')->searchable()->preload(),
-            Select::make('media_id')->label('Media File')->relationship('media', 'original_name')->searchable()->preload()->required(),
+            MediaPicker::make('media_id')
+                ->label('Photo File')
+                ->kind('image')
+                ->folder('photos')
+                ->altTarget('alt_text')
+                ->captionTarget('caption')
+                ->creditTarget('credit')
+                ->required()
+                ->columnSpanFull(),
             TextInput::make('title')
                 ->label('Title')
                 ->required()

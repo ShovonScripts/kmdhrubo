@@ -637,7 +637,163 @@ export function kmdEditorComponent({ state, preset = 'full', storageKey = 'kmd:e
   };
 }
 
+export function kmdMediaPickerComponent({
+  state,
+  initial = null,
+  kind = 'image',
+  folder = '/',
+  altPath = null,
+  captionPath = null,
+  creditPath = null,
+}) {
+  return {
+    state,
+    selected: initial,
+    kind,
+    folder,
+    altPath,
+    captionPath,
+    creditPath,
+    dragging: false,
+    uploading: false,
+    error: '',
+    modalOpen: false,
+    loading: false,
+    search: '',
+    items: [],
+    searchTimer: null,
+
+    formatSize(bytes) {
+      const n = Number(bytes) || 0;
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    },
+
+    isImage(item) {
+      if (!item) return false;
+      return item.kind === 'image' || /^image\//.test(item.mime_type || '');
+    },
+
+    applySiblingDefaults(item) {
+      if (!item || !this.$wire) return;
+      const syncIfEmpty = (path, val) => {
+        if (!path || !val) return;
+        Promise.resolve(this.$wire.get(path))
+          .then((current) => {
+            if (current === null || current === undefined || String(current).trim() === '') {
+              this.$wire.set(path, val);
+            }
+          })
+          .catch(() => {});
+      };
+      syncIfEmpty(this.altPath, item.alt || item.original_name || '');
+      syncIfEmpty(this.captionPath, item.caption || '');
+      syncIfEmpty(this.creditPath, item.credit || '');
+    },
+
+    chooseItem(item) {
+      if (!item) return;
+      this.selected = item;
+      this.state = Number(item.db_id);
+      this.error = '';
+      this.modalOpen = false;
+      this.applySiblingDefaults(item);
+    },
+
+    clearSelection() {
+      this.selected = null;
+      this.state = null;
+      this.error = '';
+    },
+
+    async openGallery() {
+      this.modalOpen = true;
+      this.error = '';
+      await this.loadItems();
+    },
+
+    queueSearch() {
+      clearTimeout(this.searchTimer);
+      this.searchTimer = setTimeout(() => {
+        this.loadItems();
+      }, 250);
+    },
+
+    async loadItems() {
+      this.loading = true;
+      try {
+        const params = new URLSearchParams();
+        if (this.kind) params.set('kind', this.kind);
+        if (this.search.trim()) params.set('q', this.search.trim());
+        const res = await fetch(`/admin-api/media?${params.toString()}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const json = await res.json();
+        this.items = Array.isArray(json.data) ? json.data : [];
+      } catch {
+        this.items = [];
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    async uploadFile(file) {
+      if (!file) return;
+      this.uploading = true;
+      this.error = '';
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('folder', this.folder || '/');
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        const token = meta ? meta.getAttribute('content') || '' : '';
+        const res = await fetch('/admin-api/media/upload', {
+          method: 'POST',
+          headers: {
+            'X-CSRF-TOKEN': token,
+            Accept: 'application/json',
+          },
+          body: fd,
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          this.error = json.message || 'Upload failed. Please check file type and size.';
+          return;
+        }
+        if (json.data) {
+          if (this.modalOpen) {
+            this.items = [json.data, ...this.items.filter((i) => i.db_id !== json.data.db_id)];
+          }
+          this.chooseItem(json.data);
+        }
+      } catch {
+        this.error = 'Upload failed due to a network error.';
+      } finally {
+        this.uploading = false;
+      }
+    },
+
+    onFileChange(event) {
+      const file = event.target.files?.[0];
+      if (file) {
+        void this.uploadFile(file);
+      }
+      event.target.value = '';
+    },
+
+    onDrop(event) {
+      this.dragging = false;
+      const file = event.dataTransfer?.files?.[0];
+      if (file) {
+        void this.uploadFile(file);
+      }
+    },
+  };
+}
+
 window.kmdEditorComponent = kmdEditorComponent;
+window.kmdMediaPickerComponent = kmdMediaPickerComponent;
 
 window.KmdEditor = {
   createKmdEditor,
@@ -647,4 +803,5 @@ window.KmdEditor = {
   countMatches,
   findAndReplace,
   kmdEditorComponent,
+  kmdMediaPickerComponent,
 };

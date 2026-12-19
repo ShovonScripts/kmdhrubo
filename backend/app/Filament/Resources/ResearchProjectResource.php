@@ -9,6 +9,7 @@ use App\Enums\ContentStatus;
 use App\Enums\ResearchFileKind;
 use App\Enums\ResearchStatus;
 use App\Enums\ResearchType;
+use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Forms\Components\TiptapEditor;
 use App\Filament\Resources\ResearchProjectResource\Pages;
 use App\Models\ResearchProject;
@@ -103,7 +104,12 @@ class ResearchProjectResource extends Resource
                     Repeater::make('files')
                         ->relationship()
                         ->schema([
-                            Select::make('media_id')->label('File')->relationship('media', 'original_name')->searchable()->preload()->required(),
+                            MediaPicker::make('media_id')
+                                ->label('File')
+                                ->kind('')
+                                ->folder('research')
+                                ->required()
+                                ->columnSpanFull(),
                             TextInput::make('label')->label('Label')->required()->maxLength(160),
                             Select::make('file_kind')
                                 ->label('Kind')

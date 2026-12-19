@@ -10,6 +10,7 @@ use App\Actions\Content\ScheduleContent;
 use App\Actions\Content\UnpublishContent;
 use App\Enums\CategoryScope;
 use App\Enums\ContentStatus;
+use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Forms\Components\TiptapEditor;
 use App\Filament\Resources\PostResource\Pages;
 use App\Models\Post;
@@ -86,11 +87,14 @@ class PostResource extends Resource
                         ->multiple()
                         ->preload()
                         ->searchable(),
-                    Select::make('featured_media_id')
+                    MediaPicker::make('featured_media_id')
                         ->label('Featured Image')
-                        ->relationship('featuredMedia', 'original_name')
-                        ->searchable()
-                        ->preload(),
+                        ->kind('image')
+                        ->folder('posts')
+                        ->altTarget('featured_image_alt')
+                        ->captionTarget('featured_image_caption')
+                        ->creditTarget('featured_image_credit')
+                        ->columnSpanFull(),
                     TextInput::make('featured_image_alt')->label('Featured Image Alt')->maxLength(255),
                     TextInput::make('featured_image_caption')->label('Featured Image Caption')->maxLength(300),
                     TextInput::make('featured_image_credit')->label('Featured Image Credit')->maxLength(160),

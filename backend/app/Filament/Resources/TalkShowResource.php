@@ -7,6 +7,7 @@ namespace App\Filament\Resources;
 use App\Enums\CategoryScope;
 use App\Enums\ContentStatus;
 use App\Enums\TalkShowMode;
+use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Forms\Components\TiptapEditor;
 use App\Filament\Resources\TalkShowResource\Pages;
 use App\Models\TalkShow;
@@ -86,11 +87,11 @@ class TalkShowResource extends Resource
                         ->label('External Source Name')
                         ->maxLength(160)
                         ->visible(fn ($get): bool => $get('mode') === TalkShowMode::External->value),
-                    Select::make('thumbnail_media_id')
+                    MediaPicker::make('thumbnail_media_id')
                         ->label('Thumbnail')
-                        ->relationship('thumbnail', 'original_name')
-                        ->searchable()
-                        ->preload(),
+                        ->kind('image')
+                        ->folder('talk-shows')
+                        ->columnSpanFull(),
                 ]),
             Section::make('Description')
                 ->columnSpanFull()

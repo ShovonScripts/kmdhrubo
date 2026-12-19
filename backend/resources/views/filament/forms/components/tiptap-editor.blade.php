@@ -232,8 +232,8 @@
         </div>
 
         {{-- Link Glass Modal --}}
-        <template x-if="linkModalOpen">
-            <div class="kmd-editor-modal-backdrop" @click.self="linkModalOpen = false">
+        <template x-teleport="body">
+            <div x-show="linkModalOpen" x-cloak class="kmd-editor-modal-backdrop" @click.self="linkModalOpen = false">
                 <div class="kmd-editor-modal max-w-md">
                     <div class="kmd-editor-modal-header">
                         <span>Link URL</span>
@@ -259,8 +259,8 @@
         </template>
 
         {{-- YouTube Glass Modal --}}
-        <template x-if="youtubeModalOpen">
-            <div class="kmd-editor-modal-backdrop" @click.self="youtubeModalOpen = false">
+        <template x-teleport="body">
+            <div x-show="youtubeModalOpen" x-cloak class="kmd-editor-modal-backdrop" @click.self="youtubeModalOpen = false">
                 <div class="kmd-editor-modal max-w-lg">
                     <div class="kmd-editor-modal-header">
                         <span>Embed YouTube Video</span>
@@ -305,8 +305,8 @@
         </template>
 
         {{-- Link Card Glass Modal --}}
-        <template x-if="linkCardModalOpen">
-            <div class="kmd-editor-modal-backdrop" @click.self="linkCardModalOpen = false">
+        <template x-teleport="body">
+            <div x-show="linkCardModalOpen" x-cloak class="kmd-editor-modal-backdrop" @click.self="linkCardModalOpen = false">
                 <div class="kmd-editor-modal max-w-md">
                     <div class="kmd-editor-modal-header">
                         <span>Insert Link Card</span>
@@ -335,8 +335,8 @@
         </template>
 
         {{-- Media Library + Upload Modal --}}
-        <template x-if="mediaModalOpen">
-            <div class="kmd-editor-modal-backdrop" @click.self="mediaModalOpen = false">
+        <template x-teleport="body">
+            <div x-show="mediaModalOpen" x-cloak class="kmd-editor-modal-backdrop" @click.self="mediaModalOpen = false">
                 <div class="kmd-editor-modal max-w-4xl">
                     <div class="kmd-editor-modal-header">
                         <span>Media Studio — Select or Upload Image</span>

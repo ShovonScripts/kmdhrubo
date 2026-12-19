@@ -6,6 +6,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\CategoryScope;
 use App\Enums\ContentStatus;
+use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Resources\AlbumResource\Pages;
 use App\Models\Album;
 use Filament\Actions\DeleteAction;
@@ -48,7 +49,11 @@ class AlbumResource extends Resource
                 ->afterStateUpdated(fn (?string $state, callable $set, string $operation) => ($operation === 'create' && $state) ? $set('slug', Str::slug($state)) : null),
             TextInput::make('slug')->label('Slug')->required()->unique(ignoreRecord: true)->maxLength(191),
             Textarea::make('description')->label('Description')->rows(3),
-            Select::make('cover_media_id')->label('Cover Image')->relationship('coverMedia', 'original_name')->searchable()->preload(),
+            MediaPicker::make('cover_media_id')
+                ->label('Cover Image')
+                ->kind('image')
+                ->folder('albums')
+                ->columnSpanFull(),
             Select::make('category_id')
                 ->label('Category')
                 ->relationship('category', 'name', fn (Builder $q): Builder => $q->where('scope', CategoryScope::Photo->value))
