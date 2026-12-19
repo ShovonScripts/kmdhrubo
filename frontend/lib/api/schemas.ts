@@ -115,6 +115,13 @@ export const SeoSchema = z.object({
     .optional(),
 });
 
+const ContentMediaMapSchema = z
+  .union([
+    z.record(z.string(), MediaSchema),
+    z.array(z.unknown()).transform(() => ({}) as Record<string, MediaDto>),
+  ])
+  .default({});
+
 export const PostDetailSchema = PostSummarySchema.extend({
   updated_at: z.string().nullable().optional(),
   word_count: z.number(),
@@ -123,7 +130,7 @@ export const PostDetailSchema = PostSummarySchema.extend({
   featured_image_caption: z.string().nullable().optional(),
   featured_image_credit: z.string().nullable().optional(),
   content: z.record(z.string(), z.unknown()).nullable(),
-  content_media: z.record(z.string(), MediaSchema).default({}),
+  content_media: ContentMediaMapSchema,
   author: z.object({ name: z.string() }).nullable().optional(),
   seo: SeoSchema,
   related: z.array(PostSummarySchema).default([]),
@@ -157,7 +164,7 @@ export const ProfileSchema = z.object({
   bio: z.object({
     content: z.record(z.string(), z.unknown()).nullable().optional(),
     content_text: z.string().nullable().optional(),
-    content_media: z.record(z.string(), MediaSchema).default({}),
+    content_media: ContentMediaMapSchema,
   }),
   portrait: MediaSchema.nullable().optional(),
   location: z.string().nullable().optional(),
@@ -215,7 +222,7 @@ export const PageSchema = z.object({
   slug: z.string(),
   template: z.string(),
   content: z.record(z.string(), z.unknown()).nullable().optional(),
-  content_media: z.record(z.string(), MediaSchema).default({}),
+  content_media: ContentMediaMapSchema,
   published_at: z.string().nullable().optional(),
   seo: SeoSchema,
 });

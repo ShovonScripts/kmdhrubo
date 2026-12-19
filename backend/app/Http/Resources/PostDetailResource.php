@@ -52,7 +52,7 @@ class PostDetailResource extends JsonResource
             'featured_image_caption' => $this->featured_image_caption,
             'featured_image_credit' => $this->featured_image_credit,
             'content' => $contentJson,
-            'content_media' => $contentMedia,
+            'content_media' => (object) $contentMedia,
             'author' => $this->author ? [
                 'name' => $this->author->name,
             ] : null,

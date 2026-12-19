@@ -87,7 +87,7 @@ class ProfileResource extends JsonResource
             'bio' => [
                 'content' => $this->bio_json,
                 'content_text' => $this->bio_text,
-                'content_media' => [],
+                'content_media' => (object) [],
             ],
             'portrait' => $this->portrait ? MediaResource::make($this->portrait) : null,
             'location' => $this->location,

@@ -39,7 +39,7 @@ class PageResource extends JsonResource
             'slug' => $this->slug,
             'template' => $this->template,
             'content' => $contentJson,
-            'content_media' => $contentMedia,
+            'content_media' => (object) $contentMedia,
             'published_at' => $this->published_at?->toIso8601ZuluString(),
             'seo' => [
                 'title' => $seo?->meta_title ?: $this->title,
