@@ -356,6 +356,42 @@ body {
   .kmd-btn-glass:active {
     transform: translateY(0) scale(0.97);
   }
+
+  /* Hero architectural dot/grid mask & cursor spotlight */
+  .kmd-hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000000 35%, transparent 100%);
+  }
+
+  .dark .kmd-hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  }
+
+  .kmd-spotlight {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 40%),
+      rgba(0, 0, 0, 0.055),
+      transparent 70%
+    );
+  }
+
+  .dark .kmd-spotlight {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 40%),
+      rgba(255, 255, 255, 0.08),
+      transparent 70%
+    );
+  }
+
+  .kmd-preset-swap {
+    animation: kmd-fade-up 340ms var(--ease-out) both;
+  }
 }
 
 html.kmd-theme-transition,

@@ -74,9 +74,30 @@ class HomeController extends Controller
                 'items' => $items,
             ];
 
-            if ($section->type === 'hero' && $profile) {
-                $payload['portrait'] = $profile->portrait ? MediaResource::make($profile->portrait)->resolve($request) : null;
-                $payload['designations'] = $profile->designations ?? [];
+            if ($section->type === 'hero') {
+                $latestPost = Post::query()
+                    ->published()
+                    ->with(['featuredMedia', 'categories', 'tags'])
+                    ->orderByDesc('is_featured')
+                    ->latest('published_at')
+                    ->first();
+
+                $payload['portrait'] = $profile?->portrait
+                    ? MediaResource::make($profile->portrait)->resolve($request)
+                    : null;
+                $payload['designations'] = $profile?->designations ?? [];
+                $payload['location'] = $profile?->location;
+                $payload['latest_post'] = $latestPost
+                    ? PostSummaryResource::make($latestPost)->resolve($request)
+                    : null;
+                $payload['stats'] = [
+                    'posts' => Post::query()->published()->count(),
+                    'publications' => Publication::query()->published()->count(),
+                    'talk_shows' => TalkShow::query()->published()->count(),
+                    'research' => ResearchProject::query()->published()->count(),
+                    'photos' => Photo::query()->published()->count(),
+                    'achievements' => Achievement::query()->published()->count(),
+                ];
             }
 
             return $payload;

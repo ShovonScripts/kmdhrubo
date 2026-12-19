@@ -18,6 +18,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\ViewField;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -86,17 +87,105 @@ class PageResource extends Resource
                                     'achievements_strip' => 'Achievements Strip',
                                     'rich_text' => 'Rich Text Block',
                                 ])
+                                ->live()
                                 ->required(),
+                            ViewField::make('hero_preset')
+                                ->label('Hero Template Preset (Visual Preview & Selection)')
+                                ->view('filament.forms.components.hero-preset-picker')
+                                ->columnSpanFull()
+                                ->default('editorial-glass')
+                                ->visible(fn (callable $get): bool => $get('type') === 'hero'),
+                            TextInput::make('hero_headline')
+                                ->label('Hero Headline')
+                                ->maxLength(160)
+                                ->visible(fn (callable $get): bool => $get('type') === 'hero'),
+                            Textarea::make('hero_intro')
+                                ->label('Hero Intro')
+                                ->rows(2)
+                                ->maxLength(500)
+                                ->visible(fn (callable $get): bool => $get('type') === 'hero'),
+                            TextInput::make('hero_cta_primary_label')
+                                ->label('Primary Button Label')
+                                ->maxLength(60)
+                                ->visible(fn (callable $get): bool => $get('type') === 'hero'),
+                            TextInput::make('hero_cta_primary_url')
+                                ->label('Primary Button URL')
+                                ->maxLength(180)
+                                ->visible(fn (callable $get): bool => $get('type') === 'hero'),
+                            TextInput::make('hero_cta_secondary_label')
+                                ->label('Secondary Button Label')
+                                ->maxLength(60)
+                                ->visible(fn (callable $get): bool => $get('type') === 'hero'),
+                            TextInput::make('hero_cta_secondary_url')
+                                ->label('Secondary Button URL')
+                                ->maxLength(180)
+                                ->visible(fn (callable $get): bool => $get('type') === 'hero'),
                             TextInput::make('eyebrow')->label('Eyebrow')->maxLength(80),
                             TextInput::make('title')->label('Title')->maxLength(160),
                             Textarea::make('description')->label('Description')->maxLength(500),
-                            KeyValue::make('config')->label('Config'),
+                            KeyValue::make('config')
+                                ->label('Config')
+                                ->visible(fn (callable $get): bool => $get('type') !== 'hero'),
                             Toggle::make('is_enabled')->label('Enabled')->default(true),
                             TextInput::make('sort_order')->label('Order')->numeric()->default(0),
                         ])
+                        ->mutateRelationshipDataBeforeFillUsing(function (array $data): array {
+                            $config = is_array($data['config'] ?? null) ? $data['config'] : [];
+
+                            if (($data['type'] ?? null) === 'hero') {
+                                $data['hero_preset'] = $config['preset'] ?? 'editorial-glass';
+                                $data['hero_headline'] = $config['headline'] ?? 'KM Dhrubo';
+                                $data['hero_intro'] = $config['intro'] ?? '';
+                                $data['hero_cta_primary_label'] = $config['cta_primary']['label'] ?? 'Read the work';
+                                $data['hero_cta_primary_url'] = $config['cta_primary']['url'] ?? '/blog';
+                                $data['hero_cta_secondary_label'] = $config['cta_secondary']['label'] ?? 'Get in touch';
+                                $data['hero_cta_secondary_url'] = $config['cta_secondary']['url'] ?? '/contact';
+                            }
+
+                            return $data;
+                        })
+                        ->mutateRelationshipDataBeforeCreateUsing(fn (array $data): array => self::packHeroSectionConfig($data))
+                        ->mutateRelationshipDataBeforeSaveUsing(fn (array $data): array => self::packHeroSectionConfig($data))
                         ->orderColumn('sort_order'),
                 ]),
         ]);
+    }
+
+    /**
+     * Pack virtual hero_* fields into the JSON config column before persisting.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private static function packHeroSectionConfig(array $data): array
+    {
+        if (($data['type'] ?? null) === 'hero') {
+            $config = is_array($data['config'] ?? null) ? $data['config'] : [];
+            $config['preset'] = (string) ($data['hero_preset'] ?? $config['preset'] ?? 'editorial-glass');
+            $config['headline'] = (string) ($data['hero_headline'] ?? $config['headline'] ?? 'KM Dhrubo');
+            $config['intro'] = (string) ($data['hero_intro'] ?? $config['intro'] ?? '');
+            $config['cta_primary'] = [
+                'label' => (string) ($data['hero_cta_primary_label'] ?? 'Read the work'),
+                'url' => (string) ($data['hero_cta_primary_url'] ?? '/blog'),
+            ];
+            $config['cta_secondary'] = [
+                'label' => (string) ($data['hero_cta_secondary_label'] ?? 'Get in touch'),
+                'url' => (string) ($data['hero_cta_secondary_url'] ?? '/contact'),
+            ];
+            $data['config'] = $config;
+        }
+
+        unset(
+            $data['hero_preset'],
+            $data['hero_headline'],
+            $data['hero_intro'],
+            $data['hero_cta_primary_label'],
+            $data['hero_cta_primary_url'],
+            $data['hero_cta_secondary_label'],
+            $data['hero_cta_secondary_url'],
+        );
+
+        return $data;
     }
 
     public static function table(Table $table): Table

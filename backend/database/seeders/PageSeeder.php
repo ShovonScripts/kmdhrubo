@@ -32,6 +32,7 @@ class PageSeeder extends Seeder
                     'eyebrow' => 'KM Dhrubo',
                     'description' => 'Journalist, researcher, author, talk-show host and photographer.',
                     'config' => [
+                        'preset' => 'editorial-glass',
                         'headline' => 'KM Dhrubo',
                         'intro' => 'Journalist, researcher, author, talk-show host and photographer.',
                         'cta_primary' => ['label' => 'Read the work', 'url' => '/blog'],

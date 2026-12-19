@@ -140,6 +140,17 @@ export const PostDetailSchema = PostSummarySchema.extend({
 
 export type PostDetailDto = z.infer<typeof PostDetailSchema>;
 
+export const HomeStatsSchema = z.object({
+  posts: z.number().default(0),
+  publications: z.number().default(0),
+  talk_shows: z.number().default(0),
+  research: z.number().default(0),
+  photos: z.number().default(0),
+  achievements: z.number().default(0),
+});
+
+export type HomeStatsDto = z.infer<typeof HomeStatsSchema>;
+
 export const HomeSectionSchema = z.object({
   id: z.number(),
   type: z.string(),
@@ -150,7 +161,12 @@ export const HomeSectionSchema = z.object({
   items: z.array(PostSummarySchema).default([]),
   portrait: MediaSchema.nullable().optional(),
   designations: z.array(z.string()).optional().default([]),
+  location: z.string().nullable().optional(),
+  latest_post: PostSummarySchema.nullable().optional(),
+  stats: HomeStatsSchema.optional(),
 });
+
+export type HomeSectionDto = z.infer<typeof HomeSectionSchema>;
 
 export const HomeSchema = z.object({
   sections: z.array(HomeSectionSchema),
