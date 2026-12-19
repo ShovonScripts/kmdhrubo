@@ -7,6 +7,7 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/css/app.css',
+                'resources/css/admin-glass.css',
                 'resources/js/app.js',
                 'resources/js/editor/index.js',
                 'resources/js/editor/styles/editor.css',

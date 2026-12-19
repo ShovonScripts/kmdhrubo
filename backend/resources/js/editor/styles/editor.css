@@ -143,34 +143,6 @@
   border-color: #3a3a3a;
 }
 
-html.dark body,
-html.dark .fi-body,
-html.dark .fi-sidebar,
-html.dark .fi-topbar {
-  background-color: #000000 !important;
-}
-
-.fi-body {
-  background-image: radial-gradient(50% 35% at 15% 5%, rgba(30, 58, 138, 0.03), transparent 65%);
-}
-
-html.dark .fi-body {
-  background-image: radial-gradient(50% 35% at 15% 5%, rgba(30, 58, 138, 0.09), transparent 62%) !important;
-}
-
-/* Monochrome editorial refinement for Filament cards & topbar */
-.fi-topbar {
-  backdrop-filter: blur(8px);
-}
-
-.fi-section,
-.fi-wi-stats-overview-stat,
-.fi-wi-chart,
-.fi-ta-ctn {
-  border-radius: 0.5rem !important;
-  box-shadow: none !important;
-}
-
 @keyframes kmd-admin-fade-up {
   from {
     opacity: 0;
@@ -179,26 +151,6 @@ html.dark .fi-body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-.fi-wi-widget,
-.fi-wi-stats-overview-stat {
-  animation: kmd-admin-fade-up 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  transition:
-    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.fi-wi-stats-overview-stat:hover {
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fi-wi-widget,
-  .fi-wi-stats-overview-stat {
-    animation: none !important;
-    transition: none !important;
   }
 }
 

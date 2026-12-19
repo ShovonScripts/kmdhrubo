@@ -41,7 +41,7 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode()
             ->login()
             ->colors([
-                'primary' => Color::hex('#1E3A8A'),
+                'primary' => Color::Neutral,
                 'gray' => Color::Neutral,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
@@ -80,8 +80,16 @@ class AdminPanelProvider extends PanelProvider
             'panels::head.end',
             fn (): string => app('Illuminate\Foundation\Vite')([
                 'resources/js/editor/styles/editor.css',
+                'resources/css/admin-glass.css',
                 'resources/js/editor/index.js',
             ])->toHtml(),
+        );
+
+        FilamentView::registerRenderHook(
+            'panels::body.start',
+            fn (): string => request()->routeIs('filament.admin.auth.login')
+                ? view('filament.components.login-topbar')->render()
+                : '',
         );
 
         FilamentView::registerRenderHook(
