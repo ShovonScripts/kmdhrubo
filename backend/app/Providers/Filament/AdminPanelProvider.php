@@ -83,5 +83,10 @@ class AdminPanelProvider extends PanelProvider
                 'resources/js/editor/index.js',
             ])->toHtml(),
         );
+
+        FilamentView::registerRenderHook(
+            'panels::user-menu.before',
+            fn (): string => view('filament.components.theme-switch')->render(),
+        );
     }
 }
