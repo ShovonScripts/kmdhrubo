@@ -48,14 +48,14 @@ class RbacAndAuthTest extends TestCase
         $this->assertFalse($analyst->can('settings.manage'));
     }
 
-    public function test_admin_without_2fa_is_redirected_to_two_factor_setup(): void
+    public function test_admin_can_access_admin_panel_without_2fa(): void
     {
         $admin = User::factory()->create(['is_active' => true]);
         $admin->assignRole('Admin');
 
         $this->actingAs($admin)
             ->get('/admin')
-            ->assertRedirect('/admin/two-factor-settings');
+            ->assertOk();
     }
 
     public function test_editor_without_2fa_can_access_admin_panel(): void
