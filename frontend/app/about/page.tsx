@@ -89,7 +89,7 @@ export default async function AboutPage() {
               href={profile.cv.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 w-full items-center justify-center rounded-[4px] border border-accent bg-accent px-5 text-sm font-medium text-accent-fg transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent-hover active:scale-[0.98]"
+              className="kmd-btn-gradient inline-flex h-11 w-full items-center justify-center rounded-[4px] border px-5 text-sm font-medium"
             >
               Download CV (PDF)
             </a>

@@ -9,7 +9,7 @@ type Props = {
 
 export function SiteFooter({ siteName, footerItems, legalItems }: Props) {
   return (
-    <footer className="mt-20 border-t border-border bg-surface/50">
+    <footer className="mt-20 border-t border-border bg-surface/40 backdrop-blur-xs">
       <div className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 xl:px-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">

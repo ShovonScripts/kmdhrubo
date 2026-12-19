@@ -150,6 +150,14 @@ html.dark .fi-topbar {
   background-color: #000000 !important;
 }
 
+.fi-body {
+  background-image: radial-gradient(50% 35% at 15% 5%, rgba(30, 58, 138, 0.03), transparent 65%);
+}
+
+html.dark .fi-body {
+  background-image: radial-gradient(50% 35% at 15% 5%, rgba(30, 58, 138, 0.09), transparent 62%) !important;
+}
+
 /* Monochrome editorial refinement for Filament cards & topbar */
 .fi-topbar {
   backdrop-filter: blur(8px);

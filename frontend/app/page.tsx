@@ -30,7 +30,7 @@ export default async function Home() {
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
             href="/blog"
-            className="inline-flex h-11 items-center rounded-[4px] border border-inverse-bg bg-inverse-bg px-6 text-sm font-medium text-inverse-fg transition-[background-color,color,transform] duration-150 ease-out hover:bg-transparent hover:text-fg active:scale-[0.98]"
+            className="kmd-btn-gradient inline-flex h-11 items-center rounded-[4px] border px-6 text-sm font-medium"
           >
             Read articles
           </Link>
@@ -82,7 +82,7 @@ export default async function Home() {
                 <div className="mt-9 flex flex-wrap gap-3">
                   <Link
                     href="/blog"
-                    className="inline-flex h-11 items-center rounded-[4px] border border-inverse-bg bg-inverse-bg px-6 text-sm font-medium text-inverse-fg transition-[background-color,color,transform] duration-150 ease-out hover:bg-transparent hover:text-fg active:scale-[0.98]"
+                    className="kmd-btn-gradient inline-flex h-11 items-center rounded-[4px] border px-6 text-sm font-medium"
                   >
                     Read articles
                   </Link>

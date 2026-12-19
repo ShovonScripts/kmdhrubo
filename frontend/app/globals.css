@@ -76,7 +76,7 @@ html {
 }
 
 body {
-  background-color: var(--bg);
+  background-color: transparent;
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -148,7 +148,64 @@ html.kmd-theme-transition *::after {
     border-color 260ms var(--ease-out) !important;
 }
 
+@keyframes kmd-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+.kmd-ambient-bg {
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 15% 15%, rgba(30, 58, 138, 0.045), transparent 65%),
+    radial-gradient(45% 40% at 85% 75%, rgba(30, 58, 138, 0.025), transparent 65%),
+    linear-gradient(160deg, #ffffff 0%, #f8f9fc 50%, #ffffff 100%);
+  animation: kmd-ambient-drift 16s ease-in-out infinite;
+}
+
+.dark .kmd-ambient-bg {
+  background:
+    radial-gradient(55% 45% at 15% 15%, rgba(30, 58, 138, 0.11), transparent 62%),
+    radial-gradient(45% 40% at 85% 75%, rgba(30, 58, 138, 0.06), transparent 62%),
+    linear-gradient(160deg, #000000 0%, #010308 50%, #000000 100%);
+}
+
+.kmd-btn-gradient {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+  border-color: #1e3a8a;
+  transition:
+    filter 180ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.kmd-btn-gradient:hover {
+  filter: brightness(1.08);
+}
+
+.kmd-btn-gradient:active {
+  transform: scale(0.98);
+}
+
+.dark .kmd-btn-gradient {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+  color: #000000;
+  border-color: #60a5fa;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .kmd-ambient-bg {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
