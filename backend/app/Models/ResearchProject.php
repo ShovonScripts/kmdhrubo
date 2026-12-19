@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\ContentStatus;
 use App\Enums\ResearchStatus;
 use App\Enums\ResearchType;
+use App\Services\Tiptap\TextExtractor;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -44,6 +45,19 @@ class ResearchProject extends Model
         'is_featured',
         'sort_order',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $project): void {
+            if ($project->status === ContentStatus::Published && $project->published_at === null) {
+                $project->published_at = now();
+            }
+
+            if (is_array($project->abstract_json) && $project->isDirty('abstract_json')) {
+                $project->abstract_text = app(TextExtractor::class)->extract($project->abstract_json);
+            }
+        });
+    }
 
     protected function casts(): array
     {

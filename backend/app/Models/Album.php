@@ -32,6 +32,15 @@ class Album extends Model
         'sort_order',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $album): void {
+            if ($album->status === ContentStatus::Published && $album->published_at === null) {
+                $album->published_at = now();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [
