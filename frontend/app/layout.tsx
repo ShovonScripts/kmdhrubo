@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
+import { Tracker } from '@/components/analytics/Tracker';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
@@ -83,6 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             footerItems={site?.menus.footer ?? []}
             legalItems={site?.menus.footer_legal ?? []}
           />
+          <Tracker />
         </ThemeProvider>
       </body>
     </html>

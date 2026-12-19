@@ -66,5 +66,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api-read', function (Request $request): Limit {
             return Limit::perMinute(120)->by($request->ip() ?? 'unknown');
         });
+
+        RateLimiter::for('contact', function (Request $request): Limit {
+            return Limit::perHour(5)->by($request->ip() ?? 'unknown');
+        });
     }
 }

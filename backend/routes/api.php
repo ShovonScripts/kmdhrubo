@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\AchievementController;
+use App\Http\Controllers\Api\V1\CollectController;
+use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\HomeController;
 use App\Http\Controllers\Api\V1\MenuController;
+use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\PageController;
 use App\Http\Controllers\Api\V1\PhotographyController;
 use App\Http\Controllers\Api\V1\PostController;
@@ -12,6 +15,7 @@ use App\Http\Controllers\Api\V1\PreviewController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\PublicationController;
 use App\Http\Controllers\Api\V1\ResearchController;
+use App\Http\Controllers\Api\V1\SearchController;
 use App\Http\Controllers\Api\V1\SeoController;
 use App\Http\Controllers\Api\V1\SiteController;
 use App\Http\Controllers\Api\V1\TalkShowController;
@@ -63,10 +67,23 @@ Route::middleware('throttle:api-read')->group(function (): void {
 
     Route::get('/pages/{slug}', [PageController::class, 'show'])->name('api.v1.pages.show');
 
+    Route::get('/search', SearchController::class)->name('api.v1.search');
+    Route::get('/contact/options', [ContactController::class, 'options'])->name('api.v1.contact.options');
+
     Route::get('/sitemap', [SeoController::class, 'sitemap'])->name('api.v1.sitemap');
     Route::get('/feed', [SeoController::class, 'feed'])->name('api.v1.feed');
     Route::get('/redirects', [SeoController::class, 'redirects'])->name('api.v1.redirects');
 });
+
+Route::middleware('throttle:contact')->group(function (): void {
+    Route::post('/contact', [ContactController::class, 'store'])->name('api.v1.contact.store');
+});
+
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('api.v1.newsletter.subscribe');
+Route::post('/newsletter/confirm', [NewsletterController::class, 'confirm'])->name('api.v1.newsletter.confirm');
+Route::post('/newsletter/unsubscribe', [NewsletterController::class, 'unsubscribe'])->name('api.v1.newsletter.unsubscribe');
+
+Route::post('/collect', CollectController::class)->name('api.v1.collect');
 
 Route::middleware(['auth:sanctum', 'signed'])->group(function (): void {
     Route::get('/preview/{type}/{id}', [PreviewController::class, 'show'])->name('api.v1.preview');
