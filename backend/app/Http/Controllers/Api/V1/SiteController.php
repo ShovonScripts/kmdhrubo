@@ -54,7 +54,7 @@ class SiteController extends Controller
 
         $menus = Menu::query()
             ->whereIn('key', ['header', 'footer', 'footer_legal'])
-            ->with(['items' => fn ($q) => $q->where('is_visible', true)->whereNull('parent_id')->with(['children' => fn ($c) => $c->where('is_visible', true)])])
+            ->with(['items' => fn ($q) => $q->where('is_visible', true)->whereNull('parent_id')->with(['page', 'children' => fn ($c) => $c->where('is_visible', true)->with('page')])])
             ->get()
             ->keyBy('key');
 

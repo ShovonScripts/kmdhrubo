@@ -15,7 +15,7 @@ class MenuController extends Controller
     {
         $menu = Menu::query()
             ->where('key', $key)
-            ->with(['items' => fn ($q) => $q->where('is_visible', true)->whereNull('parent_id')->with(['children' => fn ($c) => $c->where('is_visible', true)])])
+            ->with(['items' => fn ($q) => $q->where('is_visible', true)->whereNull('parent_id')->with(['page', 'children' => fn ($c) => $c->where('is_visible', true)->with('page')])])
             ->firstOrFail();
 
         return response()->json([
