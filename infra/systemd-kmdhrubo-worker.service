@@ -1,0 +1,14 @@
+[Unit]
+Description=KM Dhrubo Laravel Queue Worker
+After=network.target mysql.service redis-server.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/kmdhrubo/backend
+ExecStart=/usr/bin/php artisan queue:work redis --queue=critical,notifications,media,search,analytics,default --tries=3 --timeout=120
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
