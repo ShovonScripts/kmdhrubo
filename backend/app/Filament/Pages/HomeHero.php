@@ -42,7 +42,9 @@ class HomeHero extends Page implements HasForms
 
     public static function canAccess(): bool
     {
-        return (bool) Auth::user()?->can('pages.manage');
+        $user = Auth::user();
+
+        return (bool) ($user?->can('page.update') || $user?->can('settings.manage'));
     }
 
     public function mount(): void
