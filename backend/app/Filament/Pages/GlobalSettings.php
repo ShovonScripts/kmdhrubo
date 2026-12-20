@@ -68,11 +68,6 @@ class GlobalSettings extends Page implements HasForms
             'analytics_respect_dnt' => (bool) $settings->get('analytics', 'respect_dnt', true),
             'analytics_retention_days' => (int) $settings->get('analytics', 'retention_days', 180),
             'analytics_exclude_ips' => array_values((array) $settings->get('analytics', 'exclude_ips', [])),
-            'announcement_enabled' => (bool) $settings->get('announcement', 'enabled', false),
-            'announcement_image_media_id' => $settings->get('announcement', 'image_media_id'),
-            'announcement_link_url' => (string) $settings->get('announcement', 'link_url', ''),
-            'announcement_alt_text' => (string) $settings->get('announcement', 'alt_text', ''),
-            'announcement_open_in_new_tab' => (bool) $settings->get('announcement', 'open_in_new_tab', true),
         ]);
     }
 
@@ -242,35 +237,6 @@ class GlobalSettings extends Page implements HasForms
                             ->helperText('Incoming analytics events from these IPs are silently ignored.')
                             ->columnSpanFull(),
                     ]),
-
-                Section::make('Announcement Popup Banner')
-                    ->description('Show a dismissible popup banner image with an optional hyperlink to visitors on the public site.')
-                    ->columns(2)
-                    ->columnSpanFull()
-                    ->schema([
-                        Toggle::make('announcement_enabled')
-                            ->label('Enable Popup Banner')
-                            ->helperText('Turn on to display the announcement image popup to site visitors.')
-                            ->columnSpanFull(),
-                        MediaPicker::make('announcement_image_media_id')
-                            ->label('Popup Banner Image')
-                            ->helperText('Select or upload the announcement banner image.')
-                            ->columnSpanFull(),
-                        TextInput::make('announcement_link_url')
-                            ->label('Hyperlink URL (Optional)')
-                            ->maxLength(500)
-                            ->placeholder('https://kmdhrubo.com/blog/announcement or /blog/announcement')
-                            ->helperText('Visitors clicking the banner image will be taken to this URL.'),
-                        TextInput::make('announcement_alt_text')
-                            ->label('Image Alt / Label (Optional)')
-                            ->maxLength(191)
-                            ->placeholder('Special Announcement')
-                            ->helperText('Accessible description for the banner image.'),
-                        Toggle::make('announcement_open_in_new_tab')
-                            ->label('Open Hyperlink in New Tab')
-                            ->default(true)
-                            ->columnSpanFull(),
-                    ]),
             ]);
     }
 
@@ -305,25 +271,6 @@ class GlobalSettings extends Page implements HasForms
         $settings->set('analytics', 'respect_dnt', (bool) ($state['analytics_respect_dnt'] ?? true));
         $settings->set('analytics', 'retention_days', max(7, min(730, (int) ($state['analytics_retention_days'] ?? 180))));
         $settings->set('analytics', 'exclude_ips', array_values(array_filter(array_map('trim', (array) ($state['analytics_exclude_ips'] ?? [])))));
-
-        $announcementImageId = is_numeric($state['announcement_image_media_id'] ?? null) ? (int) $state['announcement_image_media_id'] : null;
-        $announcementLinkUrl = trim((string) ($state['announcement_link_url'] ?? ''));
-        $announcementEnabled = (bool) ($state['announcement_enabled'] ?? false);
-
-        $announcementChanged =
-            $announcementEnabled !== (bool) $settings->get('announcement', 'enabled', false)
-            || $announcementImageId !== $settings->get('announcement', 'image_media_id')
-            || $announcementLinkUrl !== (string) $settings->get('announcement', 'link_url', '');
-
-        $settings->set('announcement', 'enabled', $announcementEnabled);
-        $settings->set('announcement', 'image_media_id', $announcementImageId);
-        $settings->set('announcement', 'link_url', $announcementLinkUrl);
-        $settings->set('announcement', 'alt_text', trim((string) ($state['announcement_alt_text'] ?? '')));
-        $settings->set('announcement', 'open_in_new_tab', (bool) ($state['announcement_open_in_new_tab'] ?? true));
-
-        if ($announcementChanged || ! $settings->get('announcement', 'version')) {
-            $settings->set('announcement', 'version', (string) time());
-        }
 
         $revalidation->revalidate(['settings', 'home', 'menus']);
 
