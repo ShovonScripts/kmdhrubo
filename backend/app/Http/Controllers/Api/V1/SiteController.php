@@ -25,6 +25,7 @@ class SiteController extends Controller
             $settings->get('branding', 'logo_media_id'),
             $settings->get('branding', 'favicon_media_id'),
             $settings->get('seo', 'og_image_media_id'),
+            $settings->get('announcement', 'image_media_id'),
         ], fn (mixed $id): bool => is_numeric($id) && (int) $id > 0));
 
         $mediaMap = $mediaIds === []
@@ -101,6 +102,14 @@ class SiteController extends Controller
                 ],
                 'turnstile_site_key' => $public['turnstile_site_key'],
                 'profile_configured' => Profile::query()->exists(),
+                'announcement' => [
+                    'enabled' => (bool) $settings->get('announcement', 'enabled', false),
+                    'image' => $resolveMedia($settings->get('announcement', 'image_media_id')),
+                    'link_url' => ($announcementUrl = trim((string) $settings->get('announcement', 'link_url', ''))) !== '' ? $announcementUrl : null,
+                    'open_in_new_tab' => (bool) $settings->get('announcement', 'open_in_new_tab', true),
+                    'alt_text' => ($announcementAlt = trim((string) $settings->get('announcement', 'alt_text', ''))) !== '' ? $announcementAlt : null,
+                    'version' => (string) $settings->get('announcement', 'version', '1'),
+                ],
             ],
         ]);
     }

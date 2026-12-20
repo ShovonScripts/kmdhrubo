@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { Tracker } from '@/components/analytics/Tracker';
 import { SoundProvider } from '@/components/audio/SoundProvider';
+import { AnnouncementPopup } from '@/components/common/AnnouncementPopup';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ScrollEffects } from '@/components/layout/ScrollEffects';
@@ -130,6 +131,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
               enabled={site?.features.analytics ?? true}
               respectDnt={site?.analytics?.respect_dnt ?? true}
             />
+            <AnnouncementPopup announcement={site?.announcement} />
           </SoundProvider>
         </ThemeProvider>
       </body>

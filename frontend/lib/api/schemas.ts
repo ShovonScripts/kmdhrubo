@@ -92,6 +92,16 @@ export const SiteSchema = z.object({
     location: z.string().nullable().optional(),
     categories: z.array(z.string()).optional().default([]),
   }),
+  announcement: z
+    .object({
+      enabled: z.boolean().default(false),
+      image: MediaSchema.nullable().optional(),
+      link_url: z.string().nullable().optional(),
+      open_in_new_tab: z.boolean().optional().default(true),
+      alt_text: z.string().nullable().optional(),
+      version: z.string().optional().default('1'),
+    })
+    .optional(),
 });
 
 export type SiteDto = z.infer<typeof SiteSchema>;
