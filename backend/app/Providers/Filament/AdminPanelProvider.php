@@ -40,7 +40,6 @@ class AdminPanelProvider extends PanelProvider
             ->when(is_string($adminDomain) && $adminDomain !== '', fn (Panel $p): Panel => $p->domain($adminDomain))
             ->brandName('KM Dhrubo')
             ->darkMode()
-            ->themeSwitcher(false)
             ->login()
             ->profile(isSimple: false)
             ->colors([
