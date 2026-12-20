@@ -135,9 +135,9 @@ export function HeroSection({
         {/* PRESET 01: EDITORIAL GLASS */}
         {activePreset === 'editorial-glass' ? (
           <div className="kmd-preset-swap grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="kmd-glass flex flex-col justify-between rounded-2xl p-8 md:p-11 lg:col-span-7">
+            <div className="kmd-glass flex min-w-0 flex-col justify-between rounded-2xl p-7 sm:p-8 md:p-11 lg:col-span-7">
               <div>
-                <h1 className="font-serif text-5xl font-medium leading-[1.01] tracking-[-0.028em] text-fg md:text-7xl">
+                <h1 className="font-serif text-4xl font-medium leading-[1.02] tracking-[-0.028em] text-fg sm:text-5xl md:text-6xl lg:text-[4.25rem]">
                   {headline}
                 </h1>
                 {intro ? (
@@ -180,14 +180,14 @@ export function HeroSection({
               </div>
             </div>
 
-            <div className="flex flex-col gap-5 lg:col-span-5">
+            <div className="flex min-w-0 flex-col gap-5 lg:col-span-5">
               {latestPost ? (
                 <Link
                   href={`/blog/${latestPost.slug}`}
                   className="kmd-glass kmd-card-hover group flex flex-1 flex-col justify-between rounded-2xl p-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.1em] text-fg-muted">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-fg-muted">
                       <span>Latest Dispatch</span>
                       <span className="tabular-nums">{latestPost.reading_time_minutes} min read</span>
                     </div>
@@ -221,17 +221,26 @@ export function HeroSection({
                 </Link>
               ) : null}
 
-              <div className="grid grid-cols-2 gap-4">
-                {statItems.slice(0, 2).map((item) => (
+              <div className="grid grid-cols-2 gap-3.5">
+                {(latestPost ? statItems.slice(0, 2) : statItems).map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="kmd-glass kmd-card-hover rounded-2xl p-5"
+                    className="kmd-glass kmd-card-hover group flex flex-col justify-between rounded-2xl p-4 sm:p-5"
                   >
-                    <p className="font-serif text-3xl font-medium tabular-nums text-fg">
+                    <div className="flex items-center justify-between text-fg-muted">
+                      <span className="font-mono text-[11px] uppercase tracking-wider">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="mt-2 font-serif text-3xl font-medium tabular-nums text-fg">
                       {item.value}
                     </p>
-                    <p className="mt-1 text-xs text-fg-muted">{item.label}</p>
                   </Link>
                 ))}
               </div>
@@ -271,10 +280,10 @@ export function HeroSection({
                   />
                 </Link>
                 <Link
-                  href="/about"
+                  href={secondaryCta.url}
                   className="kmd-btn-glass inline-flex h-11 items-center rounded-full px-6 text-sm font-medium"
                 >
-                  Full Biography
+                  {secondaryCta.label}
                 </Link>
               </div>
             </div>
@@ -375,16 +384,26 @@ export function HeroSection({
             <div className="lg:col-span-5">
               <div
                 ref={tiltRef}
-                className="kmd-glass rounded-2xl p-4 transition-transform duration-200 ease-out will-change-transform"
+                className="kmd-glass group rounded-2xl p-4 transition-transform duration-200 ease-out will-change-transform"
               >
                 {portrait ? (
-                  <div className="overflow-hidden rounded-xl border border-[var(--glass-border)]">
-                    <ResponsiveImage
-                      media={portrait}
-                      alt={headline}
-                      priority
-                      className="aspect-4/5 w-full object-cover grayscale"
-                    />
+                  <div>
+                    <div className="overflow-hidden rounded-xl border border-[var(--glass-border)]">
+                      <ResponsiveImage
+                        media={portrait}
+                        alt={headline}
+                        priority
+                        className="aspect-4/5 w-full object-cover grayscale transition-all duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02] group-hover:grayscale-0"
+                      />
+                    </div>
+                    <div className="mt-3 flex items-center justify-between px-1 text-xs text-fg-secondary">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-fg-muted">
+                        {location || 'Dhaka, Bangladesh'}
+                      </span>
+                      <Link href="/about" className="underline underline-offset-4 hover:text-fg">
+                        Profile →
+                      </Link>
+                    </div>
                   </div>
                 ) : (
                   <div className="flex aspect-4/5 flex-col justify-between rounded-xl border border-[var(--glass-border)] bg-surface/60 p-7">
@@ -503,6 +522,17 @@ export function HeroSection({
                       {intro}
                     </p>
                   ) : null}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {roles.map((role) => (
+                      <Link
+                        key={role}
+                        href={getRoleHref(role)}
+                        className="kmd-glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-fg-secondary hover:text-fg"
+                      >
+                        {role}
+                      </Link>
+                    ))}
+                  </div>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <Link
                       href={primaryCta.url}
