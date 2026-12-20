@@ -126,6 +126,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
               footerNote={site?.footer_note}
               footerItems={site?.menus.footer ?? []}
               legalItems={site?.menus.footer_legal ?? []}
+              newsletterEnabled={site?.features.newsletter ?? true}
             />
             <Tracker
               enabled={site?.features.analytics ?? true}

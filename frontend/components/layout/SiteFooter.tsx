@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { NewsletterForm } from '@/components/forms/NewsletterForm';
 import type { SiteDto } from '@/lib/api/schemas';
 
 type Props = {
@@ -7,9 +8,17 @@ type Props = {
   footerNote?: string | null;
   footerItems: SiteDto['menus']['footer'];
   legalItems: SiteDto['menus']['footer_legal'];
+  newsletterEnabled?: boolean;
 };
 
-export function SiteFooter({ siteName, tagline, footerNote, footerItems, legalItems }: Props) {
+export function SiteFooter({
+  siteName,
+  tagline,
+  footerNote,
+  footerItems,
+  legalItems,
+  newsletterEnabled = true,
+}: Props) {
   const summary =
     footerNote?.trim() ||
     tagline?.trim() ||
@@ -31,16 +40,19 @@ export function SiteFooter({ siteName, tagline, footerNote, footerItems, legalIt
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs text-fg-secondary">
-            {footerItems.map((item) => (
-              <Link
-                key={`${item.label}-${item.url}`}
-                href={item.url}
-                className="relative py-0.5 transition-colors duration-200 hover:text-fg after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-fg after:transition-transform after:duration-200 hover:after:scale-x-100"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="flex flex-col gap-6 md:items-end">
+            {newsletterEnabled ? <NewsletterForm /> : null}
+            <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs text-fg-secondary">
+              {footerItems.map((item) => (
+                <Link
+                  key={`${item.label}-${item.url}`}
+                  href={item.url}
+                  className="relative py-0.5 transition-colors duration-200 hover:text-fg after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-fg after:transition-transform after:duration-200 hover:after:scale-x-100"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
