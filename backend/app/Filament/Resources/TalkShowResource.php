@@ -90,7 +90,7 @@ class TalkShowResource extends Resource
                         ->required(),
                     Select::make('category_id')
                         ->label('Category')
-                        ->relationship('category', 'name', fn (Builder $q): Builder => $q->where('scope', CategoryScope::TalkShow->value))
+                        ->relationship('category', 'name', fn (Builder $query): Builder => $query->where('scope', CategoryScope::TalkShow->value))
                         ->searchable()
                         ->preload()
                         ->createOptionForm([

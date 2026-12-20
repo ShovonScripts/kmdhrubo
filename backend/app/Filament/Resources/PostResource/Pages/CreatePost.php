@@ -6,6 +6,7 @@ namespace App\Filament\Resources\PostResource\Pages;
 
 use App\Actions\Content\SyncDerivedContent;
 use App\Filament\Resources\PostResource;
+use App\Services\Frontend\RevalidationClient;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\Facades\Auth;
 
@@ -27,5 +28,10 @@ class CreatePost extends CreateRecord
                 ? (int) ($data['reading_time_minutes'] ?? 1)
                 : $derived['reading_time_minutes'],
         ]);
+    }
+
+    protected function afterCreate(): void
+    {
+        app(RevalidationClient::class)->revalidate(['posts', 'post-list', 'home']);
     }
 }

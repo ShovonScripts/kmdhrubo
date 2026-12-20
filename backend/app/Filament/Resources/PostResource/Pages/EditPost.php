@@ -6,8 +6,11 @@ namespace App\Filament\Resources\PostResource\Pages;
 
 use App\Actions\Content\ChangeSlug;
 use App\Actions\Content\SyncDerivedContent;
+use App\Enums\ContentStatus;
 use App\Filament\Resources\PostResource;
 use App\Models\Post;
+use App\Services\Frontend\RevalidationClient;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -17,8 +20,18 @@ class EditPost extends EditRecord
 
     protected function getHeaderActions(): array
     {
+        /** @var Post $record */
+        $record = $this->record;
+
         return [
-            DeleteAction::make(),
+            Action::make('viewLive')
+                ->label('View Live')
+                ->icon('heroicon-o-arrow-top-right-on-square')
+                ->color('gray')
+                ->visible($record->status === ContentStatus::Published)
+                ->url(rtrim((string) config('kmdhrubo.domains.frontend', 'http://localhost:3000'), '/').'/blog/'.$record->slug, shouldOpenInNewTab: true),
+            DeleteAction::make()
+                ->after(fn () => app(RevalidationClient::class)->revalidate(['posts', 'post-list', 'home', "post:{$record->slug}"])),
         ];
     }
 
@@ -42,5 +55,10 @@ class EditPost extends EditRecord
                 ? (int) ($data['reading_time_minutes'] ?? 1)
                 : $derived['reading_time_minutes'],
         ]);
+    }
+
+    protected function afterSave(): void
+    {
+        app(RevalidationClient::class)->revalidate(['posts', 'post-list', 'home', "post:{$this->record->slug}"]);
     }
 }

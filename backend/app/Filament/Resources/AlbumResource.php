@@ -83,7 +83,7 @@ class AlbumResource extends Resource
                         ->placeholder('e.g. Old Dhaka, Bangladesh'),
                     Select::make('category_id')
                         ->label('Category')
-                        ->relationship('category', 'name', fn (Builder $q): Builder => $q->where('scope', CategoryScope::Photo->value))
+                        ->relationship('category', 'name', fn (Builder $query): Builder => $query->where('scope', CategoryScope::Photo->value))
                         ->searchable()
                         ->preload()
                         ->createOptionForm([

@@ -91,7 +91,7 @@ class PublicationResource extends Resource
                         ->required(),
                     Select::make('category_id')
                         ->label('Category')
-                        ->relationship('category', 'name', fn (Builder $q): Builder => $q->where('scope', CategoryScope::Publication->value))
+                        ->relationship('category', 'name', fn (Builder $query): Builder => $query->where('scope', CategoryScope::Publication->value))
                         ->searchable()
                         ->preload()
                         ->createOptionForm([
