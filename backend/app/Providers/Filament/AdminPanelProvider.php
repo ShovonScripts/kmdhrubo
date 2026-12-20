@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Widgets\ContentBreakdownChart;
 use App\Filament\Widgets\DeviceAndReferrerChart;
 use App\Filament\Widgets\PlatformStatsWidget;
@@ -20,6 +21,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -40,7 +42,7 @@ class AdminPanelProvider extends PanelProvider
             ->when(is_string($adminDomain) && $adminDomain !== '', fn (Panel $p): Panel => $p->domain($adminDomain))
             ->brandName('KM Dhrubo')
             ->darkMode()
-            ->login()
+            ->login(Login::class)
             ->profile(isSimple: false)
             ->colors([
                 'primary' => Color::Neutral,
@@ -111,6 +113,16 @@ class AdminPanelProvider extends PanelProvider
             fn (): string => request()->routeIs('filament.admin.auth.login')
                 ? view('filament.components.login-topbar')->render()
                 : '',
+        );
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
+            fn (): string => view('filament.components.login-masthead')->render(),
+        );
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+            fn (): string => view('filament.components.login-footer')->render(),
         );
 
         FilamentView::registerRenderHook(
