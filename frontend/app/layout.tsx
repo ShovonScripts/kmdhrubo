@@ -101,7 +101,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col text-fg">
+      <body className="min-h-full flex flex-col text-fg" suppressHydrationWarning>
         <ThemeProvider>
           <SoundProvider>
             <div className="kmd-ambient-bg" aria-hidden="true" />
