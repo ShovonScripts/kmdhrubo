@@ -194,6 +194,28 @@ export const HomeStatsSchema = z.object({
 
 export type HomeStatsDto = z.infer<typeof HomeStatsSchema>;
 
+export const HeroSlideSchema = z.object({
+  image: MediaSchema,
+  eyebrow: z.string().nullable().optional(),
+  meta: z.string().nullable().optional(),
+  headline: z.string().nullable().optional(),
+  subtitle: z.string().nullable().optional(),
+  text_style: z
+    .enum(['editorial-serif', 'bold-poster', 'glass-card', 'minimal-corner'])
+    .optional()
+    .default('editorial-serif'),
+  text_align: z.enum(['left', 'center', 'right']).optional().default('left'),
+  overlay: z.enum(['none', 'light', 'balanced', 'strong']).optional().default('balanced'),
+  alt_text: z.string().nullable().optional(),
+  cta_label: z.string().nullable().optional(),
+  cta_url: z.string().nullable().optional(),
+  secondary_cta_label: z.string().nullable().optional(),
+  secondary_cta_url: z.string().nullable().optional(),
+  open_in_new_tab: z.boolean().optional().default(false),
+});
+
+export type HeroSlideDto = z.infer<typeof HeroSlideSchema>;
+
 export const HomeSectionSchema = z.object({
   id: z.number(),
   type: z.string(),
@@ -204,6 +226,7 @@ export const HomeSectionSchema = z.object({
   items: z.array(PostSummarySchema).default([]),
   portrait: MediaSchema.nullable().optional(),
   hero_image: MediaSchema.nullable().optional(),
+  hero_slides: z.array(HeroSlideSchema).optional().default([]),
   designations: z.array(z.string()).optional().default([]),
   location: z.string().nullable().optional(),
   latest_post: PostSummarySchema.nullable().optional(),

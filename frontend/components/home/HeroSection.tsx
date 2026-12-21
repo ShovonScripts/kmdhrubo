@@ -3,8 +3,9 @@
 import { ArrowRight, ArrowUpRight, MapPin, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { CoverSlider } from '@/components/home/CoverSlider';
 import { ResponsiveImage } from '@/components/media/ResponsiveImage';
-import type { HomeStatsDto, MediaDto, PostSummaryDto } from '@/lib/api/schemas';
+import type { HeroSlideDto, HomeStatsDto, MediaDto, PostSummaryDto } from '@/lib/api/schemas';
 
 export const HERO_PRESETS = [
   'editorial-glass',
@@ -12,6 +13,7 @@ export const HERO_PRESETS = [
   'split-portrait',
   'kinetic-spotlight',
   'minimal-archive',
+  'cover-slider',
 ] as const;
 
 export type HeroPresetId = (typeof HERO_PRESETS)[number];
@@ -42,6 +44,13 @@ type Props = {
   heroImageOverlay?: 'light' | 'balanced' | 'strong';
   heroImageAlt?: string | null;
   heroImageCaption?: string | null;
+  slides?: HeroSlideDto[];
+  sliderSettings?: {
+    autoplay?: boolean;
+    interval?: number;
+    aspect?: 'cinema' | 'wide' | 'tall';
+    transition?: 'fade' | 'slide' | 'zoom';
+  };
   location?: string | null;
   latestPost?: PostSummaryDto | null;
   stats?: HomeStatsDto;
@@ -65,6 +74,8 @@ export function HeroSection({
   heroImageOverlay = 'balanced',
   heroImageAlt = null,
   heroImageCaption = null,
+  slides = [],
+  sliderSettings,
   location = 'Dhaka, Bangladesh',
   latestPost = null,
   stats,
@@ -134,6 +145,18 @@ export function HeroSection({
   ];
 
   const activeRole = roles[roleIndex % roles.length];
+
+  if (activePreset === 'cover-slider' && slides.length > 0) {
+    return (
+      <CoverSlider
+        slides={slides}
+        autoplay={sliderSettings?.autoplay ?? true}
+        interval={sliderSettings?.interval ?? 6000}
+        aspect={sliderSettings?.aspect ?? 'wide'}
+        transition={sliderSettings?.transition ?? 'fade'}
+      />
+    );
+  }
 
   return (
     <section

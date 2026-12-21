@@ -12,6 +12,7 @@ use App\Models\Page as PageModel;
 use App\Models\PageSection;
 use App\Models\Profile;
 use App\Services\Frontend\RevalidationClient;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -56,6 +57,9 @@ class HomeHero extends Page implements HasForms
         $heroSection = $this->findOrCreateHeroSection();
         $config = is_array($heroSection->config) ? $heroSection->config : [];
 
+        $slides = is_array($config['slides'] ?? null) ? array_values($config['slides']) : [];
+        $sliderSettings = is_array($config['slider'] ?? null) ? $config['slider'] : [];
+
         $this->form->fill([
             'is_enabled' => (bool) $heroSection->is_enabled,
             'hero_preset' => (string) ($config['preset'] ?? 'editorial-glass'),
@@ -64,6 +68,11 @@ class HomeHero extends Page implements HasForms
             'hero_image_overlay' => (string) ($config['hero_image_overlay'] ?? 'balanced'),
             'hero_image_alt' => (string) ($config['hero_image_alt'] ?? ''),
             'hero_image_caption' => (string) ($config['hero_image_caption'] ?? ''),
+            'slider_autoplay' => (bool) ($sliderSettings['autoplay'] ?? true),
+            'slider_interval' => (string) ($sliderSettings['interval'] ?? '6000'),
+            'slider_aspect' => (string) ($sliderSettings['aspect'] ?? 'wide'),
+            'slider_transition' => (string) ($sliderSettings['transition'] ?? 'fade'),
+            'hero_slides' => $slides,
             'hero_headline' => (string) ($config['headline'] ?? 'KM Dhrubo'),
             'hero_intro' => (string) ($config['intro'] ?? ''),
             'hero_cta_primary_label' => (string) ($config['cta_primary']['label'] ?? 'Read the work'),
@@ -91,6 +100,138 @@ class HomeHero extends Page implements HasForms
                             ->view('filament.forms.components.hero-preset-picker')
                             ->columnSpanFull()
                             ->default('editorial-glass'),
+                    ]),
+
+                Section::make('Cover Slider (1 or Multiple Full-Width Slides)')
+                    ->description('Select "06 Cover Slider" above to activate this full-bleed cinematic cover carousel. Add 1 slide for a static cover or multiple slides to auto-advance smoothly with custom graphic typography.')
+                    ->columns(2)
+                    ->columnSpanFull()
+                    ->schema([
+                        Toggle::make('slider_autoplay')
+                            ->label('Auto-advance Slides')
+                            ->default(true)
+                            ->inline(false),
+                        Select::make('slider_interval')
+                            ->label('Slide Duration')
+                            ->options([
+                                '3500' => '3.5 seconds',
+                                '5000' => '5 seconds',
+                                '6000' => '6 seconds (recommended)',
+                                '8000' => '8 seconds',
+                                '10000' => '10 seconds',
+                            ])
+                            ->default('6000')
+                            ->native(false),
+                        Select::make('slider_aspect')
+                            ->label('Cover Height / Aspect')
+                            ->options([
+                                'cinema' => 'Cinematic Compact (~21:9, 460–620px)',
+                                'wide' => 'Widescreen 16:9 (recommended)',
+                                'tall' => 'Full Cover Stage (72–85vh)',
+                            ])
+                            ->default('wide')
+                            ->native(false),
+                        Select::make('slider_transition')
+                            ->label('Transition Animation')
+                            ->options([
+                                'fade' => 'Crossfade + Subtle Ken Burns',
+                                'slide' => 'Horizontal Slide',
+                                'zoom' => 'Editorial Zoom Fade',
+                            ])
+                            ->default('fade')
+                            ->native(false),
+                        Repeater::make('hero_slides')
+                            ->label('Cover Slides')
+                            ->helperText('Drag to reorder. Upload crisp landscape images (1920×1080 px recommended).')
+                            ->addActionLabel('Add Cover Slide')
+                            ->reorderableWithDragAndDrop()
+                            ->collapsible()
+                            ->cloneable()
+                            ->defaultItems(0)
+                            ->itemLabel(fn (array $state): ?string => filled($state['headline'] ?? null)
+                                ? (string) $state['headline']
+                                : (filled($state['eyebrow'] ?? null) ? (string) $state['eyebrow'] : 'Cover Slide'))
+                            ->columns(2)
+                            ->columnSpanFull()
+                            ->schema([
+                                MediaPicker::make('image_media_id')
+                                    ->label('Cover Image (16:9 recommended)')
+                                    ->folder('/banners')
+                                    ->required()
+                                    ->columnSpanFull(),
+                                TextInput::make('eyebrow')
+                                    ->label('Eyebrow / Kicker Badge')
+                                    ->maxLength(80)
+                                    ->placeholder('FEATURED · 2026'),
+                                TextInput::make('meta')
+                                    ->label('Top-Right Meta / Issue Label (Optional)')
+                                    ->maxLength(80)
+                                    ->placeholder('DHAKA // EDITION 01'),
+                                TextInput::make('headline')
+                                    ->label('Graphic Headline')
+                                    ->maxLength(160)
+                                    ->placeholder('Stories That Shape Public Discourse')
+                                    ->columnSpanFull(),
+                                Textarea::make('subtitle')
+                                    ->label('Subtitle / Cover Deck')
+                                    ->rows(2)
+                                    ->maxLength(320)
+                                    ->placeholder('Investigative journalism, research, and documentary photography from Dhaka.')
+                                    ->columnSpanFull(),
+                                Select::make('text_style')
+                                    ->label('Graphic Typography Style')
+                                    ->options([
+                                        'editorial-serif' => 'Editorial Serif (magazine cover)',
+                                        'bold-poster' => 'Bold Poster (uppercase impact)',
+                                        'glass-card' => 'Frosted Glass Panel',
+                                        'minimal-corner' => 'Minimal Corner Caption',
+                                    ])
+                                    ->default('editorial-serif')
+                                    ->native(false),
+                                Select::make('text_align')
+                                    ->label('Text Alignment')
+                                    ->options([
+                                        'left' => 'Left',
+                                        'center' => 'Center',
+                                        'right' => 'Right',
+                                    ])
+                                    ->default('left')
+                                    ->native(false),
+                                Select::make('overlay')
+                                    ->label('Overlay Darkness')
+                                    ->options([
+                                        'none' => 'None (Raw Image)',
+                                        'light' => 'Light (30%)',
+                                        'balanced' => 'Balanced (55%)',
+                                        'strong' => 'Strong (75%)',
+                                    ])
+                                    ->default('balanced')
+                                    ->native(false),
+                                TextInput::make('alt_text')
+                                    ->label('Image Alt Text (Optional)')
+                                    ->maxLength(191)
+                                    ->placeholder('Cover slide description'),
+                                TextInput::make('cta_label')
+                                    ->label('Primary Button Label (Optional)')
+                                    ->maxLength(60)
+                                    ->placeholder('Explore Feature'),
+                                TextInput::make('cta_url')
+                                    ->label('Primary Button URL (Optional)')
+                                    ->maxLength(500)
+                                    ->placeholder('/blog'),
+                                TextInput::make('secondary_cta_label')
+                                    ->label('Secondary Button Label (Optional)')
+                                    ->maxLength(60)
+                                    ->placeholder('About'),
+                                TextInput::make('secondary_cta_url')
+                                    ->label('Secondary Button URL (Optional)')
+                                    ->maxLength(500)
+                                    ->placeholder('/about'),
+                                Toggle::make('open_in_new_tab')
+                                    ->label('Open Links in New Tab')
+                                    ->inline(false)
+                                    ->columnSpanFull(),
+                            ]),
                     ]),
 
                 Section::make('Hero Image & Visual Treatment')
@@ -179,6 +320,34 @@ class HomeHero extends Page implements HasForms
             ? (int) $state['hero_image_media_id']
             : null;
 
+        $rawSlides = is_array($state['hero_slides'] ?? null) ? array_values($state['hero_slides']) : [];
+        $normalizedSlides = [];
+        foreach ($rawSlides as $slide) {
+            if (! is_array($slide)) {
+                continue;
+            }
+            $slideImageId = is_numeric($slide['image_media_id'] ?? null) ? (int) $slide['image_media_id'] : null;
+            if (! $slideImageId) {
+                continue;
+            }
+            $normalizedSlides[] = [
+                'image_media_id' => $slideImageId,
+                'eyebrow' => trim((string) ($slide['eyebrow'] ?? '')),
+                'meta' => trim((string) ($slide['meta'] ?? '')),
+                'headline' => trim((string) ($slide['headline'] ?? '')),
+                'subtitle' => trim((string) ($slide['subtitle'] ?? '')),
+                'text_style' => (string) ($slide['text_style'] ?? 'editorial-serif'),
+                'text_align' => (string) ($slide['text_align'] ?? 'left'),
+                'overlay' => (string) ($slide['overlay'] ?? 'balanced'),
+                'alt_text' => trim((string) ($slide['alt_text'] ?? '')),
+                'cta_label' => trim((string) ($slide['cta_label'] ?? '')),
+                'cta_url' => trim((string) ($slide['cta_url'] ?? '')),
+                'secondary_cta_label' => trim((string) ($slide['secondary_cta_label'] ?? '')),
+                'secondary_cta_url' => trim((string) ($slide['secondary_cta_url'] ?? '')),
+                'open_in_new_tab' => (bool) ($slide['open_in_new_tab'] ?? false),
+            ];
+        }
+
         $heroSection->update([
             'is_enabled' => (bool) ($state['is_enabled'] ?? true),
             'config' => [
@@ -188,6 +357,13 @@ class HomeHero extends Page implements HasForms
                 'hero_image_overlay' => (string) ($state['hero_image_overlay'] ?? 'balanced'),
                 'hero_image_alt' => trim((string) ($state['hero_image_alt'] ?? '')),
                 'hero_image_caption' => trim((string) ($state['hero_image_caption'] ?? '')),
+                'slider' => [
+                    'autoplay' => (bool) ($state['slider_autoplay'] ?? true),
+                    'interval' => max(2500, min(15000, (int) ($state['slider_interval'] ?? 6000))),
+                    'aspect' => (string) ($state['slider_aspect'] ?? 'wide'),
+                    'transition' => (string) ($state['slider_transition'] ?? 'fade'),
+                ],
+                'slides' => $normalizedSlides,
                 'headline' => trim((string) ($state['hero_headline'] ?? 'KM Dhrubo')),
                 'intro' => trim((string) ($state['hero_intro'] ?? '')),
                 'cta_primary' => [
@@ -218,12 +394,20 @@ class HomeHero extends Page implements HasForms
         $preset = (string) ($config['preset'] ?? 'editorial-glass');
         $presetLabel = ucwords(str_replace('-', ' ', $preset));
 
+        $slides = is_array($config['slides'] ?? null) ? $config['slides'] : [];
+        $slideCount = count($slides);
+        $firstSlideId = is_array($slides[0] ?? null) ? ($slides[0]['image_media_id'] ?? null) : null;
+
         $heroImageId = $config['hero_image_media_id'] ?? null;
         $customMedia = is_numeric($heroImageId) ? Media::query()->find((int) $heroImageId) : null;
-        $fallbackPortrait = $customMedia ? null : Profile::query()->with('portrait')->first()?->portrait;
-        $previewMedia = $customMedia ?? $fallbackPortrait;
+        $firstSlideMedia = ($preset === 'cover-slider' && is_numeric($firstSlideId))
+            ? Media::query()->find((int) $firstSlideId)
+            : null;
+        $fallbackPortrait = ($customMedia || $firstSlideMedia) ? null : Profile::query()->with('portrait')->first()?->portrait;
+        $previewMedia = $firstSlideMedia ?? $customMedia ?? $fallbackPortrait;
 
         $imageSourceLabel = match (true) {
+            $preset === 'cover-slider' && $slideCount > 0 => "{$slideCount} Cover ".($slideCount === 1 ? 'Slide' : 'Slides'),
             $customMedia !== null => 'Custom Hero Image',
             $fallbackPortrait !== null => 'Profile Portrait',
             default => 'Not Set',

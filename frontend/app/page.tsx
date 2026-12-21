@@ -78,6 +78,27 @@ export default async function Home() {
             typeof section.config?.hero_image_caption === 'string'
               ? section.config.hero_image_caption
               : null;
+          const rawSlider =
+            section.config?.slider && typeof section.config.slider === 'object'
+              ? (section.config.slider as Record<string, unknown>)
+              : {};
+          const rawAspect = rawSlider.aspect;
+          const sliderAspect: 'cinema' | 'wide' | 'tall' =
+            rawAspect === 'cinema' || rawAspect === 'wide' || rawAspect === 'tall'
+              ? rawAspect
+              : 'wide';
+          const rawTransition = rawSlider.transition;
+          const sliderTransition: 'fade' | 'slide' | 'zoom' =
+            rawTransition === 'fade' || rawTransition === 'slide' || rawTransition === 'zoom'
+              ? rawTransition
+              : 'fade';
+          const sliderSettings = {
+            autoplay: typeof rawSlider.autoplay === 'boolean' ? rawSlider.autoplay : true,
+            interval: typeof rawSlider.interval === 'number' ? rawSlider.interval : 6000,
+            aspect: sliderAspect,
+            transition: sliderTransition,
+          };
+
           const primaryCta = readCta(section.config?.cta_primary, {
             label: 'Read articles',
             url: '/blog',
@@ -99,6 +120,8 @@ export default async function Home() {
               heroImageOverlay={heroImageOverlay}
               heroImageAlt={heroImageAlt}
               heroImageCaption={heroImageCaption}
+              slides={section.hero_slides}
+              sliderSettings={sliderSettings}
               location={section.location}
               latestPost={section.latest_post}
               stats={section.stats}

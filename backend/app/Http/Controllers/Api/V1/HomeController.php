@@ -95,6 +95,46 @@ class HomeController extends Controller
                 $payload['hero_image'] = $customHeroMedia
                     ? MediaResource::make($customHeroMedia)->resolve($request)
                     : null;
+
+                $rawSlides = is_array($config['slides'] ?? null) ? array_values($config['slides']) : [];
+                $slideMediaIds = [];
+                foreach ($rawSlides as $s) {
+                    if (is_array($s) && is_numeric($s['image_media_id'] ?? null) && (int) $s['image_media_id'] > 0) {
+                        $slideMediaIds[(int) $s['image_media_id']] = true;
+                    }
+                }
+                $slideMediaMap = $slideMediaIds === []
+                    ? collect()
+                    : Media::query()->whereIn('id', array_keys($slideMediaIds))->get()->keyBy('id');
+
+                $resolvedSlides = [];
+                foreach ($rawSlides as $s) {
+                    if (! is_array($s) || ! is_numeric($s['image_media_id'] ?? null)) {
+                        continue;
+                    }
+                    $media = $slideMediaMap->get((int) $s['image_media_id']);
+                    if (! $media) {
+                        continue;
+                    }
+                    $trimOrNull = static fn (mixed $v): ?string => ($str = trim((string) ($v ?? ''))) !== '' ? $str : null;
+                    $resolvedSlides[] = [
+                        'image' => MediaResource::make($media)->resolve($request),
+                        'eyebrow' => $trimOrNull($s['eyebrow'] ?? null),
+                        'meta' => $trimOrNull($s['meta'] ?? null),
+                        'headline' => $trimOrNull($s['headline'] ?? null),
+                        'subtitle' => $trimOrNull($s['subtitle'] ?? null),
+                        'text_style' => (string) ($s['text_style'] ?? 'editorial-serif'),
+                        'text_align' => (string) ($s['text_align'] ?? 'left'),
+                        'overlay' => (string) ($s['overlay'] ?? 'balanced'),
+                        'alt_text' => $trimOrNull($s['alt_text'] ?? null),
+                        'cta_label' => $trimOrNull($s['cta_label'] ?? null),
+                        'cta_url' => $trimOrNull($s['cta_url'] ?? null),
+                        'secondary_cta_label' => $trimOrNull($s['secondary_cta_label'] ?? null),
+                        'secondary_cta_url' => $trimOrNull($s['secondary_cta_url'] ?? null),
+                        'open_in_new_tab' => (bool) ($s['open_in_new_tab'] ?? false),
+                    ];
+                }
+                $payload['hero_slides'] = $resolvedSlides;
                 $payload['designations'] = $profile?->designations ?? [];
                 $payload['location'] = $profile?->location;
                 $payload['latest_post'] = $latestPost

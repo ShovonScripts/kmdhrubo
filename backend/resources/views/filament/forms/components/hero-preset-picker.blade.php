@@ -31,6 +31,12 @@
             'name' => 'Minimal Archive',
             'desc' => 'Swiss editorial ledger with issue rule & numbered 01–04 index',
         ],
+        [
+            'id' => 'cover-slider',
+            'code' => '06',
+            'name' => 'Cover Slider',
+            'desc' => 'Full-bleed 16:9 cover carousel with custom graphic text overlays',
+        ],
     ];
 @endphp
 
@@ -131,7 +137,7 @@
                                 <span></span><span></span><span></span><span></span>
                             </div>
                         </div>
-                    @else
+                    @elseif ($pid === 'minimal-archive')
                         <div class="kmd-hp-tile kmd-hp-between" style="height:100%;">
                             <div class="kmd-hp-rule">
                                 <span class="kmd-hp-bar is-mid" style="width:48px;"></span>
@@ -147,6 +153,25 @@
                                     <span class="kmd-hp-bar is-w100"></span>
                                     <span class="kmd-hp-bar is-w100"></span>
                                     <span class="kmd-hp-bar is-w100"></span>
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <div class="kmd-hp-tile kmd-hp-between" style="height:100%;position:relative;overflow:hidden;padding:10px;background:linear-gradient(135deg,rgba(255,255,255,0.09),rgba(255,255,255,0.02));">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span class="kmd-hp-tag" style="width:42px;"></span>
+                                <span style="font-size:8px;letter-spacing:0.14em;opacity:0.55;font-family:monospace;">16:9</span>
+                            </div>
+                            <div class="kmd-hp-stack" style="margin-top:auto;">
+                                <span class="kmd-hp-bar is-ink is-w75" style="height:8px;"></span>
+                                <span class="kmd-hp-bar is-w55"></span>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                                    <span class="kmd-hp-pill is-ink"></span>
+                                    <div style="display:flex;gap:3px;align-items:center;">
+                                        <span style="width:12px;height:3px;border-radius:99px;background:currentColor;opacity:0.9;"></span>
+                                        <span style="width:4px;height:3px;border-radius:99px;background:currentColor;opacity:0.35;"></span>
+                                        <span style="width:4px;height:3px;border-radius:99px;background:currentColor;opacity:0.35;"></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
