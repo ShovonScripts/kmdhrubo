@@ -428,35 +428,3 @@ export const AchievementSchema = z.object({
   url: z.string().nullable().optional(),
   is_featured: z.boolean(),
 });
-
-export const LiveEventSummarySchema = z.object({
-  title: z.string(),
-  slug: z.string(),
-  summary: z.string().nullable().optional(),
-  starts_at: z.string().nullable().optional(),
-  ends_at: z.string().nullable().optional(),
-  timezone: z.string().optional().default('Asia/Dhaka'),
-  location: z.string().nullable().optional(),
-  platform: z.string().nullable().optional(),
-  state: z.enum(['upcoming', 'live', 'ended']).default('upcoming'),
-  youtube_id: z.string().nullable().optional(),
-  youtube_url: z.string().nullable().optional(),
-  external_url: z.string().nullable().optional(),
-  cta_label: z.string().nullable().optional(),
-  is_featured: z.boolean().default(false),
-  cover: MediaSchema.nullable().optional(),
-});
-
-export type LiveEventSummaryDto = z.infer<typeof LiveEventSummarySchema>;
-
-export const LiveEventDetailSchema = LiveEventSummarySchema.extend({
-  description: z.record(z.string(), z.unknown()).nullable().optional(),
-  description_text: z.string().nullable().optional(),
-});
-
-export const LiveEventsResponseSchema = z.object({
-  live: z.array(LiveEventSummarySchema).default([]),
-  upcoming: z.array(LiveEventSummarySchema).default([]),
-  ended: z.array(LiveEventSummarySchema).default([]),
-  all: z.array(LiveEventSummarySchema).default([]),
-});

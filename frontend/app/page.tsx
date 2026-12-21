@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { BannerSlot } from '@/components/common/BannerSlot';
 import { PostCard } from '@/components/content/PostCard';
 import { HeroSection } from '@/components/home/HeroSection';
-import { LiveEventsStrip } from '@/components/home/LiveEventsStrip';
 import { getSiteBanners } from '@/lib/api/banners';
 import { apiGet } from '@/lib/api/client';
 import { HomeSchema } from '@/lib/api/schemas';
@@ -110,27 +109,25 @@ export default async function Home() {
           });
 
           return (
-            <div key={section.id}>
-              <HeroSection
-                headline={headline}
-                intro={intro}
-                designations={section.designations}
-                defaultPreset={defaultPreset}
-                portrait={section.hero_image ?? section.portrait}
-                heroImageMode={heroImageMode}
-                heroImageOverlay={heroImageOverlay}
-                heroImageAlt={heroImageAlt}
-                heroImageCaption={heroImageCaption}
-                slides={section.hero_slides}
-                sliderSettings={sliderSettings}
-                location={section.location}
-                latestPost={section.latest_post}
-                stats={section.stats}
-                primaryCta={primaryCta}
-                secondaryCta={secondaryCta}
-              />
-              <LiveEventsStrip />
-            </div>
+            <HeroSection
+              key={section.id}
+              headline={headline}
+              intro={intro}
+              designations={section.designations}
+              defaultPreset={defaultPreset}
+              portrait={section.hero_image ?? section.portrait}
+              heroImageMode={heroImageMode}
+              heroImageOverlay={heroImageOverlay}
+              heroImageAlt={heroImageAlt}
+              heroImageCaption={heroImageCaption}
+              slides={section.hero_slides}
+              sliderSettings={sliderSettings}
+              location={section.location}
+              latestPost={section.latest_post}
+              stats={section.stats}
+              primaryCta={primaryCta}
+              secondaryCta={secondaryCta}
+            />
           );
         }
 

@@ -109,14 +109,6 @@ final class BannerSlots
                 'description' => 'Editorial banner shown above the Contact correspondence section.',
                 'default_eyebrow' => 'Correspondence',
             ],
-            'page_live_events' => [
-                'label' => 'Live Events Header',
-                'group' => 'pages',
-                'route' => '/live-events',
-                'recommended_size' => '1600×460 px',
-                'description' => 'Visual header banner shown at the top of the Live Events page.',
-                'default_eyebrow' => 'Live Broadcast',
-            ],
         ];
     }
 

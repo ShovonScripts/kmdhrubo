@@ -12,8 +12,7 @@ export type BannerSlotKey =
   | 'page_photography'
   | 'page_achievements'
   | 'page_about'
-  | 'page_contact'
-  | 'page_live_events';
+  | 'page_contact';
 
 export async function getSiteBanners(): Promise<Record<string, BannerSlotDto>> {
   try {
