@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\AchievementController;
 use App\Http\Controllers\Api\V1\CollectController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\HomeController;
+use App\Http\Controllers\Api\V1\LiveEventController;
 use App\Http\Controllers\Api\V1\MenuController;
 use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\PageController;
@@ -45,6 +46,9 @@ Route::middleware('throttle:api-read')->group(function (): void {
 
     Route::get('/talk-shows', [TalkShowController::class, 'index'])->name('api.v1.talk-shows.index');
     Route::get('/talk-shows/{slug}', [TalkShowController::class, 'show'])->name('api.v1.talk-shows.show');
+
+    Route::get('/live-events', [LiveEventController::class, 'index'])->name('api.v1.live-events.index');
+    Route::get('/live-events/{slug}', [LiveEventController::class, 'show'])->name('api.v1.live-events.show');
 
     Route::get('/publications', [PublicationController::class, 'index'])->name('api.v1.publications.index');
     Route::get('/publications/outlets', [PublicationController::class, 'outlets'])->name('api.v1.publications.outlets');
