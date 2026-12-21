@@ -93,6 +93,14 @@ final class BannerSlots
                 'description' => 'Visual header banner shown at the top of the Achievements page.',
                 'default_eyebrow' => 'Recognition',
             ],
+            'page_life_events' => [
+                'label' => 'Life Events Header',
+                'group' => 'pages',
+                'route' => '/life-events',
+                'recommended_size' => '1600×460 px',
+                'description' => 'Visual header banner shown at the top of the Life Events timeline page.',
+                'default_eyebrow' => 'Timeline',
+            ],
             'page_about' => [
                 'label' => 'About Header',
                 'group' => 'pages',

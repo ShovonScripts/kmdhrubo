@@ -11,6 +11,7 @@ export type BannerSlotKey =
   | 'page_publications'
   | 'page_photography'
   | 'page_achievements'
+  | 'page_life_events'
   | 'page_about'
   | 'page_contact';
 

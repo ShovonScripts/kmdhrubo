@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\AchievementController;
 use App\Http\Controllers\Api\V1\CollectController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\HomeController;
+use App\Http\Controllers\Api\V1\LifeEventController;
 use App\Http\Controllers\Api\V1\MenuController;
 use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\PageController;
@@ -59,6 +60,8 @@ Route::middleware('throttle:api-read')->group(function (): void {
     Route::get('/photography/photos/{slug}', [PhotographyController::class, 'showPhoto'])->name('api.v1.photography.photos.show');
 
     Route::get('/achievements', [AchievementController::class, 'index'])->name('api.v1.achievements.index');
+    Route::get('/life-events', [LifeEventController::class, 'index'])->name('api.v1.life-events.index');
+    Route::get('/life-events/{slug}', [LifeEventController::class, 'show'])->name('api.v1.life-events.show');
 
     Route::get('/categories', [TaxonomyController::class, 'categories'])->name('api.v1.categories.index');
     Route::get('/categories/{scope}/{slug}', [TaxonomyController::class, 'showCategory'])->name('api.v1.categories.show');

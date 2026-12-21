@@ -30,8 +30,9 @@ class MenuSeeder extends Seeder
                 ['label' => 'About', 'type' => 'internal', 'url' => '/about', 'sort_order' => 1],
                 ['label' => 'Blog', 'type' => 'internal', 'url' => '/blog', 'sort_order' => 2],
                 ['label' => 'Research', 'type' => 'internal', 'url' => '/research', 'sort_order' => 3],
-                ['label' => 'Achievements', 'type' => 'internal', 'url' => '/achievements', 'sort_order' => 4],
-                ['label' => 'Contact', 'type' => 'internal', 'url' => '/contact', 'sort_order' => 5],
+                ['label' => 'Life Events', 'type' => 'internal', 'url' => '/life-events', 'sort_order' => 4],
+                ['label' => 'Achievements', 'type' => 'internal', 'url' => '/achievements', 'sort_order' => 5],
+                ['label' => 'Contact', 'type' => 'internal', 'url' => '/contact', 'sort_order' => 6],
             ]);
         }
 

@@ -428,3 +428,23 @@ export const AchievementSchema = z.object({
   url: z.string().nullable().optional(),
   is_featured: z.boolean(),
 });
+
+export const LifeEventSchema = z.object({
+  title: z.string(),
+  slug: z.string(),
+  event_type: z.string(),
+  event_type_label: z.string(),
+  event_date: z.string(),
+  end_date: z.string().nullable().optional(),
+  location: z.string().nullable().optional(),
+  summary: z.string().nullable().optional(),
+  description: z.string().nullable().optional(),
+  cover_media: MediaSchema.nullable().optional(),
+  gallery: z.array(MediaSchema).default([]),
+  youtube_url: z.string().nullable().optional(),
+  youtube_id: z.string().nullable().optional(),
+  external_url: z.string().nullable().optional(),
+  is_featured: z.boolean().default(false),
+});
+
+export type LifeEventDto = z.infer<typeof LifeEventSchema>;
