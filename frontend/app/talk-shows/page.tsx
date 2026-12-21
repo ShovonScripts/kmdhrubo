@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BannerSlot } from '@/components/common/BannerSlot';
 import { ResponsiveImage } from '@/components/media/ResponsiveImage';
+import { getBanner } from '@/lib/api/banners';
 import { apiGetPaginated } from '@/lib/api/client';
 import { TalkShowSummarySchema } from '@/lib/api/schemas';
 
@@ -12,14 +14,18 @@ export const metadata: Metadata = {
 };
 
 export default async function TalkShowsPage() {
-  const { data: shows } = await apiGetPaginated('/talk-shows', TalkShowSummarySchema, {
-    tags: ['talk-shows'],
-    revalidate: 300,
-    params: { per_page: 12 },
-  });
+  const [{ data: shows }, banner] = await Promise.all([
+    apiGetPaginated('/talk-shows', TalkShowSummarySchema, {
+      tags: ['talk-shows'],
+      revalidate: 300,
+      params: { per_page: 12 },
+    }),
+    getBanner('page_talk_shows'),
+  ]);
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
+      <BannerSlot banner={banner} variant="page-header" />
       <h1 className="kmd-stagger-1 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         Talk Shows
       </h1>

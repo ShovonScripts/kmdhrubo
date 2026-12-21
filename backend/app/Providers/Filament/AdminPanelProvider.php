@@ -57,6 +57,8 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Site & Pages')
                     ->collapsible()
                     ->collapsed(),
+                NavigationGroup::make('Banners')
+                    ->collapsible(),
                 NavigationGroup::make('Profile & Bio')
                     ->collapsible()
                     ->collapsed(),

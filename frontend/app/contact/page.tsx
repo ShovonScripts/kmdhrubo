@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, Clock, Mail } from 'lucide-react';
 import { z } from 'zod';
+import { BannerSlot } from '@/components/common/BannerSlot';
 import { ContactForm } from '@/components/forms/ContactForm';
+import { getBanner } from '@/lib/api/banners';
 import { apiGet } from '@/lib/api/client';
 
 export const dynamic = 'force-dynamic';
@@ -20,6 +22,8 @@ export default async function ContactPage() {
   let categories = ['General Inquiry', 'Editorial / Pitch', 'Speaking / Media', 'Academic / Research'];
   let publicEmail: string | null | undefined = null;
 
+  const banner = await getBanner('page_contact');
+
   try {
     const opts = await apiGet('/contact/options', {
       schema: ContactOptionsSchema,
@@ -34,6 +38,7 @@ export default async function ContactPage() {
 
   return (
     <section className="mx-auto max-w-[1080px] px-5 py-16 md:px-8 md:py-24">
+      <BannerSlot banner={banner} variant="page-header" />
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left column: editorial context & direct channels */}
         <div className="lg:col-span-5">

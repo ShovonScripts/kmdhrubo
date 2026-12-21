@@ -1,6 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { z } from 'zod';
+import { BannerSlot } from '@/components/common/BannerSlot';
+import { getBanner } from '@/lib/api/banners';
 import { apiGet } from '@/lib/api/client';
 import { AchievementSchema } from '@/lib/api/schemas';
 
@@ -12,14 +14,18 @@ export const metadata: Metadata = {
 };
 
 export default async function AchievementsPage() {
-  const items = await apiGet('/achievements', {
-    schema: z.array(AchievementSchema),
-    tags: ['achievements'],
-    revalidate: 300,
-  });
+  const [items, banner] = await Promise.all([
+    apiGet('/achievements', {
+      schema: z.array(AchievementSchema),
+      tags: ['achievements'],
+      revalidate: 300,
+    }),
+    getBanner('page_achievements'),
+  ]);
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
+      <BannerSlot banner={banner} variant="page-header" />
       <h1 className="kmd-stagger-1 font-serif text-4xl font-medium tracking-[-0.02em] md:text-5xl">
         Achievements
       </h1>

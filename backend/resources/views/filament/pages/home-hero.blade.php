@@ -21,6 +21,11 @@
                 <span class="kmd-tg-chat-meta">Primary display title</span>
             </div>
             <div class="kmd-tg-stat">
+                <span class="kmd-tg-stat-label">Hero Image</span>
+                <span class="kmd-tg-stat-val">{{ $summary['image_source'] }}</span>
+                <span class="kmd-tg-chat-meta">Mode: {{ $summary['image_mode'] }}</span>
+            </div>
+            <div class="kmd-tg-stat">
                 <span class="kmd-tg-stat-label">Primary CTA</span>
                 <span class="kmd-tg-stat-val kmd-tg-mono" style="font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                     {{ $summary['primary_cta'] }}
@@ -73,5 +78,23 @@
                 </div>
             </div>
         </form>
+
+        @if ($summary['image_url'])
+            <section class="kmd-tg-panel">
+                <div class="kmd-tg-panel-head">
+                    <div>
+                        <h3 class="kmd-tg-panel-title">Current Hero Image Preview</h3>
+                        <p class="kmd-tg-panel-sub">Source: {{ $summary['image_source'] }} · Mode: {{ $summary['image_mode'] }}</p>
+                    </div>
+                </div>
+                <div style="margin-top:0.75rem;display:flex;justify-content:center;">
+                    <img
+                        src="{{ $summary['image_url'] }}"
+                        alt="Hero image preview"
+                        style="max-height:280px;border-radius:0.75rem;border:1px solid var(--kmd-admin-border);object-fit:contain;"
+                    />
+                </div>
+            </section>
+        @endif
     </div>
 </x-filament-panels::page>

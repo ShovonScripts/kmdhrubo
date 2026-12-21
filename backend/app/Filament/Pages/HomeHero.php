@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace App\Filament\Pages;
 
 use App\Enums\ContentStatus;
+use App\Filament\Forms\Components\MediaPicker;
 use App\Filament\Resources\PageResource;
+use App\Models\Media;
 use App\Models\Page as PageModel;
 use App\Models\PageSection;
+use App\Models\Profile;
 use App\Services\Frontend\RevalidationClient;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -55,6 +59,11 @@ class HomeHero extends Page implements HasForms
         $this->form->fill([
             'is_enabled' => (bool) $heroSection->is_enabled,
             'hero_preset' => (string) ($config['preset'] ?? 'editorial-glass'),
+            'hero_image_media_id' => $config['hero_image_media_id'] ?? null,
+            'hero_image_mode' => (string) ($config['hero_image_mode'] ?? 'auto'),
+            'hero_image_overlay' => (string) ($config['hero_image_overlay'] ?? 'balanced'),
+            'hero_image_alt' => (string) ($config['hero_image_alt'] ?? ''),
+            'hero_image_caption' => (string) ($config['hero_image_caption'] ?? ''),
             'hero_headline' => (string) ($config['headline'] ?? 'KM Dhrubo'),
             'hero_intro' => (string) ($config['intro'] ?? ''),
             'hero_cta_primary_label' => (string) ($config['cta_primary']['label'] ?? 'Read the work'),
@@ -82,6 +91,46 @@ class HomeHero extends Page implements HasForms
                             ->view('filament.forms.components.hero-preset-picker')
                             ->columnSpanFull()
                             ->default('editorial-glass'),
+                    ]),
+
+                Section::make('Hero Image & Visual Treatment')
+                    ->description('Upload or select a custom portrait/banner image for the homepage hero. Leave empty to fall back to your Profile portrait.')
+                    ->columns(2)
+                    ->columnSpanFull()
+                    ->schema([
+                        MediaPicker::make('hero_image_media_id')
+                            ->label('Hero Portrait / Banner Image')
+                            ->folder('/banners')
+                            ->helperText('Recommended: 1200×1500 px for Split Portrait, or 1600×900 px for background banner mode.')
+                            ->columnSpanFull(),
+                        Select::make('hero_image_mode')
+                            ->label('Image Display Mode')
+                            ->options([
+                                'auto' => 'Auto (best fit for active preset)',
+                                'frame' => 'Portrait / Framed Card',
+                                'background' => 'Full Background Banner',
+                                'hidden' => 'Hide Image (text only)',
+                            ])
+                            ->default('auto')
+                            ->native(false),
+                        Select::make('hero_image_overlay')
+                            ->label('Background Overlay Strength')
+                            ->helperText('Controls readability scrim when displayed as a background banner.')
+                            ->options([
+                                'light' => 'Light (35%)',
+                                'balanced' => 'Balanced (55%)',
+                                'strong' => 'Strong (75%)',
+                            ])
+                            ->default('balanced')
+                            ->native(false),
+                        TextInput::make('hero_image_alt')
+                            ->label('Image Alt Text (Optional)')
+                            ->maxLength(191)
+                            ->placeholder('KM Dhrubo editorial portrait'),
+                        TextInput::make('hero_image_caption')
+                            ->label('Caption / Credit (Optional)')
+                            ->maxLength(160)
+                            ->placeholder('Dhaka, Bangladesh'),
                     ]),
 
                 Section::make('Headline, Intro & Call-to-Action Buttons')
@@ -126,10 +175,19 @@ class HomeHero extends Page implements HasForms
         $state = $this->form->getState();
         $heroSection = $this->findOrCreateHeroSection();
 
+        $heroImageId = is_numeric($state['hero_image_media_id'] ?? null)
+            ? (int) $state['hero_image_media_id']
+            : null;
+
         $heroSection->update([
             'is_enabled' => (bool) ($state['is_enabled'] ?? true),
             'config' => [
                 'preset' => (string) ($state['hero_preset'] ?? 'editorial-glass'),
+                'hero_image_media_id' => $heroImageId,
+                'hero_image_mode' => (string) ($state['hero_image_mode'] ?? 'auto'),
+                'hero_image_overlay' => (string) ($state['hero_image_overlay'] ?? 'balanced'),
+                'hero_image_alt' => trim((string) ($state['hero_image_alt'] ?? '')),
+                'hero_image_caption' => trim((string) ($state['hero_image_caption'] ?? '')),
                 'headline' => trim((string) ($state['hero_headline'] ?? 'KM Dhrubo')),
                 'intro' => trim((string) ($state['hero_intro'] ?? '')),
                 'cta_primary' => [
@@ -160,10 +218,24 @@ class HomeHero extends Page implements HasForms
         $preset = (string) ($config['preset'] ?? 'editorial-glass');
         $presetLabel = ucwords(str_replace('-', ' ', $preset));
 
+        $heroImageId = $config['hero_image_media_id'] ?? null;
+        $customMedia = is_numeric($heroImageId) ? Media::query()->find((int) $heroImageId) : null;
+        $fallbackPortrait = $customMedia ? null : Profile::query()->with('portrait')->first()?->portrait;
+        $previewMedia = $customMedia ?? $fallbackPortrait;
+
+        $imageSourceLabel = match (true) {
+            $customMedia !== null => 'Custom Hero Image',
+            $fallbackPortrait !== null => 'Profile Portrait',
+            default => 'Not Set',
+        };
+
         return [
             'is_enabled' => (bool) $heroSection->is_enabled,
             'preset_label' => $presetLabel,
             'headline' => (string) ($config['headline'] ?? 'KM Dhrubo'),
+            'image_source' => $imageSourceLabel,
+            'image_url' => $previewMedia?->url('medium') ?? $previewMedia?->url(),
+            'image_mode' => ucfirst((string) ($config['hero_image_mode'] ?? 'auto')),
             'primary_cta' => (string) ($config['cta_primary']['label'] ?? 'Read the work').' → '.(string) ($config['cta_primary']['url'] ?? '/blog'),
             'secondary_cta' => (string) ($config['cta_secondary']['label'] ?? 'Get in touch').' → '.(string) ($config['cta_secondary']['url'] ?? '/contact'),
             'frontend_url' => rtrim((string) config('kmdhrubo.domains.frontend', 'http://localhost:3000'), '/'),

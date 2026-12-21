@@ -12,6 +12,7 @@ use App\Models\MenuItem;
 use App\Models\Profile;
 use App\Models\SocialLink;
 use App\Services\SettingsService;
+use App\Support\BannerSlots;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -21,11 +22,18 @@ class SiteController extends Controller
     {
         $public = $settings->publicSiteSettings();
 
+        $bannerKeys = BannerSlots::keys();
+        $bannerMediaIds = array_map(
+            fn (string $key): mixed => $settings->get('banners', BannerSlots::settingKey($key, 'image_media_id')),
+            $bannerKeys,
+        );
+
         $mediaIds = array_values(array_filter([
             $settings->get('branding', 'logo_media_id'),
             $settings->get('branding', 'favicon_media_id'),
             $settings->get('seo', 'og_image_media_id'),
             $settings->get('announcement', 'image_media_id'),
+            ...$bannerMediaIds,
         ], fn (mixed $id): bool => is_numeric($id) && (int) $id > 0));
 
         $mediaMap = $mediaIds === []
@@ -67,6 +75,28 @@ class SiteController extends Controller
 
             return $menu->items->map(fn (MenuItem $item): array => MenuController::formatItem($item))->values()->all();
         };
+
+        $banners = [];
+        foreach ($bannerKeys as $slotKey) {
+            $trimOrNull = static function (mixed $val): ?string {
+                $str = trim((string) ($val ?? ''));
+
+                return $str !== '' ? $str : null;
+            };
+
+            $banners[$slotKey] = [
+                'enabled' => (bool) $settings->get('banners', BannerSlots::settingKey($slotKey, 'enabled'), false),
+                'image' => $resolveMedia($settings->get('banners', BannerSlots::settingKey($slotKey, 'image_media_id'))),
+                'eyebrow' => $trimOrNull($settings->get('banners', BannerSlots::settingKey($slotKey, 'eyebrow'))),
+                'title' => $trimOrNull($settings->get('banners', BannerSlots::settingKey($slotKey, 'title'))),
+                'subtitle' => $trimOrNull($settings->get('banners', BannerSlots::settingKey($slotKey, 'subtitle'))),
+                'cta_label' => $trimOrNull($settings->get('banners', BannerSlots::settingKey($slotKey, 'cta_label'))),
+                'link_url' => $trimOrNull($settings->get('banners', BannerSlots::settingKey($slotKey, 'link_url'))),
+                'alt_text' => $trimOrNull($settings->get('banners', BannerSlots::settingKey($slotKey, 'alt_text'))),
+                'open_in_new_tab' => (bool) $settings->get('banners', BannerSlots::settingKey($slotKey, 'open_in_new_tab'), false),
+                'overlay' => (string) $settings->get('banners', BannerSlots::settingKey($slotKey, 'overlay'), 'medium'),
+            ];
+        }
 
         return response()->json([
             'data' => [
@@ -110,6 +140,7 @@ class SiteController extends Controller
                     'alt_text' => ($announcementAlt = trim((string) $settings->get('announcement', 'alt_text', ''))) !== '' ? $announcementAlt : null,
                     'version' => (string) $settings->get('announcement', 'version', '1'),
                 ],
+                'banners' => $banners,
             ],
         ]);
     }

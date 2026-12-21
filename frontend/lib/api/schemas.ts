@@ -102,7 +102,27 @@ export const SiteSchema = z.object({
       version: z.string().optional().default('1'),
     })
     .optional(),
+  banners: z
+    .record(
+      z.string(),
+      z.object({
+        enabled: z.boolean().default(false),
+        image: MediaSchema.nullable().optional(),
+        eyebrow: z.string().nullable().optional(),
+        title: z.string().nullable().optional(),
+        subtitle: z.string().nullable().optional(),
+        cta_label: z.string().nullable().optional(),
+        link_url: z.string().nullable().optional(),
+        alt_text: z.string().nullable().optional(),
+        open_in_new_tab: z.boolean().optional().default(false),
+        overlay: z.enum(['none', 'light', 'medium', 'strong']).optional().default('medium'),
+      }),
+    )
+    .optional()
+    .default({}),
 });
+
+export type BannerSlotDto = SiteDto['banners'][string];
 
 export type SiteDto = z.infer<typeof SiteSchema>;
 
@@ -183,6 +203,7 @@ export const HomeSectionSchema = z.object({
   config: z.record(z.string(), z.unknown()).default({}),
   items: z.array(PostSummarySchema).default([]),
   portrait: MediaSchema.nullable().optional(),
+  hero_image: MediaSchema.nullable().optional(),
   designations: z.array(z.string()).optional().default([]),
   location: z.string().nullable().optional(),
   latest_post: PostSummarySchema.nullable().optional(),

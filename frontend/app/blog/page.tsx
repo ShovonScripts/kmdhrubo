@@ -1,7 +1,9 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BannerSlot } from '@/components/common/BannerSlot';
 import { PostCard } from '@/components/content/PostCard';
+import { getBanner } from '@/lib/api/banners';
 import { apiGetPaginated } from '@/lib/api/client';
 import { PostSummarySchema } from '@/lib/api/schemas';
 
@@ -20,14 +22,18 @@ export default async function BlogPage({ searchParams }: Props) {
   const { page: pageParam } = await searchParams;
   const page = Math.max(1, Number(pageParam ?? '1') || 1);
 
-  const { data: posts, meta } = await apiGetPaginated('/posts', PostSummarySchema, {
-    tags: ['posts', 'post-list'],
-    revalidate: 300,
-    params: { page, per_page: 12 },
-  });
+  const [{ data: posts, meta }, banner] = await Promise.all([
+    apiGetPaginated('/posts', PostSummarySchema, {
+      tags: ['posts', 'post-list'],
+      revalidate: 300,
+      params: { page, per_page: 12 },
+    }),
+    getBanner('page_blog'),
+  ]);
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
+      <BannerSlot banner={banner} variant="page-header" />
       <p className="kmd-stagger-1 text-xs font-medium uppercase tracking-[0.06em] text-fg-muted">
         Writing
       </p>

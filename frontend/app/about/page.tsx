@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { BannerSlot } from '@/components/common/BannerSlot';
 import { ResponsiveImage } from '@/components/media/ResponsiveImage';
 import { RichTextRenderer } from '@/components/renderer/RichTextRenderer';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { getBanner } from '@/lib/api/banners';
 import { apiGet } from '@/lib/api/client';
 import { ProfileSchema } from '@/lib/api/schemas';
 import { publicEnv } from '@/lib/env';
@@ -14,11 +16,14 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const profile = await apiGet('/profile', {
-    schema: ProfileSchema,
-    tags: ['profile'],
-    revalidate: 86400,
-  });
+  const [profile, banner] = await Promise.all([
+    apiGet('/profile', {
+      schema: ProfileSchema,
+      tags: ['profile'],
+      revalidate: 86400,
+    }),
+    getBanner('page_about'),
+  ]);
 
   const siteUrl = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '');
   const personJsonLd = {
@@ -34,6 +39,7 @@ export default async function AboutPage() {
   return (
     <article className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
       <JsonLd data={personJsonLd} />
+      <BannerSlot banner={banner} variant="page-header" />
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-8">

@@ -38,6 +38,10 @@ type Props = {
   designations: string[];
   defaultPreset?: string;
   portrait?: MediaDto | null;
+  heroImageMode?: 'auto' | 'frame' | 'background' | 'hidden';
+  heroImageOverlay?: 'light' | 'balanced' | 'strong';
+  heroImageAlt?: string | null;
+  heroImageCaption?: string | null;
   location?: string | null;
   latestPost?: PostSummaryDto | null;
   stats?: HomeStatsDto;
@@ -45,12 +49,22 @@ type Props = {
   secondaryCta?: { label: string; url: string };
 };
 
+const heroOverlayScrims = {
+  light: 'bg-gradient-to-b from-bg/55 via-bg/65 to-bg/85',
+  balanced: 'bg-gradient-to-b from-bg/72 via-bg/78 to-bg/92',
+  strong: 'bg-gradient-to-b from-bg/85 via-bg/88 to-bg/96',
+} as const;
+
 export function HeroSection({
   headline,
   intro,
   designations,
   defaultPreset = 'editorial-glass',
   portrait = null,
+  heroImageMode = 'auto',
+  heroImageOverlay = 'balanced',
+  heroImageAlt = null,
+  heroImageCaption = null,
   location = 'Dhaka, Bangladesh',
   latestPost = null,
   stats,
@@ -60,6 +74,15 @@ export function HeroSection({
   const activePreset: HeroPresetId = isValidPreset(defaultPreset)
     ? defaultPreset
     : 'editorial-glass';
+
+  const hasHeroImage = Boolean(portrait) && heroImageMode !== 'hidden';
+  const showBackgroundBanner = hasHeroImage && heroImageMode === 'background';
+  const showFramedPortrait =
+    hasHeroImage &&
+    (heroImageMode === 'frame' || (heroImageMode === 'auto' && activePreset === 'split-portrait'));
+  const resolvedAlt = heroImageAlt?.trim() || portrait?.alt || headline;
+  const resolvedCaption = heroImageCaption?.trim() || location || 'Dhaka, Bangladesh';
+  const scrimClass = heroOverlayScrims[heroImageOverlay] ?? heroOverlayScrims.balanced;
 
   const roles = designations.length > 0
     ? designations
@@ -119,6 +142,18 @@ export function HeroSection({
       onPointerLeave={handlePointerLeave}
       className="relative overflow-hidden border-b border-border/70"
     >
+      {showBackgroundBanner && portrait ? (
+        <>
+          <ResponsiveImage
+            media={portrait}
+            alt={resolvedAlt}
+            priority
+            sizes="100vw"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+          <div className={`pointer-events-none absolute inset-0 ${scrimClass}`} aria-hidden="true" />
+        </>
+      ) : null}
       <div className="kmd-hero-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden="true" />
       <div className="kmd-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
@@ -386,19 +421,19 @@ export function HeroSection({
                 ref={tiltRef}
                 className="kmd-glass group rounded-2xl p-4 transition-transform duration-200 ease-out will-change-transform"
               >
-                {portrait ? (
+                {portrait && showFramedPortrait ? (
                   <div>
                     <div className="overflow-hidden rounded-xl border border-[var(--glass-border)]">
                       <ResponsiveImage
                         media={portrait}
-                        alt={headline}
+                        alt={resolvedAlt}
                         priority
                         className="aspect-4/5 w-full object-cover grayscale transition-all duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02] group-hover:grayscale-0"
                       />
                     </div>
                     <div className="mt-3 flex items-center justify-between px-1 text-xs text-fg-secondary">
                       <span className="font-mono text-[11px] uppercase tracking-wider text-fg-muted">
-                        {location || 'Dhaka, Bangladesh'}
+                        {resolvedCaption}
                       </span>
                       <Link href="/about" className="underline underline-offset-4 hover:text-fg">
                         Profile →

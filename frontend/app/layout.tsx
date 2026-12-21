@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { Tracker } from '@/components/analytics/Tracker';
 import { SoundProvider } from '@/components/audio/SoundProvider';
 import { AnnouncementPopup } from '@/components/common/AnnouncementPopup';
+import { TopAnnouncementBar } from '@/components/common/TopAnnouncementBar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ScrollEffects } from '@/components/layout/ScrollEffects';
@@ -113,6 +114,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             >
               Skip to content
             </a>
+            <TopAnnouncementBar banner={site?.banners?.top_bar} />
             <SiteHeader
               siteName={siteName}
               items={site?.menus.header ?? []}

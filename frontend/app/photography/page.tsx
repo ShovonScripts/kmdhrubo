@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Calendar, Camera, MapPin } from 'lucide-react';
 import { z } from 'zod';
+import { BannerSlot } from '@/components/common/BannerSlot';
 import { PhotoLightbox } from '@/components/media/PhotoLightbox';
 import { ResponsiveImage } from '@/components/media/ResponsiveImage';
+import { getBanner } from '@/lib/api/banners';
 import { apiGet, apiGetPaginated } from '@/lib/api/client';
 import { AlbumSummarySchema, PhotoSchema } from '@/lib/api/schemas';
 
@@ -22,7 +24,7 @@ function formatAlbumDate(value: string | null | undefined): string | null {
 }
 
 export default async function PhotographyPage() {
-  const [albums, { data: photos }] = await Promise.all([
+  const [albums, { data: photos }, banner] = await Promise.all([
     apiGet('/photography/albums', {
       schema: z.array(AlbumSummarySchema),
       tags: ['photography'],
@@ -33,10 +35,12 @@ export default async function PhotographyPage() {
       revalidate: 300,
       params: { per_page: 24 },
     }),
+    getBanner('page_photography'),
   ]);
 
   return (
     <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-8 md:py-24 xl:px-12">
+      <BannerSlot banner={banner} variant="page-header" />
       {/* Editorial Masthead */}
       <header className="border-b border-border pb-10">
         <div className="kmd-stagger-1 flex flex-wrap items-center justify-between gap-4">

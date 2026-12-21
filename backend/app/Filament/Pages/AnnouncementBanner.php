@@ -24,9 +24,9 @@ class AnnouncementBanner extends Page implements HasForms
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-megaphone';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Site & Pages';
+    protected static string|\UnitEnum|null $navigationGroup = 'Banners';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $navigationLabel = 'Popup Banner';
 

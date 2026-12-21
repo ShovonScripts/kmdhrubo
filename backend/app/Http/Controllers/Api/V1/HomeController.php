@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\MediaResource;
 use App\Http\Resources\PostSummaryResource;
 use App\Models\Achievement;
+use App\Models\Media;
 use App\Models\Page;
 use App\Models\Photo;
 use App\Models\Post;
@@ -82,8 +83,17 @@ class HomeController extends Controller
                     ->latest('published_at')
                     ->first();
 
-                $payload['portrait'] = $profile?->portrait
-                    ? MediaResource::make($profile->portrait)->resolve($request)
+                $heroImageId = $config['hero_image_media_id'] ?? null;
+                $customHeroMedia = is_numeric($heroImageId) && (int) $heroImageId > 0
+                    ? Media::query()->find((int) $heroImageId)
+                    : null;
+                $resolvedHeroMedia = $customHeroMedia ?? $profile?->portrait;
+
+                $payload['portrait'] = $resolvedHeroMedia
+                    ? MediaResource::make($resolvedHeroMedia)->resolve($request)
+                    : null;
+                $payload['hero_image'] = $customHeroMedia
+                    ? MediaResource::make($customHeroMedia)->resolve($request)
                     : null;
                 $payload['designations'] = $profile?->designations ?? [];
                 $payload['location'] = $profile?->location;
