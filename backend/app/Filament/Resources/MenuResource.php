@@ -122,7 +122,7 @@ class MenuResource extends Resource
                                 ->maxLength(2048)
                                 ->placeholder(fn (Get $get): string => $get('type') === 'external' ? 'https://example.com' : '/blog')
                                 ->helperText(fn (Get $get): string => $get('type') === 'internal'
-                                    ? 'Built-in routes: /, /about, /blog, /publications, /talk-shows, /research, /photography, /achievements, /contact, /search'
+                                    ? 'Built-in routes: /, /about, /blog, /publications, /talk-shows, /research, /photography, /life-events, /achievements, /contact, /search'
                                     : ($get('type') === 'external' ? 'Include https:// prefix.' : 'Auto-filled from selected CMS page.'))
                                 ->required(fn (Get $get): bool => $get('type') !== 'page')
                                 ->columnSpan(fn (Get $get): int => $get('type') === 'page' ? 1 : 2),

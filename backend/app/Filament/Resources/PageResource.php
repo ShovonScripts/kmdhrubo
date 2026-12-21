@@ -8,6 +8,8 @@ use App\Enums\ContentStatus;
 use App\Filament\Forms\Components\TiptapEditor;
 use App\Filament\Resources\PageResource\Pages;
 use App\Models\Page;
+use App\Services\Frontend\RevalidationClient;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
@@ -19,6 +21,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ViewField;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -271,6 +274,25 @@ class PageResource extends Resource
                 TrashedFilter::make(),
             ])
             ->recordActions([
+                Action::make('togglePublish')
+                    ->label(fn (Page $record): string => $record->status === ContentStatus::Published ? 'Turn Off' : 'Turn On')
+                    ->icon(fn (Page $record): string => $record->status === ContentStatus::Published ? 'heroicon-o-eye-slash' : 'heroicon-o-eye')
+                    ->color(fn (Page $record): string => $record->status === ContentStatus::Published ? 'gray' : 'primary')
+                    ->visible(fn (Page $record): bool => ! $record->trashed())
+                    ->action(function (Page $record, RevalidationClient $revalidation): void {
+                        if ($record->status === ContentStatus::Published) {
+                            $record->update(['status' => ContentStatus::Draft]);
+                            $msg = "{$record->title} turned off (Draft)";
+                        } else {
+                            $record->update([
+                                'status' => ContentStatus::Published,
+                                'published_at' => $record->published_at ?? now(),
+                            ]);
+                            $msg = "{$record->title} turned on (Published)";
+                        }
+                        $revalidation->revalidate(['pages', 'settings', 'home', "page:{$record->slug}"]);
+                        Notification::make()->title($msg)->success()->send();
+                    }),
                 EditAction::make(),
                 DeleteAction::make()
                     ->hidden(fn (Page $record): bool => (bool) $record->is_system),

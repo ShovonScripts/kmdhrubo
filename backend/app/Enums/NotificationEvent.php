@@ -6,6 +6,7 @@ namespace App\Enums;
 
 enum NotificationEvent: string
 {
+    case PublicVisit = 'public_visit';
     case ContactReceived = 'contact_received';
     case SubscriberConfirmed = 'subscriber_confirmed';
     case ArticlePublished = 'article_published';

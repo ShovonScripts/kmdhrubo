@@ -53,7 +53,11 @@ class TelegramNotifier
         ]);
 
         if ($chatId !== '') {
-            SendTelegramMessage::dispatch($log->id, $chatId, $formattedMessage, $options);
+            if (app()->environment('local')) {
+                SendTelegramMessage::dispatchAfterResponse($log->id, $chatId, $formattedMessage, $options);
+            } else {
+                SendTelegramMessage::dispatch($log->id, $chatId, $formattedMessage, $options);
+            }
         } else {
             $log->update([
                 'status' => 'skipped',

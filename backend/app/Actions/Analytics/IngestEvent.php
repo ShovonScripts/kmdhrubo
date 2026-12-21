@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Analytics;
 
+use App\Enums\NotificationEvent;
 use App\Models\AnalyticsEvent;
 use App\Models\AnalyticsSession;
 use App\Services\Analytics\BotDetector;
@@ -11,6 +12,9 @@ use App\Services\Analytics\ReferrerClassifier;
 use App\Services\Analytics\UaParser;
 use App\Services\Analytics\VisitorHasher;
 use App\Services\SettingsService;
+use App\Services\Telegram\TelegramNotifier;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class IngestEvent
@@ -21,6 +25,7 @@ class IngestEvent
         private readonly ReferrerClassifier $referrers,
         private readonly UaParser $uaParser,
         private readonly SettingsService $settings,
+        private readonly TelegramNotifier $notifier,
     ) {}
 
     /** @param array<string, mixed> $payload */
@@ -46,7 +51,9 @@ class IngestEvent
         $sessionKey = substr(hash('sha256', $visitorHash.'|'.$now->format('Y-m-d')), 0, 32);
 
         $session = AnalyticsSession::query()->where('session_key', $sessionKey)->first();
+        $isNewSession = false;
         if (! $session) {
+            $isNewSession = true;
             $ref = $this->referrers->classify(
                 isset($payload['referrer']) && is_string($payload['referrer']) ? $payload['referrer'] : null,
                 parse_url((string) config('kmdhrubo.domains.frontend', ''), PHP_URL_HOST) ?: null,
@@ -97,6 +104,71 @@ class IngestEvent
             'props' => isset($payload['props']) && is_array($payload['props']) ? array_slice($payload['props'], 0, 5) : null,
         ]);
 
+        if ($type === 'pageview') {
+            $this->notifyPublicVisit($session, $visitorHash, $path, $payload, $isNewSession);
+        }
+
         return true;
+    }
+
+    /** @param array<string, mixed> $payload */
+    private function notifyPublicVisit(
+        AnalyticsSession $session,
+        string $visitorHash,
+        string $path,
+        array $payload,
+        bool $isNewSession,
+    ): void {
+        try {
+            // Prevent duplicate alerts when React StrictMode double-fires on the same path within 10s.
+            $dedupKey = 'tg_visit:'.sha1($visitorHash.'|'.$path);
+            if (! Cache::add($dedupKey, 1, now()->addSeconds(10))) {
+                return;
+            }
+
+            $timezone = (string) $this->settings->get('general', 'timezone', config('app.timezone', 'Asia/Dhaka'));
+            $timeFormatted = Carbon::now($timezone)->format('M j, Y · h:i A');
+            $heading = $isNewSession ? 'New Public Visitor' : 'Public Page Visit';
+            $title = isset($payload['title']) && is_string($payload['title']) ? trim($payload['title']) : '';
+            $refLabel = $session->referrer_host
+                ? "{$session->referrer_type} ({$session->referrer_host})"
+                : ($session->referrer_type ?: 'direct');
+            $deviceParts = array_values(array_filter([
+                $session->device_type ? ucfirst((string) $session->device_type) : null,
+                $session->browser ?: null,
+                $session->os ?: null,
+            ]));
+
+            $lines = [
+                "<b>{$heading}</b>",
+                'Page: <code>'.e($path).'</code>',
+            ];
+            if ($title !== '') {
+                $lines[] = 'Title: '.e(Str::limit($title, 120));
+            }
+            $lines[] = 'Source: '.e($refLabel);
+            if ($deviceParts !== []) {
+                $lines[] = 'Device: '.e(implode(' · ', $deviceParts));
+            }
+            if ($session->utm_source || $session->utm_campaign) {
+                $utm = implode(' / ', array_filter([$session->utm_source, $session->utm_campaign]));
+                $lines[] = 'Campaign: '.e($utm);
+            }
+            $lines[] = 'Time: '.e($timeFormatted);
+
+            $this->notifier->notify(
+                NotificationEvent::PublicVisit,
+                implode("\n", $lines),
+                [
+                    'path' => $path,
+                    'is_new_session' => $isNewSession,
+                    'referrer' => $refLabel,
+                ],
+                'analytics_session',
+                $session->id,
+            );
+        } catch (\Throwable) {
+            // Never let Telegram notification issues break analytics ingestion.
+        }
     }
 }
