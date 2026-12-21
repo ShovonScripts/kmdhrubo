@@ -91,8 +91,25 @@ export function HeroSection({
   const showFramedPortrait =
     hasHeroImage &&
     (heroImageMode === 'frame' || (heroImageMode === 'auto' && activePreset === 'split-portrait'));
+  const locations = (location || 'Dhaka, Bangladesh')
+    .split('|')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const locationList = locations.length > 0 ? locations : ['Dhaka, Bangladesh'];
+
+  const [locationIndex, setLocationIndex] = useState(0);
+  useEffect(() => {
+    if (locationList.length <= 1) return;
+    const id = window.setInterval(() => {
+      setLocationIndex((i) => (i + 1) % locationList.length);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [locationList.length]);
+
+  const activeLocation = locationList[locationIndex % locationList.length];
+
   const resolvedAlt = heroImageAlt?.trim() || portrait?.alt || headline;
-  const resolvedCaption = heroImageCaption?.trim() || location || 'Dhaka, Bangladesh';
+  const resolvedCaption = heroImageCaption?.trim() || activeLocation;
   const scrimClass = heroOverlayScrims[heroImageOverlay] ?? heroOverlayScrims.balanced;
 
   const roles = designations.length > 0
@@ -183,7 +200,9 @@ export function HeroSection({
       <div className="relative mx-auto max-w-[1200px] px-5 pt-12 pb-16 md:px-8 md:pt-16 md:pb-24 xl:px-12">
         <div className="mb-6 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-fg-muted">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-fg" aria-hidden="true" />
-          <span>{location || 'Dhaka, Bangladesh'}</span>
+          <span key={activeLocation} className="inline-block kmd-enter">
+            {activeLocation}
+          </span>
           <span aria-hidden="true">·</span>
           <span key={activeRole} className="inline-block text-fg kmd-enter">
             {activeRole}
@@ -395,7 +414,9 @@ export function HeroSection({
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 text-xs text-fg-muted">
                 <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                <span>{location || 'Dhaka, Bangladesh'}</span>
+                <span key={activeLocation} className="inline-block kmd-enter">
+                  {activeLocation}
+                </span>
               </div>
               <h1 className="mt-4 font-serif text-5xl font-medium leading-[1.01] tracking-[-0.028em] text-fg md:text-7xl">
                 {headline}
@@ -478,7 +499,9 @@ export function HeroSection({
                       </p>
                     </div>
                     <div className="flex items-center justify-between border-t border-[var(--glass-border)] pt-3 text-xs text-fg-secondary">
-                      <span>{location || 'Dhaka'}</span>
+                      <span key={activeLocation} className="inline-block kmd-enter">
+                        {activeLocation}
+                      </span>
                       <Link href="/about" className="underline underline-offset-4 hover:text-fg">
                         Profile →
                       </Link>
@@ -567,7 +590,9 @@ export function HeroSection({
             <div className="kmd-glass rounded-2xl p-8 md:p-12">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--glass-border)] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">
                 <span>ARCHIVE // {headline}</span>
-                <span>{location || 'DHAKA'}</span>
+                <span key={activeLocation} className="inline-block kmd-enter">
+                  {activeLocation}
+                </span>
               </div>
 
               <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">

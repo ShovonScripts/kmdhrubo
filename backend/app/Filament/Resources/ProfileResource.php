@@ -46,7 +46,8 @@ class ProfileResource extends Resource
                     TextInput::make('location')
                         ->label('Location')
                         ->maxLength(160)
-                        ->placeholder('e.g. Dhaka, Bangladesh'),
+                        ->placeholder('e.g. Dhaka, Bangladesh | London, UK')
+                        ->helperText('Separate multiple locations with | to rotate automatically every 5 seconds on the homepage hero.'),
                     TextInput::make('public_email')
                         ->label('Public Email')
                         ->email()
