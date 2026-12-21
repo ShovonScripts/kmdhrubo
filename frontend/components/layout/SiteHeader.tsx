@@ -110,7 +110,7 @@ export function SiteHeader({ siteName, items }: Props) {
           ref={navRef}
           aria-label="Primary"
           onMouseLeave={() => setHoveredKey(null)}
-          className="relative hidden items-center gap-1 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] p-1 shadow-[inset_0_1px_0_0_var(--glass-highlight)] backdrop-blur-md md:flex"
+          className="relative hidden items-center gap-1 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] p-1 shadow-[inset_0_1px_0_0_var(--glass-highlight)] backdrop-blur-md lg:flex"
         >
           <span
             aria-hidden="true"
@@ -196,7 +196,7 @@ export function SiteHeader({ siteName, items }: Props) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="kmd-btn-glass inline-flex h-9 w-9 items-center justify-center rounded-full text-fg md:hidden"
+            className="kmd-btn-glass inline-flex h-9 w-9 items-center justify-center rounded-full text-fg lg:hidden"
           >
             <span className="relative flex h-4 w-4 items-center justify-center">
               <Menu
@@ -220,7 +220,7 @@ export function SiteHeader({ siteName, items }: Props) {
 
       <div
         aria-hidden={!mobileOpen}
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-drawer)] md:hidden ${
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-drawer)] lg:hidden ${
           mobileOpen ? 'grid-rows-[1fr] opacity-100' : 'pointer-events-none grid-rows-[0fr] opacity-0'
         }`}
       >
